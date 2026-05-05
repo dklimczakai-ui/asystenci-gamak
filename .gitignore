@@ -279,6 +279,11 @@ launchers/
 # Memory systemu Claude Code (auto-memory user)
 .claude/projects/
 .claude/settings.local.json
+# Po R1 incident 2026-05-04: nested .claude/settings.local.json (np. gamak/.claude/)
+# zawierają bash command history → potencjalne credentials. Wszystkie podfolderowe
+# settings.local.json muszą być blokowane (R15 kandydat).
+**/.claude/settings.local.json
+**/.claude/projects/
 
 # -----------------------------------------------------------------------------
 # 9) TEST DATA Z PII — REALNE DANE KLIENTÓW NIGDY DO REPO
