@@ -1,6 +1,60 @@
-# GAMAK CRM v0.2
+# GAMAK CRM v0.3
+
+## Co dodane 27.05.2026 — v0.3 redesign (Linear / Vercel DNA)
+
+- Pełen redesign UI: dark mode default, cyan→violet gradient (brand GAMAK + akcent CRM), Inter + JetBrains Mono.
+- **Sidebar 248px** lewy, zawsze ciemny: brand z gradient logo, 3 grupy z labelkami (PRACA / CRM / SYGNAŁY) + ikony SVG przy każdym tabie, search globalny, user profile DK na dole.
+- **Sticky topbar** w main area: breadcrumb `GAMAK CRM › View`, bell z licznikiem sygnałów, szybkie nowe zadanie, theme toggle, skróty, avatar DK.
+- **Bento 12-col layout** dla widoków Dashboard + Dzisiaj: stat cards z gradient big numbers, trend pills, progress bars.
+- **Pipeline value chart** (Chart.js area, gradient cyan→violet) + **Win rate** progress bars (Wygrane / Przegrane / W toku).
+- **Pipeline kanban inline** na Dashboard: 5 kolumn aktywnego pipeline z 4 dealami per stage + link "więcej".
+- **Wartość per etap** bar chart (kolory gradient cyan→violet across stages).
+- **Top kontakty do ruszenia** jako 3-col grid tiles z avatarami, scorem i reason chips.
+- Default `darkMode: true` dla fresh start.
+- Backupy: `_backup_index_pre_redesign_v0.3.html`, `_backup_style_pre_redesign_v0.3.css`.
+- Reference: `preview-redesign.html` (standalone z dummy data) — workflow "preview najpierw, potem rewrite 1:1".
+
+## Jak sprawdzać najnowsze przetargi
+
+Do samego oglądania przetargów wystarczy zwykły serwer `python -m http.server`.
+Do przycisku **Przetargi -> Pobierz najnowsze** uruchom CRM przez lokalny serwer:
+
+```bash
+cd C:\Users\klimc\Desktop\Asystenci\gamak
+python .\crm\local_server.py 8010
+# Otwórz: http://localhost:8010/crm/
+```
+
+Przycisk wywołuje lokalny endpoint `POST /api/tenders/refresh?days=7&min_score=55`, odpala skrypt BZP, dopisuje nowe ogłoszenia do `projekty/autofirma/przetargi/data/notices_2026.jsonl` i odświeża zakładkę **Przetargi** w CRM.
+
+W zakładce **Przetargi** domyślny widok pokazuje najnowsze publikacje jako pierwsze.
+Można filtrować po tekście, segmencie, nawierzchni, statusie CRM, dacie publikacji,
+terminie ofert i minimalnym score. Kliknięcie nagłówków `Score`, `Publikacja`,
+`Termin ofert` lub `Zamawiający` zmienia sortowanie.
+
+## Co dodane 22.05.2026
+
+- Zakładka **Przetargi**: import lokalnej bazy BZP z `projekty/autofirma/przetargi/data/notices_2026.jsonl`.
+- IndexedDB v4: nowy store `tenders` z indeksami `objectId`, `score`, `publicationDate`, `submittingOffersDate`, `crmStatus`.
+- Filtry przetargów: tekst, segment, nawierzchnia, status CRM, minimalny score.
+- KPI przetargów: wszystkie, pilne 80+, aktywne, odrzucone materiałowo.
+- Akcje per przetarg: PDF, Sprawdź, Odrzuć, Deal.
+- Akcja **Deal** tworzy deal w odpowiednim pipeline i podpina PDF ogłoszenia jako dokument.
+- Skrót klawiszowy: `g b` otwiera zakładkę Przetargi.
 
 Lokalny CRM dla GAMAK. Single-page web app, IndexedDB, zero deploy, zero kosztów.
+
+## Co dodane 21.05.2026
+
+- Widok **Dzisiaj**: zaległe zadania, zadania na dziś, zadania na 7 dni, deale bez next action i terminy dealów do 14 dni.
+- Zakładka **Sygnały**: lokalna kolejka decyzji pod AUTOFIRMA / MAIL / Cloud CSO / Notification Hub, z akcjami: utwórz zadanie, utwórz deal, dodaj aktywność, odrzuć.
+- Lista **Top kontakty do ruszenia**: prosty scoring kontaktów na bazie kategorii, statusu, maili, otwartych dealów, świeżości i braku następnego zadania.
+- Panel **Następne akcje** na dashboardzie: pokazuje najbliższe otwarte zadania z kontaktem, dealem, firmą i terminem.
+- Karty w Pipeline pokazują następne zadanie dla deala albo przycisk **+ Dodaj następny krok**.
+- Pipeline ma filtr **Bez next action**, który pokazuje tylko otwarte deale bez następnego kroku.
+- Szybkie akcje w kontakcie/dealu: **Telefon**, **Email**, **Spotkanie**, **Oferta** tworzą aktywność i następne zadanie.
+- W modalach kontaktu i deala można od razu dodać powiązane zadanie, bez przechodzenia do zakładki Zadania.
+- Modal zadania pokazuje powiązany deal, jeśli zadanie zostało utworzone z deala.
 
 ## Co nowego w V0.2 (vs V0.1)
 

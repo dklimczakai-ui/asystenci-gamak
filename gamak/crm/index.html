@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GAMAK CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script defer src="https://unpkg.com/alpinejs@3.13.10/dist/cdn.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
@@ -11,17 +14,17 @@
 <script>
 tailwind.config = {
   darkMode: 'class',
-  theme: { extend: { colors: { brand: { 50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e' } } } }
+  theme: { extend: { colors: { brand: { 50:'#effcff',100:'#d8f7ff',200:'#b4efff',300:'#73e2ff',400:'#2fcfff',500:'#08acf2',600:'#078fd0',700:'#0872a7',800:'#0b5f8a',900:'#0b4f73' } } } }
 }
 </script>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased dark:bg-slate-900 dark:text-slate-100">
-<div x-data="app()" x-cloak class="min-h-screen flex flex-col">
+<body class="crm-body bg-slate-50 text-slate-900 antialiased dark:bg-slate-900 dark:text-slate-100">
+<div x-data="app()" x-cloak class="crm-shell">
 
 <!-- LOADING -->
 <div x-show="!ready" class="fixed inset-0 bg-white dark:bg-slate-900 z-50 flex items-center justify-center">
   <div class="text-center">
-    <div class="text-6xl mb-4 animate-pulse">⚙️</div>
+    <img src="assets/gamak-logo.png" alt="GAMAK" class="crm-loading-logo mx-auto mb-5 animate-pulse">
     <div class="text-xl font-semibold">GAMAK CRM</div>
     <div class="text-sm text-slate-500 mt-2" x-text="loadingMsg"></div>
   </div>
@@ -46,6 +49,9 @@ tailwind.config = {
       <div class="grid grid-cols-2 gap-2 items-center"><kbd class="bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded text-xs font-mono">?</kbd><span>Pomoc skrótów</span></div>
       <div class="border-t pt-2 mt-2 dark:border-slate-700">
         <div class="text-xs text-slate-500 mb-1">Nawigacja (vim-style: g + litera):</div>
+        <div class="grid grid-cols-2 gap-2 items-center"><kbd class="bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded text-xs font-mono">g z</kbd><span>Dzisiaj</span></div>
+        <div class="grid grid-cols-2 gap-2 items-center"><kbd class="bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded text-xs font-mono">g y</kbd><span>Sygnały</span></div>
+        <div class="grid grid-cols-2 gap-2 items-center"><kbd class="bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded text-xs font-mono">g b</kbd><span>Przetargi</span></div>
         <div class="grid grid-cols-2 gap-2 items-center"><kbd class="bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded text-xs font-mono">g d</kbd><span>Dashboard</span></div>
         <div class="grid grid-cols-2 gap-2 items-center"><kbd class="bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded text-xs font-mono">g c</kbd><span>Kontakty</span></div>
         <div class="grid grid-cols-2 gap-2 items-center"><kbd class="bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded text-xs font-mono">g p</kbd><span>Pipeline</span></div>
@@ -58,111 +64,562 @@ tailwind.config = {
   </div>
 </div>
 
-<!-- TOPBAR -->
-<header class="bg-slate-900 text-white shadow-lg dark:bg-slate-950">
-  <div class="max-w-screen-2xl mx-auto px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-6">
-      <div class="text-xl font-bold flex items-center gap-2">
-        <span>🏒</span><span>GAMAK CRM</span>
-        <span class="text-xs bg-brand-600 px-2 py-0.5 rounded ml-2">v0.2</span>
+<!-- SIDEBAR (Linear / Vercel style) -->
+<aside class="app-header">
+  <div class="sidebar-inner">
+
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-logo">G</div>
+      <div class="brand-meta">
+        <div class="brand-name">GAMAK CRM</div>
+        <div class="brand-sub">v0.3 · local</div>
       </div>
-      <nav class="flex gap-1 text-sm">
-        <button @click="view='dashboard'" :class="view==='dashboard' ? 'bg-brand-600' : 'hover:bg-slate-800'" class="px-3 py-1.5 rounded transition">📊 Dashboard</button>
-        <button @click="view='contacts'" :class="view==='contacts' ? 'bg-brand-600' : 'hover:bg-slate-800'" class="px-3 py-1.5 rounded transition">👥 Kontakty <span class="ml-1 text-xs opacity-70" x-text="contacts.length"></span></button>
-        <button @click="view='pipeline'" :class="view==='pipeline' ? 'bg-brand-600' : 'hover:bg-slate-800'" class="px-3 py-1.5 rounded transition">🎯 Pipeline <span class="ml-1 text-xs opacity-70" x-text="deals.filter(d=>d.status==='open' || !d.status).length"></span></button>
-        <button @click="view='tasks'" :class="view==='tasks' ? 'bg-brand-600' : 'hover:bg-slate-800'" class="px-3 py-1.5 rounded transition">✅ Zadania <span class="ml-1 text-xs opacity-70" x-text="tasks.filter(t=>t.status!=='done').length"></span></button>
-        <button @click="view='companies'" :class="view==='companies' ? 'bg-brand-600' : 'hover:bg-slate-800'" class="px-3 py-1.5 rounded transition">🏢 Firmy</button>
-        <button @click="view='reports'; initReports()" :class="view==='reports' ? 'bg-brand-600' : 'hover:bg-slate-800'" class="px-3 py-1.5 rounded transition">📈 Reports</button>
-        <button @click="view='settings'" :class="view==='settings' ? 'bg-brand-600' : 'hover:bg-slate-800'" class="px-3 py-1.5 rounded transition">⚙️ Ustawienia</button>
-      </nav>
     </div>
-    <div class="flex items-center gap-2">
-      <input type="text" x-model="globalSearch" @input="onGlobalSearch()" placeholder="🔍 Szukaj globalnie... (Ctrl+K)" class="px-3 py-1.5 rounded bg-slate-800 text-sm w-64 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500">
-      <button @click="toggleDarkMode()" class="px-2 py-1.5 rounded hover:bg-slate-800 text-sm" :title="darkMode ? 'Light mode' : 'Dark mode'" x-text="darkMode ? '☀️' : '🌙'"></button>
-      <button @click="showShortcutsHelp=true" class="px-2 py-1.5 rounded hover:bg-slate-800 text-sm" title="Skróty (?)"></button>
+
+    <!-- Group: Praca -->
+    <div class="nav-group">
+      <div class="nav-label">Praca</div>
+      <button class="nav-item" :class="view==='today' && 'active'" @click="view='today'">
+        <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Dzisiaj</span>
+        <span class="nav-badge" x-text="overdueTasks.length + todayTasks.length" x-show="overdueTasks.length + todayTasks.length > 0"></span>
+      </button>
+      <button class="nav-item" :class="view==='dashboard' && 'active'" @click="view='dashboard'; initDashboard()">
+        <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" :class="view==='tasks' && 'active'" @click="view='tasks'">
+        <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        <span>Zadania</span>
+        <span class="nav-badge" x-text="tasks.filter(t=>t.status!=='done').length" x-show="tasks.filter(t=>t.status!=='done').length > 0"></span>
+      </button>
+      <button class="nav-item" :class="view==='pipeline' && 'active'" @click="view='pipeline'">
+        <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17L17 7"/></svg>
+        <span>Pipeline</span>
+        <span class="nav-badge" x-text="deals.filter(d=>d.status==='open' || !d.status).length" x-show="deals.filter(d=>d.status==='open' || !d.status).length > 0"></span>
+      </button>
     </div>
+
+    <!-- Group: CRM -->
+    <div class="nav-group">
+      <div class="nav-label">CRM</div>
+      <button class="nav-item" :class="view==='contacts' && 'active'" @click="view='contacts'">
+        <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        <span>Kontakty</span>
+        <span class="nav-badge" x-text="contacts.length > 999 ? `${(contacts.length/1000).toFixed(1)}k` : contacts.length" x-show="contacts.length > 0"></span>
+      </button>
+      <button class="nav-item" :class="view==='companies' && 'active'" @click="view='companies'">
+        <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        <span>Firmy</span>
+      </button>
+      <button class="nav-item" :class="view==='reports' && 'active'" @click="view='reports'; initReports()">
+        <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg>
+        <span>Raporty</span>
+      </button>
+    </div>
+
+    <!-- Group: Sygnały -->
+    <div class="nav-group">
+      <div class="nav-label">Sygnały</div>
+      <button class="nav-item" :class="view==='signals' && 'active'" @click="view='signals'">
+        <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span>Sygnały</span>
+        <span class="nav-badge" x-text="pendingSignals.length" x-show="pendingSignals.length > 0"></span>
+      </button>
+      <button class="nav-item" :class="view==='tenders' && 'active'" @click="view='tenders'">
+        <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+        <span>Przetargi</span>
+        <span class="nav-badge" x-text="tenders.length > 999 ? `${(tenders.length/1000).toFixed(1)}k` : tenders.length" x-show="tenders.length > 0"></span>
+      </button>
+      <button class="nav-item" :class="view==='settings' && 'active'" @click="view='settings'">
+        <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span>Ustawienia</span>
+      </button>
+    </div>
+
+    <!-- Sidebar search (theme + skróty są w main topbarze — Linear style) -->
+    <div class="app-actions">
+      <div class="search-wrap">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" x-model="globalSearch" @input="onGlobalSearch()" placeholder="Szukaj... (Ctrl+K)" class="app-search">
+      </div>
+    </div>
+
+    <!-- User profile footer -->
+    <div class="sidebar-user">
+      <div class="avatar avatar-sm">DK</div>
+      <div class="user-meta">
+        <div class="user-name">Daniel Klimczak</div>
+        <div class="user-role">GAMAK · Owner</div>
+      </div>
+    </div>
+
   </div>
-</header>
+</aside>
 
 <!-- MAIN -->
-<main class="flex-1 max-w-screen-2xl mx-auto w-full p-4">
+<main class="app-main flex-1 max-w-screen-2xl mx-auto w-full p-4">
 
-  <!-- =================== DASHBOARD =================== -->
-  <div x-show="view==='dashboard'">
-    <h1 class="text-2xl font-bold mb-4">Dashboard</h1>
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-      <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4">
-        <div class="text-sm text-slate-500 dark:text-slate-400">Kontakty</div>
-        <div class="text-3xl font-bold text-brand-700 dark:text-brand-400" x-text="contacts.length"></div>
-        <div class="text-xs text-slate-400 mt-1" x-text="`${contacts.filter(c=>c.category==='B2B').length} B2B · ${contacts.filter(c=>c.category==='JST'||c.category==='JST-jednostka').length} JST`"></div>
-      </div>
-      <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4">
-        <div class="text-sm text-slate-500 dark:text-slate-400">Aktywne Deals</div>
-        <div class="text-3xl font-bold text-emerald-700 dark:text-emerald-400" x-text="deals.filter(d=>d.status==='open' || !d.status).length"></div>
-        <div class="text-xs text-slate-400 mt-1" x-text="`Wartość: ${formatCurrency(deals.filter(d=>d.status==='open' || !d.status).reduce((s,d)=>s+(d.value||0),0))}`"></div>
-      </div>
-      <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4">
-        <div class="text-sm text-slate-500 dark:text-slate-400">Zadania pilne</div>
-        <div class="text-3xl font-bold text-amber-600 dark:text-amber-400" x-text="urgentTasks.length"></div>
-        <div class="text-xs text-slate-400 mt-1">Deadline w 7 dni</div>
-      </div>
-      <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4">
-        <div class="text-sm text-slate-500 dark:text-slate-400">Win Rate</div>
-        <div class="text-3xl font-bold" x-text="winRate + '%'"></div>
-        <div class="text-xs text-slate-400 mt-1" x-text="`${deals.filter(d=>d.status==='won').length} won / ${deals.filter(d=>d.status==='lost').length} lost`"></div>
-      </div>
+  <!-- ─── TOPBAR (sticky w main area) ─── -->
+  <div class="main-topbar">
+    <div class="topbar-breadcrumb">
+      <span class="breadcrumb-app">GAMAK CRM</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <span class="breadcrumb-view" x-text="viewLabel()"></span>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
-      <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4">
-        <h2 class="font-semibold mb-3">📌 Najpilniejsze zadania</h2>
-        <div x-show="urgentTasks.length === 0" class="text-slate-400 text-sm">Brak pilnych zadań</div>
-        <div class="space-y-2">
-          <template x-for="t in urgentTasks.slice(0,8)" :key="t.id">
-            <div class="flex items-start justify-between p-2 bg-slate-50 dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600 cursor-pointer" @click="editTask(t)">
-              <div class="flex-1">
-                <div class="font-medium text-sm" x-text="t.title"></div>
-                <div class="text-xs text-slate-500" x-text="t.contactName || ''"></div>
-              </div>
-              <div class="text-xs px-2 py-1 rounded" :class="t.daysLeft < 0 ? 'bg-red-100 text-red-700' : t.daysLeft <= 1 ? 'bg-amber-100 text-amber-700' : 'bg-blue-100 text-blue-700'" x-text="t.daysLeft < 0 ? `${-t.daysLeft}d po` : t.daysLeft === 0 ? 'dziś' : `${t.daysLeft}d`"></div>
-            </div>
-          </template>
-        </div>
-      </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" @click="view='signals'" title="Sygnały do decyzji">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <span class="icon-btn-dot" x-show="pendingSignals.length > 0"></span>
+        <span class="icon-btn-count" x-show="pendingSignals.length > 0" x-text="pendingSignals.length"></span>
+      </button>
 
-      <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4">
-        <h2 class="font-semibold mb-3">📊 Pipeline (<span x-text="activePipeline?.name"></span>)</h2>
-        <div class="space-y-2">
-          <template x-for="stage in activeStages" :key="stage.id">
-            <div class="flex items-center justify-between p-2 hover:bg-slate-50 dark:hover:bg-slate-700 rounded cursor-pointer" @click="view='pipeline'">
-              <div class="flex items-center gap-2">
-                <div class="w-3 h-3 rounded-full" :style="`background:${stage.color}`"></div>
-                <span class="text-sm" x-text="stage.name"></span>
-              </div>
-              <div class="flex items-center gap-3 text-xs">
-                <span class="text-slate-500" x-text="`${dealsAtStage(stage.id).length} deals`"></span>
-                <span class="font-semibold" x-text="formatCurrency(dealsAtStage(stage.id).reduce((s,d)=>s+(d.value||0),0))"></span>
-              </div>
-            </div>
-          </template>
-        </div>
-      </div>
-    </div>
+      <button class="icon-btn" @click="newTask()" title="Nowe zadanie">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      </button>
 
-    <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4">
-      <h2 class="font-semibold mb-3">📞 Ostatnio kontaktowani (top 10)</h2>
-      <div class="space-y-1">
-        <template x-for="c in topRecentContacts" :key="c.id">
-          <div class="flex items-center justify-between py-2 px-2 hover:bg-slate-50 dark:hover:bg-slate-700 rounded cursor-pointer" @click="editContact(c)">
-            <div class="flex-1">
-              <span class="font-medium text-sm" x-text="c.fullName || c.email"></span>
-              <span class="text-xs text-slate-500 ml-2" x-text="c.company || ''"></span>
-            </div>
-            <div class="text-xs text-slate-400" x-text="formatDate(c.lastSeen)"></div>
-            <span class="text-xs px-2 py-0.5 rounded ml-3" :class="categoryColor(c.category)" x-text="c.category"></span>
-          </div>
+      <button class="icon-btn" @click="toggleDarkMode()" :title="darkMode ? 'Light mode' : 'Dark mode'">
+        <template x-if="!darkMode">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
         </template>
+        <template x-if="darkMode">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </template>
+      </button>
+
+      <button class="icon-btn" @click="showShortcutsHelp=true" title="Skróty (?)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+      </button>
+
+      <div class="topbar-user">
+        <div class="avatar avatar-sm">DK</div>
+        <div class="topbar-user-meta">
+          <div class="topbar-user-name">Daniel Klimczak</div>
+          <div class="topbar-user-role">GAMAK · Owner</div>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <!-- =================== TODAY =================== -->
+  <div x-show="view==='today'">
+
+    <!-- PAGE HEAD -->
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Dzisiaj</h1>
+        <p class="page-subtitle" x-text="dashboardSubtitle()"></p>
+      </div>
+      <button @click="newTask()" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        Nowe zadanie
+      </button>
+    </div>
+
+    <!-- 4 STAT CARDS -->
+    <div class="bento mb-16">
+      <div class="card col-3">
+        <div class="stat-label"><span class="dot-status" style="background: var(--red)"></span>Po terminie</div>
+        <div class="stat-value danger" x-text="overdueTasks.length"></div>
+        <div class="stat-trend">zadań do nadrobienia</div>
+      </div>
+      <div class="card col-3">
+        <div class="stat-label"><span class="dot-status" style="background: var(--amber)"></span>Na dziś</div>
+        <div class="stat-value warn" x-text="todayTasks.length"></div>
+        <div class="stat-trend">w kalendarzu</div>
+      </div>
+      <div class="card col-3">
+        <div class="stat-label"><span class="dot-status" style="background: var(--violet)"></span>Bez next action</div>
+        <div class="stat-value gradient" x-text="dealsMissingNextAction.length"></div>
+        <div class="stat-trend">deali w aktywnym pipeline</div>
+      </div>
+      <div class="card col-3">
+        <div class="stat-label"><span class="dot-status" style="background: var(--emerald)"></span>Terminy 14 dni</div>
+        <div class="stat-value success" x-text="upcomingDeals.length"></div>
+        <div class="stat-trend">deali do zamknięcia</div>
+      </div>
+    </div>
+
+    <!-- TASK LISTS -->
+    <div class="bento mb-16">
+      <div class="card col-6">
+        <div class="card-head">
+          <h3 class="card-title">Zadania po terminie i na dziś</h3>
+          <a class="card-action" @click="view='tasks'">Wszystkie →</a>
+        </div>
+        <div x-show="overdueTasks.length + todayTasks.length === 0" class="empty-state">Brak zadań na teraz</div>
+        <div class="list">
+          <template x-for="t in [...overdueTasks, ...todayTasks]" :key="t.id">
+            <div class="list-item" @click="editTask(t)">
+              <input type="checkbox" class="list-check" :checked="t.status==='done'" @click.stop @change="toggleTask(t)">
+              <div class="list-body">
+                <div class="list-title" x-text="t.title"></div>
+                <div class="list-meta" x-text="[t.dealName, t.contactName, t.companyName].filter(Boolean).join(' · ') || '—'"></div>
+              </div>
+              <span class="pill" :class="t.daysLeft < 0 ? 'pill-red' : 'pill-amber'" x-text="daysUntilLabel(t.dueDate)"></span>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <h3 class="card-title">Następne 7 dni</h3>
+          <a class="card-action" @click="view='tasks'">Kalendarz →</a>
+        </div>
+        <div x-show="nextDueTasks.length === 0" class="empty-state">Brak zadań w najbliższych 7 dniach</div>
+        <div class="list">
+          <template x-for="t in nextDueTasks.slice(0,10)" :key="t.id">
+            <div class="list-item" @click="editTask(t)">
+              <input type="checkbox" class="list-check" :checked="t.status==='done'" @click.stop @change="toggleTask(t)">
+              <div class="list-body">
+                <div class="list-title" x-text="t.title"></div>
+                <div class="list-meta" x-text="[t.dealName, t.contactName, t.companyName].filter(Boolean).join(' · ') || '—'"></div>
+              </div>
+              <span class="pill pill-blue" x-text="daysUntilLabel(t.dueDate)"></span>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEALS LISTS -->
+    <div class="bento mb-16">
+      <div class="card col-6">
+        <div class="card-head">
+          <h3 class="card-title">Deale bez następnego kroku</h3>
+          <a class="card-action" @click="view='pipeline'; pipelineMissingActionOnly=true">Otwórz Pipeline →</a>
+        </div>
+        <div x-show="dealsMissingNextAction.length === 0" class="empty-state">Wszystkie otwarte deale mają next action</div>
+        <div class="list">
+          <template x-for="d in dealsMissingNextAction.slice(0,10)" :key="d.id">
+            <div class="list-item">
+              <div class="list-body" @click="editDeal(d)" style="cursor:pointer">
+                <div class="list-title" x-text="d.name"></div>
+                <div class="list-meta" x-text="[d.companyName, d.stage, d.value ? formatCurrency(d.value) : ''].filter(Boolean).join(' · ')"></div>
+              </div>
+              <button @click.stop="newTaskForDeal(d)" class="btn-primary" style="height:30px;padding:0 10px;font-size:11.5px;">+ Next</button>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <h3 class="card-title">Terminy dealów do 14 dni</h3>
+          <a class="card-action" @click="view='pipeline'">Pipeline →</a>
+        </div>
+        <div x-show="upcomingDeals.length === 0" class="empty-state">Brak bliskich terminów</div>
+        <div class="list">
+          <template x-for="d in upcomingDeals.slice(0,10)" :key="d.id">
+            <div class="list-item" @click="editDeal(d)">
+              <div class="list-body">
+                <div class="list-title" x-text="d.name"></div>
+                <div class="list-meta" x-text="[d.companyName, d.stage, d.value ? formatCurrency(d.value) : ''].filter(Boolean).join(' · ')"></div>
+              </div>
+              <span class="pill" :class="daysUntil(d.dueDate) <= 3 ? 'pill-red' : 'pill-amber'" x-text="daysUntilLabel(d.dueDate)"></span>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP KONTAKTY -->
+    <div class="bento">
+      <div class="card col-12">
+        <div class="card-head">
+          <h3 class="card-title">Top kontakty do ruszenia</h3>
+          <a class="card-action" @click="view='contacts'">Wszystkie →</a>
+        </div>
+        <div x-show="priorityContacts.length === 0" class="empty-state">Brak kontaktów z priorytetem</div>
+        <div class="contact-grid">
+          <template x-for="c in priorityContacts.slice(0,9)" :key="c.id">
+            <div class="contact-tile">
+              <div class="contact-tile-head" @click="editContact(c)" style="cursor:pointer">
+                <div class="avatar avatar-sm" x-text="(c.fullName || c.email || '?').substring(0,2).toUpperCase()"></div>
+                <div class="contact-tile-body">
+                  <div class="contact-tile-name" x-text="c.fullName || c.email"></div>
+                  <div class="contact-tile-meta" x-text="[c.company, c.category, c.status].filter(Boolean).join(' · ')"></div>
+                </div>
+                <span class="contact-score" x-text="c.score"></span>
+              </div>
+              <div class="contact-reasons">
+                <template x-for="r in c.reasons" :key="r">
+                  <span class="reason-chip" x-text="r"></span>
+                </template>
+              </div>
+              <button @click="newTaskForContact(c)" class="btn-primary" style="height:30px;padding:0 12px;font-size:11.5px;margin-top:8px;width:100%;">+ Follow-up</button>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =================== DASHBOARD (bento 1:1 z preview) =================== -->
+  <div x-show="view==='dashboard'">
+
+    <!-- PAGE HEAD -->
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle" x-text="dashboardSubtitle()"></p>
+      </div>
+      <button @click="newDeal()" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        Nowy deal
+      </button>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="bento mb-16">
+      <div class="card col-3">
+        <div class="stat-label"><span class="dot-status" style="background: var(--cyan)"></span>Kontakty</div>
+        <div class="stat-value gradient" x-text="contacts.length"></div>
+        <div class="stat-trend">
+          <span class="trend-pill trend-up" x-text="`${contacts.filter(c=>c.category==='B2B').length} B2B`"></span>
+          <span x-text="`· ${contacts.filter(c=>c.category==='JST'||c.category==='JST-jednostka').length} JST`"></span>
+        </div>
+      </div>
+
+      <div class="card col-3">
+        <div class="stat-label"><span class="dot-status" style="background: var(--emerald)"></span>Aktywne deale</div>
+        <div class="stat-value success" x-text="deals.filter(d=>d.status==='open' || !d.status).length"></div>
+        <div class="stat-trend" x-text="formatCurrency(deals.filter(d=>d.status==='open' || !d.status).reduce((s,d)=>s+(d.value||0),0))"></div>
+      </div>
+
+      <div class="card col-3">
+        <div class="stat-label"><span class="dot-status" style="background: var(--amber)"></span>Zadania pilne</div>
+        <div class="stat-value warn" x-text="urgentTasks.length"></div>
+        <div class="stat-trend">Deadline w 7 dni</div>
+      </div>
+
+      <div class="card col-3">
+        <div class="stat-label"><span class="dot-status" style="background: var(--violet)"></span>Win rate</div>
+        <div class="stat-value gradient" x-text="winRate + '%'"></div>
+        <div class="stat-trend">
+          <span class="trend-pill trend-up" x-text="`${deals.filter(d=>d.status==='won').length} won`"></span>
+          <span x-text="`· ${deals.filter(d=>d.status==='lost').length} lost`"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIPELINE VALUE + WIN RATE BAR -->
+    <div class="bento mb-16">
+      <div class="card col-8" style="padding: 26px 28px;">
+        <div class="card-head">
+          <div>
+            <div class="stat-label" style="margin-bottom: 4px;">Wartość pipeline'a</div>
+            <div class="stat-value gradient" style="font-size: 40px; margin-bottom: 4px;" x-text="formatCurrency(openDealsInActivePipeline.reduce((s,d)=>s+(d.value||0),0))"></div>
+            <div class="stat-trend">
+              <span class="trend-pill trend-up" x-text="`${openDealsInActivePipeline.length} otwartych`"></span>
+              <span x-text="`· ${activePipeline?.name || 'Pipeline'}`"></span>
+            </div>
+          </div>
+        </div>
+        <div class="chart-wrap-lg">
+          <canvas id="chart-dashboard-pipeline"></canvas>
+        </div>
+      </div>
+
+      <div class="card col-4">
+        <div class="card-head">
+          <h3 class="card-title">Win rate</h3>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 18px;">
+          <div class="stat-value" style="font-size: 32px;" x-text="winRate + '%'"></div>
+          <span class="trend-pill trend-up" x-show="winRate > 0">↑ deals</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px;">
+              <span style="color: var(--text-muted);">Wygrane</span>
+              <span style="font-weight: 700; font-variant-numeric: tabular-nums;" x-text="deals.filter(d=>d.status==='won').length"></span>
+            </div>
+            <div style="height: 6px; background: var(--panel-2); border-radius: 999px; overflow: hidden;">
+              <div :style="`height:100%;width:${winRate}%;background:var(--gradient);border-radius:999px;`"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px;">
+              <span style="color: var(--text-muted);">Przegrane</span>
+              <span style="font-weight: 700; font-variant-numeric: tabular-nums;" x-text="deals.filter(d=>d.status==='lost').length"></span>
+            </div>
+            <div style="height: 6px; background: var(--panel-2); border-radius: 999px; overflow: hidden;">
+              <div :style="`height:100%;width:${100-winRate}%;background:var(--red);border-radius:999px;`"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px;">
+              <span style="color: var(--text-muted);">W toku</span>
+              <span style="font-weight: 700; font-variant-numeric: tabular-nums;" x-text="deals.filter(d=>d.status==='open' || !d.status).length"></span>
+            </div>
+            <div style="height: 6px; background: var(--panel-2); border-radius: 999px; overflow: hidden;">
+              <div :style="`height:100%;width:${Math.min(100, deals.filter(d=>d.status==='open' || !d.status).length * 4)}%;background:var(--cyan);border-radius:999px;`"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK LISTS -->
+    <div class="bento mb-16">
+      <div class="card col-6">
+        <div class="card-head">
+          <h3 class="card-title">Najpilniejsze zadania</h3>
+          <a class="card-action" @click="view='tasks'">Wszystkie zadania →</a>
+        </div>
+        <div x-show="urgentTasks.length === 0" class="empty-state">Brak pilnych zadań w najbliższych 7 dniach</div>
+        <div class="list">
+          <template x-for="t in urgentTasks.slice(0,7)" :key="t.id">
+            <div class="list-item" @click="editTask(t)">
+              <input type="checkbox" class="list-check" :checked="t.status==='done'" @click.stop @change="toggleTask(t)">
+              <div class="list-body">
+                <div class="list-title" x-text="t.title"></div>
+                <div class="list-meta" x-text="[t.dealName, t.contactName, t.companyName].filter(Boolean).join(' · ') || '—'"></div>
+              </div>
+              <span class="pill" :class="t.daysLeft < 0 ? 'pill-red' : t.daysLeft === 0 ? 'pill-amber' : 'pill-blue'" x-text="t.daysLeft < 0 ? `${-t.daysLeft}d po t.` : t.daysLeft === 0 ? 'Dzisiaj' : `${t.daysLeft}d`"></span>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <h3 class="card-title">Następne akcje</h3>
+          <a class="card-action" @click="view='tasks'">Wszystkie →</a>
+        </div>
+        <div x-show="nextActions.length === 0" class="empty-state">Brak otwartych zadań</div>
+        <div class="list">
+          <template x-for="t in nextActions.slice(0,7)" :key="t.id">
+            <div class="list-item" @click="editTask(t)">
+              <input type="checkbox" class="list-check" :checked="t.status==='done'" @click.stop @change="toggleTask(t)">
+              <div class="list-body">
+                <div class="list-title" x-text="t.title"></div>
+                <div class="list-meta" x-text="[t.dealName, t.contactName, t.companyName].filter(Boolean).join(' · ') || '—'"></div>
+              </div>
+              <span class="pill" :class="t.daysLeft !== null && t.daysLeft < 0 ? 'pill-red' : t.daysLeft === 0 ? 'pill-amber' : priorityColor(t.priority)" x-text="t.dueDate ? daysUntilLabel(t.dueDate) : (t.priority || '—')"></span>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIPELINE KANBAN INLINE -->
+    <div class="bento mb-16">
+      <div class="card col-12">
+        <div class="card-head">
+          <h3 class="card-title">Pipeline · <span x-text="activePipeline?.name || 'aktywny'"></span></h3>
+          <a class="card-action" @click="view='pipeline'">Otwórz pełen pipeline →</a>
+        </div>
+        <div class="kanban">
+          <template x-for="stage in activeStages.slice(0,5)" :key="stage.id">
+            <div class="kanban-col" :style="`--stage-color:${stage.color}`">
+              <div class="kanban-head">
+                <span class="kanban-name" x-text="stage.name"></span>
+                <span class="kanban-count" x-text="dealsAtStage(stage.id).length"></span>
+              </div>
+              <template x-for="d in dealsAtStage(stage.id).slice(0,4)" :key="d.id">
+                <div class="kanban-card" @click="editDeal(d)">
+                  <div class="kanban-card-title" x-text="d.name"></div>
+                  <div class="kanban-card-meta" x-text="d.companyName || d.contactName || '—'"></div>
+                  <div class="kanban-card-foot">
+                    <span class="pill" :class="d.category === 'JST' ? 'pill-violet' : 'pill-blue'" x-text="d.category || 'deal'"></span>
+                    <span class="kanban-card-value" x-text="d.value ? formatCurrency(d.value) : '—'"></span>
+                  </div>
+                </div>
+              </template>
+              <div x-show="dealsAtStage(stage.id).length === 0" class="kanban-empty">Brak</div>
+              <div x-show="dealsAtStage(stage.id).length > 4" class="kanban-more" @click="view='pipeline'" x-text="`+ ${dealsAtStage(stage.id).length - 4} więcej`"></div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM ROW: pipeline value chart + top contacts -->
+    <div class="bento">
+
+      <div class="card col-7">
+        <div class="card-head">
+          <h3 class="card-title">Wartość per etap</h3>
+          <a class="card-action" @click="view='reports'; initReports()">Raporty →</a>
+        </div>
+        <div class="chart-wrap-lg">
+          <canvas id="chart-dashboard-stages"></canvas>
+        </div>
+      </div>
+
+      <div class="card col-5">
+        <div class="card-head">
+          <h3 class="card-title">Ostatnio kontaktowani</h3>
+          <a class="card-action" @click="view='contacts'">Wszystkie →</a>
+        </div>
+        <div x-show="topRecentContacts.length === 0" class="empty-state">Brak ostatnich kontaktów</div>
+        <div class="list">
+          <template x-for="c in topRecentContacts.slice(0,6)" :key="c.id">
+            <div class="list-item" @click="editContact(c)">
+              <div class="avatar avatar-sm" x-text="(c.fullName || c.email || '?').substring(0,2).toUpperCase()"></div>
+              <div class="list-body">
+                <div class="list-title" x-text="c.fullName || c.email"></div>
+                <div class="list-meta" x-text="[c.company, formatDate(c.lastSeen)].filter(Boolean).join(' · ')"></div>
+              </div>
+              <span class="pill" :class="categoryColor(c.category)" x-text="c.category || '—'"></span>
+            </div>
+          </template>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =================== SIGNALS =================== -->
+  <div x-show="view==='signals'">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h1 class="text-2xl font-bold">Sygnały</h1>
+        <div class="text-sm text-slate-500 dark:text-slate-400">Lokalna kolejka decyzji pod AUTOFIRMA: MAIL, Cloud CSO i Notification Hub. Nic nie zapisuje się bez kliknięcia.</div>
+      </div>
+      <div class="text-sm text-slate-500">Otwartych: <span class="font-semibold" x-text="pendingSignals.length"></span></div>
+    </div>
+
+    <div x-show="pendingSignals.length === 0" class="bg-white dark:bg-slate-800 rounded-lg shadow p-8 text-center text-slate-400">
+      Brak sygnałów do decyzji.
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+      <template x-for="s in pendingSignals" :key="s.id">
+        <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4 border dark:border-slate-700">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs px-2 py-0.5 rounded" :class="signalPriorityColor(s.priority)" x-text="s.priority"></span>
+                <span class="text-xs text-slate-500" x-text="s.source"></span>
+                <span class="text-xs text-slate-400" x-text="formatDateTime(s.createdAt)"></span>
+              </div>
+              <h2 class="font-semibold truncate" x-text="s.title"></h2>
+            </div>
+            <button @click="markSignal(s, 'dismissed')" class="text-xs text-slate-500 hover:text-red-600">Odrzuć</button>
+          </div>
+
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-3" x-text="s.summary"></p>
+          <div class="text-xs text-slate-500 mb-3" x-show="s.contactEmail || s.companyName">
+            <span x-text="s.contactEmail"></span>
+            <span x-show="s.contactEmail && s.companyName"> · </span>
+            <span x-text="s.companyName"></span>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button @click="signalToTask(s)" class="bg-brand-600 hover:bg-brand-700 text-white px-3 py-1.5 rounded text-sm">Utwórz zadanie</button>
+            <button @click="signalToDeal(s)" class="border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 px-3 py-1.5 rounded text-sm">Utwórz deal</button>
+            <button @click="signalToActivity(s)" class="border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 px-3 py-1.5 rounded text-sm">Dodaj aktywność</button>
+          </div>
+        </div>
+      </template>
     </div>
   </div>
 
@@ -170,7 +627,7 @@ tailwind.config = {
   <div x-show="view==='contacts'">
     <div class="flex items-center justify-between mb-4">
       <h1 class="text-2xl font-bold">Kontakty <span class="text-base font-normal text-slate-500" x-text="`(${filteredContacts.length} z ${contacts.length})`"></span></h1>
-      <div class="flex gap-2">
+      <div class="flex flex-wrap gap-2 justify-end">
         <button @click="newContact()" class="bg-brand-600 hover:bg-brand-700 text-white px-3 py-1.5 rounded text-sm">+ Nowy (N)</button>
         <button @click="exportContactsCSV()" class="border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 px-3 py-1.5 rounded text-sm">📤 Export CSV</button>
       </div>
@@ -282,7 +739,7 @@ tailwind.config = {
         <div class="flex items-center justify-between mt-3 text-sm">
           <div class="text-slate-500" x-text="`Strona ${contactsPage} / ${contactsTotalPages} · ${filteredContacts.length} kontaktów`"></div>
           <div class="flex gap-1">
-            <button @click="contactsPage = Math.max(1, contactsPage-1)" :disabled="contactsPage === 1" class="px-3 py-1 border dark:border-slate-600 rounded disabled:opacity-30">← Prev</button>
+            <button @click="contactsPage = Math.max(1, contactsPage-1)" :disabled="contactsPage === 1" class="px-3 py-1 border dark:border-slate-600 rounded disabled:opacity-30"> Prev</button>
             <button @click="contactsPage = Math.min(contactsTotalPages, contactsPage+1)" :disabled="contactsPage === contactsTotalPages" class="px-3 py-1 border dark:border-slate-600 rounded disabled:opacity-30">Next →</button>
           </div>
         </div>
@@ -300,8 +757,17 @@ tailwind.config = {
             <option :value="p.id" x-text="`${p.icon} ${p.name}`"></option>
           </template>
         </select>
+        <button @click="pipelineMissingActionOnly = !pipelineMissingActionOnly"
+                :class="pipelineMissingActionOnly ? 'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-900 dark:text-amber-100 dark:border-amber-700' : 'border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700'"
+                class="border px-3 py-1.5 rounded text-sm">
+          Bez next action: <span x-text="dealsMissingNextActionCount"></span>
+        </button>
+        <button x-show="pipelineMissingActionOnly" @click="pipelineMissingActionOnly=false" class="text-xs text-slate-500 hover:text-slate-700">Wyczyść filtr</button>
       </div>
       <button @click="newDeal()" class="bg-brand-600 hover:bg-brand-700 text-white px-3 py-1.5 rounded text-sm">+ Nowy deal (N)</button>
+    </div>
+    <div x-show="pipelineMissingActionOnly && dealsMissingNextActionCount === 0" class="bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 rounded p-3 mb-3 text-sm">
+      Wszystkie otwarte deale w tym pipeline mają następny krok.
     </div>
     <div class="overflow-x-auto pb-4">
       <div class="flex gap-3 min-w-max">
@@ -328,6 +794,16 @@ tailwind.config = {
                     <template x-for="tag in (d.tags||[])">
                       <span class="text-xs px-1.5 py-0.5 bg-brand-100 text-brand-800 rounded" x-text="tag"></span>
                     </template>
+                  </div>
+                  <template x-if="nextTaskForDeal(d.id)">
+                    <div class="mt-2 text-xs border-t dark:border-slate-600 pt-2 flex items-center gap-2 text-slate-600 dark:text-slate-300">
+                      <span class="font-semibold">Next:</span>
+                      <span class="truncate" x-text="nextTaskForDeal(d.id).title"></span>
+                      <span class="ml-auto whitespace-nowrap" x-text="daysUntilLabel(nextTaskForDeal(d.id).dueDate)"></span>
+                    </div>
+                  </template>
+                  <div x-show="!nextTaskForDeal(d.id)" class="mt-2 border-t dark:border-slate-600 pt-2">
+                    <button @click.stop="newTaskForDeal(d)" class="text-xs text-brand-700 dark:text-brand-400 hover:underline">+ Dodaj następny krok</button>
                   </div>
                 </div>
               </template>
@@ -436,6 +912,187 @@ tailwind.config = {
     </div>
   </div>
 
+  <!-- =================== TENDERS =================== -->
+  <div x-show="view==='tenders'">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h1 class="text-2xl font-bold">Przetargi <span class="text-base font-normal text-slate-500" x-text="`(${filteredTenders.length} z ${tenders.length})`"></span></h1>
+        <div class="text-sm text-slate-500 dark:text-slate-400">Radar BZP w CRM: filtruj, oznaczaj i twórz deale z przetargów.</div>
+      </div>
+      <div class="flex gap-2">
+        <button @click="refreshLatestTendersFast(7)" :disabled="tendersRefreshing" class="bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white px-3 py-1.5 rounded text-sm">
+          <span x-show="!tendersRefreshing">Pobierz najnowsze</span>
+          <span x-show="tendersRefreshing">Pobieram...</span>
+        </button>
+        <button @click="forceLoadTenders()" class="bg-brand-600 hover:bg-brand-700 text-white px-3 py-1.5 rounded text-sm">Importuj bazę 2026</button>
+        <button @click="exportTendersEmailReport('new')" class="bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white dark:text-slate-950 text-white px-3 py-1.5 rounded text-sm">Raport nowe</button>
+        <button @click="exportTendersEmailReport('visible')" class="border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 px-3 py-1.5 rounded text-sm">Raport widoczne</button>
+        <button @click="exportTendersCSV()" class="border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 px-3 py-1.5 rounded text-sm">Export CSV</button>
+      </div>
+    </div>
+    <div x-show="tendersRefreshMsg" class="mb-4 text-sm px-3 py-2 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" x-text="tendersRefreshMsg"></div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+      <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4">
+        <div class="text-sm text-slate-500 dark:text-slate-400">Wszystkie</div>
+        <div class="text-3xl font-bold" x-text="tenderStats.total"></div>
+      </div>
+      <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4">
+        <div class="text-sm text-slate-500 dark:text-slate-400">Pilne 80+</div>
+        <div class="text-3xl font-bold text-red-600" x-text="tenderStats.urgent"></div>
+      </div>
+      <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4">
+        <div class="text-sm text-slate-500 dark:text-slate-400">Aktywne</div>
+        <div class="text-3xl font-bold text-brand-700 dark:text-brand-400" x-text="tenderStats.active"></div>
+      </div>
+      <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4">
+        <div class="text-sm text-slate-500 dark:text-slate-400">Odrzucone materiałowo</div>
+        <div class="text-3xl font-bold text-amber-600" x-text="tenderStats.excluded"></div>
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4 mb-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 xl:grid-cols-8 gap-3">
+        <input type="text" x-model="tendersFilter.search" placeholder="Szukaj: gmina, Orlik, lodowisko, padel..." class="border border-slate-300 dark:border-slate-600 dark:bg-slate-700 rounded px-3 py-2 text-sm xl:col-span-2">
+        <select x-model="tendersFilter.segment" class="border border-slate-300 dark:border-slate-600 dark:bg-slate-700 rounded px-3 py-2 text-sm">
+          <option value="">Wszystkie segmenty</option>
+          <template x-for="s in tenderSegments" :key="s"><option :value="s" x-text="s"></option></template>
+        </select>
+        <select x-model="tendersFilter.surface" class="border border-slate-300 dark:border-slate-600 dark:bg-slate-700 rounded px-3 py-2 text-sm">
+          <option value="">Każda nawierzchnia</option>
+          <option value="preferred">Polipropylen/modułowa</option>
+          <option value="excluded">Inna nawierzchnia</option>
+          <option value="caution">Do sprawdzenia</option>
+          <option value="unknown">Brak danych</option>
+        </select>
+        <select x-model="tendersFilter.status" class="border border-slate-300 dark:border-slate-600 dark:bg-slate-700 rounded px-3 py-2 text-sm">
+          <option value="">Każdy status CRM</option>
+          <option value="new">Nowy</option>
+          <option value="review">Sprawdzić</option>
+          <option value="watch">Obserwuj</option>
+          <option value="rejected">Odrzucony</option>
+          <option value="deal_created">Deal w CRM</option>
+        </select>
+        <select x-model="tendersFilter.published" class="border border-slate-300 dark:border-slate-600 dark:bg-slate-700 rounded px-3 py-2 text-sm">
+          <option value="">Każda publikacja</option>
+          <option value="today">Opublikowane dzisiaj</option>
+          <option value="7">Ostatnie 7 dni</option>
+          <option value="30">Ostatnie 30 dni</option>
+        </select>
+        <select x-model="tendersFilter.deadline" class="border border-slate-300 dark:border-slate-600 dark:bg-slate-700 rounded px-3 py-2 text-sm">
+          <option value="">Każdy termin</option>
+          <option value="open">Tylko aktywne</option>
+          <option value="today">Termin dzisiaj</option>
+          <option value="tomorrow">Termin jutro</option>
+          <option value="7">Termin do 7 dni</option>
+          <option value="14">Termin do 14 dni</option>
+          <option value="expired">Po terminie</option>
+          <option value="missing">Bez terminu</option>
+        </select>
+        <input type="number" x-model.number="tendersFilter.minScore" min="0" max="100" class="border border-slate-300 dark:border-slate-600 dark:bg-slate-700 rounded px-3 py-2 text-sm" placeholder="Min score">
+        <input type="date" x-model="tendersFilter.deadlineFrom" title="Termin ofert od" class="border border-slate-300 dark:border-slate-600 dark:bg-slate-700 rounded px-3 py-2 text-sm">
+        <input type="date" x-model="tendersFilter.deadlineTo" title="Termin ofert do" class="border border-slate-300 dark:border-slate-600 dark:bg-slate-700 rounded px-3 py-2 text-sm">
+      </div>
+      <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+        <button @click="setTenderSort('publicationDate', 'desc', false)" class="border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 px-2 py-1 rounded">Najnowsze</button>
+        <button @click="setTenderSort('score', 'desc', false)" class="border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 px-2 py-1 rounded">Score 100 → 0</button>
+        <button @click="setTenderSort('submittingOffersDate', 'asc', false)" class="border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 px-2 py-1 rounded">Najpilniejsze</button>
+        <button @click="resetTendersFilter()" class="border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 px-2 py-1 rounded">Wyczyść</button>
+        <span class="text-slate-500">Sortowanie: <strong x-text="tenderSortLabel()"></strong></span>
+        <span class="ml-auto">Import z pliku: <input type="file" @change="importTendersFile($event)" accept=".jsonl,.json,.txt" class="ml-2"></span>
+      </div>
+    </div>
+
+    <div x-show="tenders.length === 0" class="bg-white dark:bg-slate-800 rounded-lg shadow p-8 text-center">
+      <div class="text-lg font-semibold mb-2">Brak przetargów w CRM</div>
+      <div class="text-sm text-slate-500 mb-4">Zaimportuj lokalną bazę radaru 2026.</div>
+      <button @click="forceLoadTenders()" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded text-sm">Importuj bazę 2026</button>
+    </div>
+
+    <div x-show="tenders.length > 0 && filteredTenders.length === 0" class="bg-white dark:bg-slate-800 rounded-lg shadow p-8 text-center">
+      <div class="text-lg font-semibold mb-2">Filtry daja 0 wynikow</div>
+      <div class="text-sm text-slate-500 mb-4">
+        W bazie jest <span class="font-semibold" x-text="tenders.length"></span> przetargow, ale obecne filtry nic nie pokazuja.
+      </div>
+      <div class="flex justify-center gap-2">
+        <button @click="resetTendersFilter()" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded text-sm">Wyczysc filtry</button>
+        <button @click="showAllTenders()" class="border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 px-4 py-2 rounded text-sm">Pokaz wszystko</button>
+        <button @click="refreshLatestTendersFast(7)" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded text-sm">Pobierz najnowsze</button>
+      </div>
+    </div>
+
+    <div x-show="tenders.length > 0 && filteredTenders.length > 0" class="bg-white dark:bg-slate-800 rounded-lg shadow overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-slate-100 dark:bg-slate-700 text-left">
+          <tr>
+            <th class="px-3 py-2 cursor-pointer select-none hover:bg-slate-200 dark:hover:bg-slate-600" @click="setTenderSort('score', 'desc', true)">Score <span x-text="tenderSortMark('score')"></span></th>
+            <th class="px-3 py-2 cursor-pointer select-none hover:bg-slate-200 dark:hover:bg-slate-600" @click="setTenderSort('orderObject', 'asc', true)">Przetarg <span x-text="tenderSortMark('orderObject')"></span></th>
+            <th class="px-3 py-2 cursor-pointer select-none hover:bg-slate-200 dark:hover:bg-slate-600" @click="setTenderSort('organizationName', 'asc', true)">Zamawiający <span x-text="tenderSortMark('organizationName')"></span></th>
+            <th class="px-3 py-2">Segment</th>
+            <th class="px-3 py-2">Nawierzchnia</th>
+            <th class="px-3 py-2">PFU/SWZ</th>
+            <th class="px-3 py-2 cursor-pointer select-none hover:bg-slate-200 dark:hover:bg-slate-600" @click="setTenderSort('publicationDate', 'desc', true)">Publikacja <span x-text="tenderSortMark('publicationDate')"></span></th>
+            <th class="px-3 py-2 cursor-pointer select-none hover:bg-slate-200 dark:hover:bg-slate-600" @click="setTenderSort('submittingOffersDate', 'asc', true)">Termin ofert <span x-text="tenderSortMark('submittingOffersDate')"></span></th>
+            <th class="px-3 py-2">Status</th>
+            <th class="px-3 py-2">Akcje</th>
+          </tr>
+        </thead>
+        <tbody>
+          <template x-for="t in filteredTenders.slice(0, 300)" :key="`${t.id}-${tendersSort.field}-${tendersSort.dir}`">
+            <tr class="border-t dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700">
+              <td class="px-3 py-2">
+                <span class="inline-flex items-center justify-center w-12 h-8 rounded font-bold" :class="t.score >= 80 ? 'bg-red-100 text-red-700' : t.score >= 55 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'" x-text="t.score"></span>
+              </td>
+              <td class="px-3 py-2 min-w-[320px]">
+                <div class="font-medium" x-text="t.orderObject || 'Bez nazwy'"></div>
+                <div class="text-xs text-slate-500 mt-1">
+                  <span x-text="t.noticeNumber || t.bzpNumber || 'brak numeru'"></span>
+                  <span> · publikacja </span><span x-text="formatDate(t.publicationDate)"></span>
+                </div>
+                <div class="text-xs text-slate-500 mt-1" x-text="(t.reasons || []).slice(0,2).join(' · ')"></div>
+              </td>
+              <td class="px-3 py-2 min-w-[180px]">
+                <div x-text="t.organizationName || 'brak'"></div>
+                <div class="text-xs text-slate-500" x-text="t.organizationCity || ''"></div>
+              </td>
+              <td class="px-3 py-2 min-w-[180px]" x-text="tenderSegmentLabels(t)"></td>
+              <td class="px-3 py-2">
+                <span class="text-xs px-2 py-1 rounded" :class="tenderSurfaceColor(t)" x-text="tenderSurfaceLabel(t)"></span>
+              </td>
+              <td class="px-3 py-2 min-w-[150px]">
+                <span class="text-xs px-2 py-1 rounded" :class="tenderPfuColor(t)" x-text="tenderPfuLabel(t)"></span>
+                <div class="text-xs text-slate-500 mt-1" x-text="tenderPfuReason(t)"></div>
+                <div class="text-xs text-slate-400 mt-1" x-show="t.pfuScan?.documents_total !== undefined" x-text="`Dokumenty: ${t.pfuScan.documents_checked}/${t.pfuScan.documents_total}`"></div>
+              </td>
+              <td class="px-3 py-2 whitespace-nowrap">
+                <div x-text="formatDate(t.publicationDate) || 'brak'"></div>
+              </td>
+              <td class="px-3 py-2 whitespace-nowrap">
+                <div x-text="formatDate(t.submittingOffersDate) || 'brak'"></div>
+                <div class="text-xs text-slate-500" x-text="tenderDaysLeftLabel(t)"></div>
+              </td>
+              <td class="px-3 py-2">
+                <span class="text-xs px-2 py-1 rounded" :class="tenderStatusColor(t.crmStatus)" x-text="tenderStatusLabel(t.crmStatus)"></span>
+              </td>
+              <td class="px-3 py-2">
+                <div class="flex flex-wrap gap-1">
+                  <a x-show="t.pdfUrl" :href="t.pdfUrl" target="_blank" class="text-xs border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-600 px-2 py-1 rounded">PDF</a>
+                  <a x-show="tenderProcedureUrl(t)" :href="tenderProcedureUrl(t)" target="_blank" class="text-xs border border-brand-300 text-brand-700 hover:bg-brand-50 dark:hover:bg-brand-900/30 px-2 py-1 rounded">Postępowanie</a>
+                  <a x-show="tenderNoticeUrl(t)" :href="tenderNoticeUrl(t)" target="_blank" class="text-xs border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-600 px-2 py-1 rounded">Ogłoszenie</a>
+                  <button @click="markTender(t, 'review')" class="text-xs border border-amber-300 text-amber-700 hover:bg-amber-50 dark:hover:bg-amber-900/30 px-2 py-1 rounded">Sprawdź</button>
+                  <button @click="markTender(t, 'rejected')" class="text-xs border border-red-300 text-red-700 hover:bg-red-50 dark:hover:bg-red-900/30 px-2 py-1 rounded">Odrzuć</button>
+                  <button @click="probeTenderPfu(t)" :disabled="t.pfuChecking" class="text-xs border border-cyan-300 text-cyan-700 hover:bg-cyan-50 dark:hover:bg-cyan-900/30 disabled:opacity-50 px-2 py-1 rounded"><span x-show="!t.pfuChecking">PFU</span><span x-show="t.pfuChecking">...</span></button>
+                  <button @click="createDealFromTender(t)" class="text-xs bg-brand-600 hover:bg-brand-700 text-white px-2 py-1 rounded">Deal</button>
+                </div>
+              </td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+      <div class="p-3 text-xs text-slate-500 border-t dark:border-slate-700">Widok pokazuje maksymalnie 300 wyników po filtrach. Zawęź filtr, żeby pracować na krótszej liście.</div>
+    </div>
+  </div>
+
   <!-- =================== SETTINGS =================== -->
   <div x-show="view==='settings'">
     <h1 class="text-2xl font-bold mb-4">Ustawienia</h1>
@@ -535,6 +1192,12 @@ tailwind.config = {
 
     <!-- Tab: Info -->
     <div x-show="modalTab==='info'" class="p-4 grid grid-cols-2 gap-3">
+      <div x-show="editing.id" class="col-span-2 flex flex-wrap gap-2 bg-slate-50 dark:bg-slate-700 border dark:border-slate-600 rounded p-2">
+        <button @click="quickFollowup('call')" class="text-xs border dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-600 px-2 py-1 rounded">Telefon</button>
+        <button @click="quickFollowup('email')" class="text-xs border dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-600 px-2 py-1 rounded">Email</button>
+        <button @click="quickFollowup('meeting')" class="text-xs border dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-600 px-2 py-1 rounded">Spotkanie</button>
+        <button @click="quickFollowup('offer')" class="text-xs border dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-600 px-2 py-1 rounded">Oferta</button>
+      </div>
       <div><label class="text-xs text-slate-500">Email</label><input type="email" x-model="editing.email" class="border dark:border-slate-600 dark:bg-slate-700 w-full rounded px-2 py-1.5 text-sm"></div>
       <div><label class="text-xs text-slate-500">Pełna nazwa</label><input type="text" x-model="editing.fullName" class="border dark:border-slate-600 dark:bg-slate-700 w-full rounded px-2 py-1.5 text-sm"></div>
       <div><label class="text-xs text-slate-500">Imię</label><input type="text" x-model="editing.firstName" class="border dark:border-slate-600 dark:bg-slate-700 w-full rounded px-2 py-1.5 text-sm"></div>
@@ -648,6 +1311,7 @@ tailwind.config = {
     <div x-show="modalTab==='tasks'" class="p-4">
       <div x-show="!editing.id" class="text-sm text-slate-500">Zapisz kontakt aby zobaczyć zadania</div>
       <div x-show="editing.id">
+        <button @click="newTaskForContact(editing)" class="bg-brand-600 hover:bg-brand-700 text-white px-3 py-1.5 rounded text-sm mb-3">+ Dodaj zadanie</button>
         <div class="space-y-2">
           <template x-for="t in tasksForContact(editing.id)" :key="t.id">
             <div class="border dark:border-slate-700 rounded p-2 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer" @click="closeModal(); $nextTick(() => editTask(t))">
@@ -690,6 +1354,12 @@ tailwind.config = {
 
     <!-- Info -->
     <div x-show="modalTab==='info'" class="p-4 grid grid-cols-2 gap-3">
+      <div x-show="editing.id" class="col-span-2 flex flex-wrap gap-2 bg-slate-50 dark:bg-slate-700 border dark:border-slate-600 rounded p-2">
+        <button @click="quickFollowup('call')" class="text-xs border dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-600 px-2 py-1 rounded">Telefon</button>
+        <button @click="quickFollowup('email')" class="text-xs border dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-600 px-2 py-1 rounded">Email</button>
+        <button @click="quickFollowup('meeting')" class="text-xs border dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-600 px-2 py-1 rounded">Spotkanie</button>
+        <button @click="quickFollowup('offer')" class="text-xs border dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-600 px-2 py-1 rounded">Oferta</button>
+      </div>
       <div class="col-span-2"><label class="text-xs text-slate-500">Nazwa</label><input type="text" x-model="editing.name" class="border dark:border-slate-600 dark:bg-slate-700 w-full rounded px-2 py-1.5 text-sm"></div>
       <div><label class="text-xs text-slate-500">Pipeline</label>
         <select x-model="editing.pipelineId" class="border dark:border-slate-600 dark:bg-slate-700 w-full rounded px-2 py-1.5 text-sm">
@@ -772,6 +1442,7 @@ tailwind.config = {
       <div x-show="!editing.id" class="text-sm text-slate-500">Zapisz deal aby zobaczyć zadania</div>
       <div x-show="editing.id">
         <div class="space-y-2">
+          <button @click="newTaskForDeal(editing)" class="bg-brand-600 hover:bg-brand-700 text-white px-3 py-1.5 rounded text-sm mb-3">+ Dodaj zadanie</button>
           <template x-for="t in tasksForDeal(editing.id)" :key="t.id">
             <div class="border dark:border-slate-700 rounded p-2 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer" @click="closeModal(); $nextTick(() => editTask(t))">
               <div class="flex items-center gap-2">
@@ -843,6 +1514,10 @@ tailwind.config = {
           <option value="pending">Pending</option><option value="done">Done</option>
         </select>
       </div>
+      <div x-show="editing.dealName" class="col-span-2">
+        <label class="text-xs text-slate-500">Powiązany deal</label>
+        <input type="text" x-model="editing.dealName" disabled class="border dark:border-slate-600 dark:bg-slate-900 w-full rounded px-2 py-1.5 text-sm text-slate-500">
+      </div>
       <div class="col-span-2"><label class="text-xs text-slate-500">Notatki</label><textarea x-model="editing.notes" rows="4" class="border dark:border-slate-600 dark:bg-slate-700 w-full rounded px-2 py-1.5 text-sm"></textarea></div>
     </div>
     <div class="p-4 border-t dark:border-slate-700 bg-slate-50 dark:bg-slate-900 flex justify-between">
@@ -890,6 +1565,6 @@ tailwind.config = {
 </footer>
 
 </div>
-<script src="app.js"></script>
+<script src="app.js?v=20260526-deadline-filter-v1"></script>
 </body>
 </html>

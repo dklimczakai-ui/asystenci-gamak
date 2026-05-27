@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMAK CRM — Redesign Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<style>
+/* ─────────────────────────────────────────────────────────────
+   GAMAK CRM v0.3 — Design System
+   Style: Linear / Vercel dark · Cyan→Violet gradient · Bento
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* Brand */
+  --cyan: #08acf2;
+  --cyan-2: #22d3ee;
+  --violet: #7c5cff;
+  --violet-2: #a78bfa;
+  --gradient: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 100%);
+  --gradient-soft: linear-gradient(135deg, rgba(8,172,242,0.12) 0%, rgba(124,92,255,0.12) 100%);
+
+  /* Status colors */
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --blue: #3b82f6;
+
+  /* Radius / motion */
+  --r-sm: 8px;
+  --r: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─────── LIGHT THEME ─────── */
+html.light {
+  --bg: #f7f8fc;
+  --bg-2: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #fafbff;
+  --panel-hover: #f3f5fa;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --text: #0a0b14;
+  --text-muted: #5b6478;
+  --text-dim: #8b94a8;
+  --sidebar-bg: #0f1119;
+  --sidebar-text: rgba(241, 245, 249, 0.72);
+  --sidebar-text-active: #ffffff;
+  --sidebar-hover: rgba(255, 255, 255, 0.06);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.08), 0 8px 16px rgba(15, 23, 42, 0.04);
+  --grid: rgba(15, 23, 42, 0.04);
+}
+
+/* ─────── DARK THEME ─────── */
+html.dark {
+  --bg: #0a0b14;
+  --bg-2: #0d0f1a;
+  --panel: #11141f;
+  --panel-2: #161928;
+  --panel-hover: #1a1e2e;
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #f4f7fb;
+  --text-muted: rgba(203, 213, 225, 0.62);
+  --text-dim: rgba(148, 163, 184, 0.46);
+  --sidebar-bg: #0d0f1a;
+  --sidebar-text: rgba(203, 213, 225, 0.7);
+  --sidebar-text-active: #ffffff;
+  --sidebar-hover: rgba(255, 255, 255, 0.055);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --grid: rgba(255, 255, 255, 0.03);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(800px circle at 0% 0%, rgba(8, 172, 242, 0.04), transparent 50%),
+    radial-gradient(800px circle at 100% 100%, rgba(124, 92, 255, 0.04), transparent 50%),
+    var(--bg);
+}
+
+html.dark body {
+  background:
+    radial-gradient(900px circle at 10% 0%, rgba(8, 172, 242, 0.07), transparent 50%),
+    radial-gradient(900px circle at 90% 100%, rgba(124, 92, 255, 0.06), transparent 50%),
+    var(--bg);
+}
+
+/* ─────── LAYOUT ─────── */
+.shell {
+  display: grid;
+  grid-template-columns: 248px 1fr;
+  min-height: 100vh;
+}
+
+/* ─────── SIDEBAR ─────── */
+.sidebar {
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar::-webkit-scrollbar { width: 0; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+}
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  box-shadow: 0 8px 20px rgba(8, 172, 242, 0.28), 0 4px 10px rgba(124, 92, 255, 0.18);
+}
+
+.brand-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.brand-name {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nav-group { display: flex; flex-direction: column; gap: 2px; }
+
+.nav-label {
+  padding: 0 12px 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.32);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s var(--ease);
+  border: 1px solid transparent;
+}
+
+.nav-item:hover {
+  background: var(--sidebar-hover);
+  color: var(--sidebar-text-active);
+}
+
+.nav-item .nav-icon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+}
+
+.nav-item .nav-badge {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(8, 172, 242, 0.18) 0%, rgba(124, 92, 255, 0.18) 100%);
+  border-color: rgba(124, 92, 255, 0.32);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(8, 172, 242, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.nav-item.active .nav-icon { opacity: 1; }
+.nav-item.active .nav-badge { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 14px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.user-meta { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.user-name { color: #fff; font-size: 12.5px; font-weight: 600; }
+.user-role { color: rgba(255, 255, 255, 0.42); font-size: 10.5px; }
+
+/* ─────── MAIN ─────── */
+.main { padding: 24px 32px 48px; min-width: 0; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.search {
+  flex: 1;
+  max-width: 420px;
+  position: relative;
+}
+
+.search input {
+  width: 100%;
+  height: 38px;
+  padding: 0 14px 0 38px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  color: var(--text);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.15s var(--ease);
+}
+
+.search input::placeholder { color: var(--text-dim); }
+.search input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(8, 172, 242, 0.14);
+  background: var(--panel-2);
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-dim);
+  pointer-events: none;
+}
+
+.search kbd {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.topbar-actions { display: flex; gap: 8px; margin-left: auto; }
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: var(--r);
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.15s var(--ease);
+  position: relative;
+}
+
+.icon-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--panel-hover);
+}
+
+.icon-btn .dot {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  background: var(--gradient);
+  border: none;
+  border-radius: var(--r);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 8px 20px rgba(8, 172, 242, 0.18), 0 4px 8px rgba(124, 92, 255, 0.12);
+  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(8, 172, 242, 0.26), 0 6px 12px rgba(124, 92, 255, 0.18);
+}
+
+/* ─────── PAGE HEAD ─────── */
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 16px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0 0 4px;
+  color: var(--text);
+}
+
+.page-subtitle {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ─────── BENTO GRID ─────── */
+.bento {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(12, 1fr);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  position: relative;
+  transition: border-color 0.15s var(--ease), transform 0.15s var(--ease);
+  overflow: hidden;
+}
+
+.card:hover { border-color: var(--border-strong); }
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, rgba(8, 172, 242, 0.3), rgba(124, 92, 255, 0.3));
+  border-radius: var(--r-lg);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.card-glow:hover::before { opacity: 1; }
+
+/* Stat cards */
+.col-3 { grid-column: span 3; }
+.col-4 { grid-column: span 4; }
+.col-5 { grid-column: span 5; }
+.col-6 { grid-column: span 6; }
+.col-7 { grid-column: span 7; }
+.col-8 { grid-column: span 8; }
+.col-12 { grid-column: span 12; }
+
+@media (max-width: 1180px) {
+  .col-3, .col-4, .col-5, .col-6, .col-7, .col-8 { grid-column: span 12; }
+}
+
+.stat-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-label .dot-status {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.stat-value {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.stat-value.danger { color: var(--red); }
+.stat-value.warn { color: var(--amber); }
+.stat-value.success { color: var(--emerald); }
+
+.stat-value.gradient {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-trend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat-trend .trend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.trend-up { background: rgba(16, 185, 129, 0.12); color: var(--emerald); }
+.trend-down { background: rgba(239, 68, 68, 0.12); color: var(--red); }
+
+/* Section heading inside card */
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0;
+}
+
+.card-action {
+  font-size: 12px;
+  color: var(--cyan);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+html.dark .card-action { color: var(--cyan-2); }
+
+/* Sparkline / chart */
+.chart-wrap { position: relative; height: 80px; }
+.chart-wrap-lg { position: relative; height: 200px; }
+
+/* List items */
+.list { display: flex; flex-direction: column; gap: 8px; }
+
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--panel-2);
+  cursor: pointer;
+  transition: all 0.12s var(--ease);
+}
+
+.list-item:hover {
+  border-color: var(--border-strong);
+  background: var(--panel-hover);
+}
+
+.list-check {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 5px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.list-body { min-width: 0; flex: 1; }
+.list-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.list-meta { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill-red { background: rgba(239, 68, 68, 0.12); color: var(--red); }
+.pill-amber { background: rgba(245, 158, 11, 0.14); color: var(--amber); }
+.pill-emerald { background: rgba(16, 185, 129, 0.14); color: var(--emerald); }
+.pill-blue { background: rgba(59, 130, 246, 0.14); color: var(--blue); }
+.pill-violet { background: rgba(124, 92, 255, 0.14); color: var(--violet); }
+
+/* ─────── PIPELINE KANBAN ─────── */
+.kanban {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 8px;
+}
+
+@media (max-width: 1180px) {
+  .kanban { grid-template-columns: repeat(2, 1fr); }
+}
+
+.kanban-col {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 12px;
+  min-height: 280px;
+  position: relative;
+}
+
+.kanban-col::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.kanban-col[data-stage="lead"]::before { background: var(--blue); }
+.kanban-col[data-stage="qualified"]::before { background: var(--cyan); }
+.kanban-col[data-stage="proposal"]::before { background: var(--violet); }
+.kanban-col[data-stage="negotiation"]::before { background: var(--amber); }
+.kanban-col[data-stage="won"]::before { background: var(--emerald); }
+
+.kanban-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 6px 4px 8px;
+}
+
+.kanban-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.kanban-count {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.kanban-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.12s var(--ease);
+}
+
+.kanban-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.kanban-card-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; line-height: 1.35; }
+.kanban-card-meta { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+.kanban-card-foot { display: flex; align-items: center; justify-content: space-between; }
+.kanban-card-value { font-size: 12.5px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* ─────── THEME TOGGLE ─────── */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  cursor: pointer;
+}
+
+.theme-toggle button {
+  background: transparent;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.15s var(--ease);
+}
+
+.theme-toggle button.active {
+  background: var(--gradient);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(8, 172, 242, 0.24);
+}
+
+/* ─────── PREVIEW BANNER ─────── */
+.preview-banner {
+  background: var(--gradient-soft);
+  border: 1px solid rgba(124, 92, 255, 0.22);
+  border-radius: var(--r);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  font-size: 12.5px;
+}
+
+.preview-banner-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.preview-banner-label {
+  font-weight: 700;
+  color: var(--text);
+  margin-right: 4px;
+}
+
+.preview-banner-text { color: var(--text-muted); }
+
+/* SVG icons */
+svg { display: block; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ═══════ SIDEBAR ═══════ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">G</div>
+      <div class="brand-meta">
+        <div class="brand-name">GAMAK CRM</div>
+        <div class="brand-sub">v0.3 · local</div>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Praca</div>
+      <a class="nav-item active">
+        <span class="nav-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </span>
+        Dzisiaj
+        <span class="nav-badge">11</span>
+      </a>
+      <a class="nav-item">
+        <span class="nav-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>
+        </span>
+        Dashboard
+      </a>
+      <a class="nav-item">
+        <span class="nav-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </span>
+        Zadania
+        <span class="nav-badge">8</span>
+      </a>
+      <a class="nav-item">
+        <span class="nav-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17L17 7"/></svg>
+        </span>
+        Pipeline
+        <span class="nav-badge">23</span>
+      </a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">CRM</div>
+      <a class="nav-item">
+        <span class="nav-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </span>
+        Kontakty
+        <span class="nav-badge">1.8k</span>
+      </a>
+      <a class="nav-item">
+        <span class="nav-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        </span>
+        Firmy
+      </a>
+      <a class="nav-item">
+        <span class="nav-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        </span>
+        Dokumenty
+      </a>
+      <a class="nav-item">
+        <span class="nav-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 4 4 5-5"/></svg>
+        </span>
+        Raporty
+      </a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Sygnały</div>
+      <a class="nav-item">
+        <span class="nav-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </span>
+        Sygnały
+        <span class="nav-badge">5</span>
+      </a>
+      <a class="nav-item">
+        <span class="nav-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+        </span>
+        Przetargi
+        <span class="nav-badge">475</span>
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="avatar">DK</div>
+      <div class="user-meta">
+        <div class="user-name">Daniel Klimczak</div>
+        <div class="user-role">GAMAK · Owner</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════ MAIN ═══════ -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="search">
+        <span class="search-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </span>
+        <input type="text" placeholder="Szukaj kontaktów, firm, dealów...">
+        <kbd>⌘K</kbd>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="theme-toggle" id="theme-toggle">
+          <button id="btn-light" title="Light">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </button>
+          <button id="btn-dark" title="Dark">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+        </div>
+        <button class="icon-btn" title="Powiadomienia">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="dot"></span>
+        </button>
+        <button class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          Nowy deal
+        </button>
+      </div>
+    </div>
+
+    <!-- PREVIEW BANNER -->
+    <div class="preview-banner">
+      <div class="preview-banner-dot"></div>
+      <div>
+        <span class="preview-banner-label">Preview redesign v0.3</span>
+        <span class="preview-banner-text">Standalone podgląd · dummy data · zatwierdź żeby wdrożyć do real CRM</span>
+      </div>
+    </div>
+
+    <!-- PAGE HEAD -->
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Dzisiaj</h1>
+        <p class="page-subtitle">Wtorek, 27 maja 2026 · Zaległe zadania, follow-upy i deale bez next action</p>
+      </div>
+    </div>
+
+    <!-- STAT CARDS BENTO -->
+    <div class="bento" style="margin-bottom: 16px;">
+      <div class="card col-3">
+        <div class="stat-label"><span class="dot-status" style="background: var(--red)"></span>Po terminie</div>
+        <div class="stat-value danger">3</div>
+        <div class="stat-trend">
+          <span class="trend-pill trend-down">↓ 2 vs wczoraj</span>
+        </div>
+      </div>
+
+      <div class="card col-3">
+        <div class="stat-label"><span class="dot-status" style="background: var(--amber)"></span>Na dziś</div>
+        <div class="stat-value warn">8</div>
+        <div class="stat-trend">
+          <span class="trend-pill trend-up">↑ 1 vs wczoraj</span>
+        </div>
+      </div>
+
+      <div class="card col-3">
+        <div class="stat-label"><span class="dot-status" style="background: var(--violet)"></span>Bez next action</div>
+        <div class="stat-value gradient">12</div>
+        <div class="stat-trend">
+          <span style="color: var(--text-dim)">w aktywnym pipeline</span>
+        </div>
+      </div>
+
+      <div class="card col-3">
+        <div class="stat-label"><span class="dot-status" style="background: var(--emerald)"></span>Terminy 14 dni</div>
+        <div class="stat-value success">5</div>
+        <div class="stat-trend">
+          <span style="color: var(--text-dim)">deale do zamknięcia</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIPELINE VALUE — BIG CARD -->
+    <div class="bento" style="margin-bottom: 16px;">
+      <div class="card col-8" style="padding: 26px 28px;">
+        <div class="card-head">
+          <div>
+            <div class="stat-label" style="margin-bottom: 4px;">Wartość pipeline'a</div>
+            <div class="stat-value gradient" style="font-size: 44px; margin-bottom: 4px;">1 247 580 PLN</div>
+            <div class="stat-trend"><span class="trend-pill trend-up">↑ 23.4%</span><span>+ 237 420 PLN w 30 dni</span></div>
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <button class="icon-btn" style="width: auto; padding: 0 12px; font-size: 12px; font-weight: 600;">30D</button>
+            <button class="icon-btn" style="width: auto; padding: 0 12px; font-size: 12px; font-weight: 600; color: var(--text); border-color: var(--border-strong);">90D</button>
+            <button class="icon-btn" style="width: auto; padding: 0 12px; font-size: 12px; font-weight: 600;">YTD</button>
+          </div>
+        </div>
+        <div class="chart-wrap-lg">
+          <canvas id="chart-pipeline"></canvas>
+        </div>
+      </div>
+
+      <div class="card col-4">
+        <div class="card-head">
+          <h3 class="card-title">Win rate</h3>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 18px;">
+          <div class="stat-value" style="font-size: 32px;">34%</div>
+          <span class="trend-pill trend-up">↑ 4pp</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px;">
+              <span style="color: var(--text-muted);">Wygrane</span>
+              <span style="font-weight: 700; font-variant-numeric: tabular-nums;">12</span>
+            </div>
+            <div style="height: 6px; background: var(--panel-2); border-radius: 999px; overflow: hidden;">
+              <div style="height: 100%; width: 34%; background: var(--gradient); border-radius: 999px;"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px;">
+              <span style="color: var(--text-muted);">Przegrane</span>
+              <span style="font-weight: 700; font-variant-numeric: tabular-nums;">8</span>
+            </div>
+            <div style="height: 6px; background: var(--panel-2); border-radius: 999px; overflow: hidden;">
+              <div style="height: 100%; width: 22%; background: var(--red); border-radius: 999px;"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px;">
+              <span style="color: var(--text-muted);">W toku</span>
+              <span style="font-weight: 700; font-variant-numeric: tabular-nums;">15</span>
+            </div>
+            <div style="height: 6px; background: var(--panel-2); border-radius: 999px; overflow: hidden;">
+              <div style="height: 100%; width: 44%; background: var(--cyan); border-radius: 999px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK LISTS -->
+    <div class="bento" style="margin-bottom: 16px;">
+      <div class="card col-6">
+        <div class="card-head">
+          <h3 class="card-title">Zadania po terminie i na dziś</h3>
+          <a class="card-action">Zobacz wszystkie →</a>
+        </div>
+        <div class="list">
+          <div class="list-item">
+            <div class="list-check"></div>
+            <div class="list-body">
+              <div class="list-title">Chrzanów — złożyć dokumenty podmiotowe</div>
+              <div class="list-meta">ZP.272.3.TP.2026 · Padel Raze · 257 580 PLN netto</div>
+            </div>
+            <span class="pill pill-red">2 dni po t.</span>
+          </div>
+          <div class="list-item">
+            <div class="list-check"></div>
+            <div class="list-body">
+              <div class="list-title">Branio (B.R.A.) — oferta Elastic Pro ~360 m²</div>
+              <div class="list-meta">Padel Raze CEE · nawierzchnia</div>
+            </div>
+            <span class="pill pill-red">1 dzień po t.</span>
+          </div>
+          <div class="list-item">
+            <div class="list-check"></div>
+            <div class="list-body">
+              <div class="list-title">Karpacz — follow-up wynajem lodowiska 2027</div>
+              <div class="list-meta">karpacz@um.pl · sygnał z 05.05</div>
+            </div>
+            <span class="pill pill-amber">Dzisiaj</span>
+          </div>
+          <div class="list-item">
+            <div class="list-check"></div>
+            <div class="list-body">
+              <div class="list-title">Rajcza — mail z 8 pytaniami</div>
+              <div class="list-meta">DWD + SSM · BiznesZAI freelance · 22k FULL</div>
+            </div>
+            <span class="pill pill-amber">Dzisiaj</span>
+          </div>
+          <div class="list-item">
+            <div class="list-check"></div>
+            <div class="list-body">
+              <div class="list-title">Drawsko — sprawdzić status przedłużenia umowy</div>
+              <div class="list-meta">357/25/DR · do 06.08.2026</div>
+            </div>
+            <span class="pill pill-amber">Dzisiaj</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <h3 class="card-title">Następne 7 dni</h3>
+          <a class="card-action">Kalendarz →</a>
+        </div>
+        <div class="list">
+          <div class="list-item">
+            <div class="list-check"></div>
+            <div class="list-body">
+              <div class="list-title">Engo Kruszwica — ponaglenie ws. ceny rolby</div>
+              <div class="list-meta">brak odpowiedzi od 10.04</div>
+            </div>
+            <span class="pill pill-blue">Pt 30 maja</span>
+          </div>
+          <div class="list-item">
+            <div class="list-check"></div>
+            <div class="list-body">
+              <div class="list-title">PFU Wrocław Spartan 2w1 — wersja finalna</div>
+              <div class="list-meta">Wiesław weryfikuje · poprawki</div>
+            </div>
+            <span class="pill pill-blue">Pn 2 cze</span>
+          </div>
+          <div class="list-item">
+            <div class="list-check"></div>
+            <div class="list-body">
+              <div class="list-title">Blog gamak.eu — kolejny artykuł SEO</div>
+              <div class="list-meta">harmonogram 1/tydz · pillar /lodowiska</div>
+            </div>
+            <span class="pill pill-blue">Wt 3 cze</span>
+          </div>
+          <div class="list-item">
+            <div class="list-check"></div>
+            <div class="list-body">
+              <div class="list-title">GSC sprawdzić efekt F3 anti-kanibalizacja</div>
+              <div class="list-meta">14 dni po deploy 21.05</div>
+            </div>
+            <span class="pill pill-violet">Cz 4 cze</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIPELINE KANBAN -->
+    <div class="bento" style="margin-bottom: 16px;">
+      <div class="card col-12">
+        <div class="card-head">
+          <h3 class="card-title">Pipeline · Padel Raze</h3>
+          <a class="card-action">Otwórz pełen pipeline →</a>
+        </div>
+        <div class="kanban">
+
+          <div class="kanban-col" data-stage="lead">
+            <div class="kanban-head">
+              <span class="kanban-name">Lead</span>
+              <span class="kanban-count">6</span>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Karpacz wynajem lodowiska 2027</div>
+              <div class="kanban-card-meta">karpacz@um.pl</div>
+              <div class="kanban-card-foot">
+                <span class="pill pill-blue">JST</span>
+                <span class="kanban-card-value">~ 180k</span>
+              </div>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Klub padelowy Łódź</div>
+              <div class="kanban-card-meta">FB lead · 2 korty</div>
+              <div class="kanban-card-foot">
+                <span class="pill pill-blue">B2B</span>
+                <span class="kanban-card-value">~ 380k</span>
+              </div>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Klub Warszawa Mokotów</div>
+              <div class="kanban-card-meta">phone-in · 1 kort panoramic</div>
+              <div class="kanban-card-foot">
+                <span class="pill pill-blue">B2B</span>
+                <span class="kanban-card-value">~ 220k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kanban-col" data-stage="qualified">
+            <div class="kanban-head">
+              <span class="kanban-name">Qualified</span>
+              <span class="kanban-count">4</span>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Dorottya Pécs · 3 korty</div>
+              <div class="kanban-card-meta">Węgry · przekazane B.R.A.</div>
+              <div class="kanban-card-foot">
+                <span class="pill pill-violet">CEE</span>
+                <span class="kanban-card-value">~ 720k</span>
+              </div>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Branio Elastic Pro 360m²</div>
+              <div class="kanban-card-meta">B.R.A. nawierzchnia · zaległa oferta</div>
+              <div class="kanban-card-foot">
+                <span class="pill pill-violet">CEE</span>
+                <span class="kanban-card-value">~ 145k</span>
+              </div>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Rajcza · DWD + SSM</div>
+              <div class="kanban-card-meta">3-4 schroniska · BiznesZAI freelance</div>
+              <div class="kanban-card-foot">
+                <span class="pill pill-violet">B2B</span>
+                <span class="kanban-card-value">~ 22k FULL</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kanban-col" data-stage="proposal">
+            <div class="kanban-head">
+              <span class="kanban-name">Proposal</span>
+              <span class="kanban-count">3</span>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Chrzanów ZP.272.3.TP.2026</div>
+              <div class="kanban-card-meta">oferta najniższa · dokumenty do 15.05</div>
+              <div class="kanban-card-foot">
+                <span class="pill pill-emerald">JST</span>
+                <span class="kanban-card-value">257 580</span>
+              </div>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Engo NDI Oświęcim — rolba</div>
+              <div class="kanban-card-meta">oferta złożona · czekamy cena ENGO</div>
+              <div class="kanban-card-foot">
+                <span class="pill pill-amber">B2B</span>
+                <span class="kanban-card-value">~ 320k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kanban-col" data-stage="negotiation">
+            <div class="kanban-head">
+              <span class="kanban-name">Negotiation</span>
+              <span class="kanban-count">2</span>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">ICE PUMA Classic — zbiornik PE-HD</div>
+              <div class="kanban-card-meta">zapytanie o równoważność 23.04</div>
+              <div class="kanban-card-foot">
+                <span class="pill pill-amber">JST</span>
+                <span class="kanban-card-value">~ 180k</span>
+              </div>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Kruszwica rolba elektryczna</div>
+              <div class="kanban-card-meta">ponaglenie ENGO 30.05</div>
+              <div class="kanban-card-foot">
+                <span class="pill pill-amber">JST</span>
+                <span class="kanban-card-value">~ 285k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kanban-col" data-stage="won">
+            <div class="kanban-head">
+              <span class="kanban-name">Won</span>
+              <span class="kanban-count">8</span>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Drawsko Pomorskie 357/25</div>
+              <div class="kanban-card-meta">przedłużenie do 06.08.2026</div>
+              <div class="kanban-card-foot">
+                <span class="pill pill-emerald">Active</span>
+                <span class="kanban-card-value">142k</span>
+              </div>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Nowy Tomyśl lodowisko</div>
+              <div class="kanban-card-meta">referencja · 2w1</div>
+              <div class="kanban-card-foot">
+                <span class="pill pill-emerald">Done</span>
+                <span class="kanban-card-value">218k</span>
+              </div>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Opalenica</div>
+              <div class="kanban-card-meta">referencja</div>
+              <div class="kanban-card-foot">
+                <span class="pill pill-emerald">Done</span>
+                <span class="kanban-card-value">186k</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM ROW -->
+    <div class="bento">
+
+      <div class="card col-7">
+        <div class="card-head">
+          <h3 class="card-title">Aktywność tygodnia · źródła leadów</h3>
+          <a class="card-action">Raporty →</a>
+        </div>
+        <div class="chart-wrap-lg">
+          <canvas id="chart-sources"></canvas>
+        </div>
+      </div>
+
+      <div class="card col-5">
+        <div class="card-head">
+          <h3 class="card-title">Najnowsi kontaktowi</h3>
+          <a class="card-action">Wszystkie →</a>
+        </div>
+        <div class="list">
+          <div class="list-item">
+            <div class="avatar" style="width: 32px; height: 32px;">IW</div>
+            <div class="list-body">
+              <div class="list-title">Iwona Wojam · Rajcza DWD</div>
+              <div class="list-meta">iwojam@gmail.com · BiznesZAI lead</div>
+            </div>
+            <span class="pill pill-violet">Nowy</span>
+          </div>
+          <div class="list-item">
+            <div class="avatar" style="width: 32px; height: 32px; background: linear-gradient(135deg, #f59e0b, #ef4444);">DA</div>
+            <div class="list-body">
+              <div class="list-title">Dorottya · Pécs HU</div>
+              <div class="list-meta">3 korty padel · przekazane B.R.A.</div>
+            </div>
+            <span class="pill pill-blue">Hot</span>
+          </div>
+          <div class="list-item">
+            <div class="avatar" style="width: 32px; height: 32px; background: linear-gradient(135deg, #10b981, #06b6d4);">SP</div>
+            <div class="list-body">
+              <div class="list-title">Starostwo Chrzanów</div>
+              <div class="list-meta">ZP.272.3.TP.2026</div>
+            </div>
+            <span class="pill pill-emerald">Proposal</span>
+          </div>
+          <div class="list-item">
+            <div class="avatar" style="width: 32px; height: 32px; background: linear-gradient(135deg, #a78bfa, #ec4899);">PB</div>
+            <div class="list-body">
+              <div class="list-title">Peter B. · ENGO Distributor</div>
+              <div class="list-meta">rolba elektryczna · partner</div>
+            </div>
+            <span class="pill pill-amber">Aktywny</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ─────── THEME TOGGLE ───────
+const root = document.documentElement;
+const btnLight = document.getElementById('btn-light');
+const btnDark = document.getElementById('btn-dark');
+
+function applyTheme(theme) {
+  root.classList.remove('light', 'dark');
+  root.classList.add(theme);
+  btnLight.classList.toggle('active', theme === 'light');
+  btnDark.classList.toggle('active', theme === 'dark');
+  localStorage.setItem('crm-theme', theme);
+  // Redraw charts with new theme colors
+  setTimeout(renderCharts, 50);
+}
+
+btnLight.addEventListener('click', () => applyTheme('light'));
+btnDark.addEventListener('click', () => applyTheme('dark'));
+
+const savedTheme = localStorage.getItem('crm-theme') || 'dark';
+applyTheme(savedTheme);
+
+// ─────── CHARTS ───────
+let chartPipeline, chartSources;
+
+function getCssVar(name) {
+  return getComputedStyle(root).getPropertyValue(name).trim();
+}
+
+function renderCharts() {
+  const isDark = root.classList.contains('dark');
+  const textMuted = getCssVar('--text-muted');
+  const grid = getCssVar('--grid');
+  const border = getCssVar('--border');
+
+  // Pipeline area chart
+  const ctxP = document.getElementById('chart-pipeline');
+  if (chartPipeline) chartPipeline.destroy();
+
+  const gradient = ctxP.getContext('2d').createLinearGradient(0, 0, 0, 200);
+  gradient.addColorStop(0, 'rgba(8, 172, 242, 0.35)');
+  gradient.addColorStop(0.5, 'rgba(124, 92, 255, 0.16)');
+  gradient.addColorStop(1, 'rgba(124, 92, 255, 0)');
+
+  const lineGradient = ctxP.getContext('2d').createLinearGradient(0, 0, ctxP.width, 0);
+  lineGradient.addColorStop(0, '#08acf2');
+  lineGradient.addColorStop(1, '#7c5cff');
+
+  chartPipeline = new Chart(ctxP, {
+    type: 'line',
+    data: {
+      labels: ['1', '5', '10', '15', '20', '25', '30', '35', '40', '45', '50', '55'],
+      datasets: [{
+        data: [820, 840, 880, 920, 950, 980, 1010, 1080, 1130, 1180, 1220, 1248],
+        borderColor: lineGradient,
+        backgroundColor: gradient,
+        borderWidth: 2.5,
+        tension: 0.4,
+        fill: true,
+        pointRadius: 0,
+        pointHoverRadius: 6,
+        pointHoverBackgroundColor: '#7c5cff',
+        pointHoverBorderColor: '#fff',
+        pointHoverBorderWidth: 2,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: {
+        backgroundColor: isDark ? '#0d0f1a' : '#fff',
+        titleColor: isDark ? '#f4f7fb' : '#0a0b14',
+        bodyColor: isDark ? '#cbd5e1' : '#5b6478',
+        borderColor: border,
+        borderWidth: 1,
+        padding: 12,
+        cornerRadius: 8,
+        displayColors: false,
+        callbacks: {
+          title: (items) => `Dzień ${items[0].label}`,
+          label: (item) => `${item.parsed.y} k PLN`,
+        }
+      }},
+      scales: {
+        x: { grid: { display: false }, ticks: { color: textMuted, font: { size: 11 } } },
+        y: { grid: { color: grid, drawBorder: false }, ticks: { color: textMuted, font: { size: 11 }, callback: (v) => v + 'k' } },
+      }
+    }
+  });
+
+  // Sources bar chart
+  const ctxS = document.getElementById('chart-sources');
+  if (chartSources) chartSources.destroy();
+  chartSources = new Chart(ctxS, {
+    type: 'bar',
+    data: {
+      labels: ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'Sb', 'Nd'],
+      datasets: [
+        { label: 'BZP', data: [4, 7, 5, 8, 6, 2, 1], backgroundColor: '#08acf2', borderRadius: 6, barThickness: 16 },
+        { label: 'Email', data: [2, 3, 4, 2, 5, 1, 0], backgroundColor: '#7c5cff', borderRadius: 6, barThickness: 16 },
+        { label: 'Referral', data: [1, 0, 2, 1, 3, 1, 1], backgroundColor: '#10b981', borderRadius: 6, barThickness: 16 },
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'top',
+          align: 'end',
+          labels: { color: textMuted, font: { size: 11, weight: '600' }, boxWidth: 8, boxHeight: 8, padding: 12, usePointStyle: true, pointStyle: 'circle' }
+        },
+        tooltip: {
+          backgroundColor: isDark ? '#0d0f1a' : '#fff',
+          titleColor: isDark ? '#f4f7fb' : '#0a0b14',
+          bodyColor: isDark ? '#cbd5e1' : '#5b6478',
+          borderColor: border,
+          borderWidth: 1,
+          padding: 10,
+          cornerRadius: 8,
+        }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: textMuted, font: { size: 11 } } },
+        y: { grid: { color: grid, drawBorder: false }, ticks: { color: textMuted, font: { size: 11 }, stepSize: 2 } },
+      }
+    }
+  });
+}
+
+renderCharts();
+</script>
+
+</body>
+</html>
