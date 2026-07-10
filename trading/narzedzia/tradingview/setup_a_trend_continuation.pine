@@ -39,6 +39,7 @@ sqz_kc_len  = input.int(20, "KC length", group=grp_squeeze)
 sqz_kc_mult = input.float(1.5, "KC mult", group=grp_squeeze)
 
 grp_alerts = "Alerty"
+webhook_secret = input.string("", "Webhook secret", group=grp_alerts)
 min_confluences = input.int(4, "Min konfluencji (z 6)", minval=3, maxval=6, group=grp_alerts)
 sl_buffer_pct = input.float(0.5, "SL buffer %", step=0.1, group=grp_alerts)
 rr_target = input.float(3.0, "R/R target", minval=1.5, group=grp_alerts)
@@ -186,11 +187,11 @@ if barstate.islast
 // ───────── ALERTS (webhook JSON) ─────────
 // LONG alert
 if long_signal
-    alert('{"secret":"DANIEL_TRADING_2026","setup":"A","direction":"LONG","ticker":"{{ticker}}","exchange":"{{exchange}}","timeframe":"{{interval}}","time":"{{time}}","price":' + str.tostring(close) + ',"entry":' + str.tostring(long_entry) + ',"sl":' + str.tostring(long_sl) + ',"tp":' + str.tostring(long_tp) + ',"rr":' + str.tostring(rr_target) + ',"confluences":' + str.tostring(long_score) + ',"max_confluences":6,"details":{"ma":' + str.tostring(c1_long) + ',"vwap":' + str.tostring(c2_long) + ',"fib":' + str.tostring(c3_long) + ',"srsi":' + str.tostring(c4_long) + ',"squeeze":' + str.tostring(c5_long) + ',"pa":' + str.tostring(c6_long) + '}}', alert.freq_once_per_bar_close)
+    alert('{"secret":"' + webhook_secret + '","setup":"A","direction":"LONG","ticker":"{{ticker}}","exchange":"{{exchange}}","timeframe":"{{interval}}","time":"{{time}}","price":' + str.tostring(close) + ',"entry":' + str.tostring(long_entry) + ',"sl":' + str.tostring(long_sl) + ',"tp":' + str.tostring(long_tp) + ',"rr":' + str.tostring(rr_target) + ',"confluences":' + str.tostring(long_score) + ',"max_confluences":6,"details":{"ma":' + str.tostring(c1_long) + ',"vwap":' + str.tostring(c2_long) + ',"fib":' + str.tostring(c3_long) + ',"srsi":' + str.tostring(c4_long) + ',"squeeze":' + str.tostring(c5_long) + ',"pa":' + str.tostring(c6_long) + '}}', alert.freq_once_per_bar_close)
 
 // SHORT alert
 if short_signal
-    alert('{"secret":"DANIEL_TRADING_2026","setup":"A","direction":"SHORT","ticker":"{{ticker}}","exchange":"{{exchange}}","timeframe":"{{interval}}","time":"{{time}}","price":' + str.tostring(close) + ',"entry":' + str.tostring(short_entry) + ',"sl":' + str.tostring(short_sl) + ',"tp":' + str.tostring(short_tp) + ',"rr":' + str.tostring(rr_target) + ',"confluences":' + str.tostring(short_score) + ',"max_confluences":6,"details":{"ma":' + str.tostring(c1_short) + ',"vwap":' + str.tostring(c2_short) + ',"fib":' + str.tostring(c3_short) + ',"srsi":' + str.tostring(c4_short) + ',"squeeze":' + str.tostring(c5_short) + ',"pa":' + str.tostring(c6_short) + '}}', alert.freq_once_per_bar_close)
+    alert('{"secret":"' + webhook_secret + '","setup":"A","direction":"SHORT","ticker":"{{ticker}}","exchange":"{{exchange}}","timeframe":"{{interval}}","time":"{{time}}","price":' + str.tostring(close) + ',"entry":' + str.tostring(short_entry) + ',"sl":' + str.tostring(short_sl) + ',"tp":' + str.tostring(short_tp) + ',"rr":' + str.tostring(rr_target) + ',"confluences":' + str.tostring(short_score) + ',"max_confluences":6,"details":{"ma":' + str.tostring(c1_short) + ',"vwap":' + str.tostring(c2_short) + ',"fib":' + str.tostring(c3_short) + ',"srsi":' + str.tostring(c4_short) + ',"squeeze":' + str.tostring(c5_short) + ',"pa":' + str.tostring(c6_short) + '}}', alert.freq_once_per_bar_close)
 
 // Alertcondition (widoczne w menu "Create Alert")
 alertcondition(long_signal,  "Setup A LONG",  "LONG setup wykryty")

@@ -8,6 +8,7 @@
 indicator("SETUP D — Fib Confluence [Daniel]", overlay=true)
 
 grp = "Parametry"
+webhook_secret = input.string("", "Webhook secret", group=grp)
 fib_lookback = input.int(50, "Lookback swing", minval=20, maxval=200, group=grp)
 fib_zone_tol = input.float(0.5, "Tolerancja fib zone %", step=0.1, group=grp)
 rr_target    = input.float(2.5, "R/R target", minval=1.5, group=grp)
@@ -104,10 +105,10 @@ plotshape(short_signal, "SHORT D", shape.labeldown, location.abovebar, color.new
 
 // Alerts
 if long_signal
-    alert('{"secret":"DANIEL_TRADING_2026","setup":"D","direction":"LONG","ticker":"{{ticker}}","exchange":"{{exchange}}","timeframe":"{{interval}}","time":"{{time}}","price":' + str.tostring(close) + ',"entry":' + str.tostring(close) + ',"sl":' + str.tostring(long_sl) + ',"tp":' + str.tostring(long_tp) + ',"rr":' + str.tostring(rr_target) + ',"confluences":' + str.tostring(long_score) + ',"max_confluences":4,"details":{"fib_zone":' + str.tostring(c1_long) + ',"ma_vwap":' + str.tostring(c2_long) + ',"srsi":' + str.tostring(c3_long) + ',"pa":' + str.tostring(c4_long) + '}}', alert.freq_once_per_bar_close)
+    alert('{"secret":"' + webhook_secret + '","setup":"D","direction":"LONG","ticker":"{{ticker}}","exchange":"{{exchange}}","timeframe":"{{interval}}","time":"{{time}}","price":' + str.tostring(close) + ',"entry":' + str.tostring(close) + ',"sl":' + str.tostring(long_sl) + ',"tp":' + str.tostring(long_tp) + ',"rr":' + str.tostring(rr_target) + ',"confluences":' + str.tostring(long_score) + ',"max_confluences":4,"details":{"fib_zone":' + str.tostring(c1_long) + ',"ma_vwap":' + str.tostring(c2_long) + ',"srsi":' + str.tostring(c3_long) + ',"pa":' + str.tostring(c4_long) + '}}', alert.freq_once_per_bar_close)
 
 if short_signal
-    alert('{"secret":"DANIEL_TRADING_2026","setup":"D","direction":"SHORT","ticker":"{{ticker}}","exchange":"{{exchange}}","timeframe":"{{interval}}","time":"{{time}}","price":' + str.tostring(close) + ',"entry":' + str.tostring(close) + ',"sl":' + str.tostring(short_sl) + ',"tp":' + str.tostring(short_tp) + ',"rr":' + str.tostring(rr_target) + ',"confluences":' + str.tostring(short_score) + ',"max_confluences":4,"details":{"fib_zone":' + str.tostring(c1_short) + ',"ma_vwap":' + str.tostring(c2_short) + ',"srsi":' + str.tostring(c3_short) + ',"pa":' + str.tostring(c4_short) + '}}', alert.freq_once_per_bar_close)
+    alert('{"secret":"' + webhook_secret + '","setup":"D","direction":"SHORT","ticker":"{{ticker}}","exchange":"{{exchange}}","timeframe":"{{interval}}","time":"{{time}}","price":' + str.tostring(close) + ',"entry":' + str.tostring(close) + ',"sl":' + str.tostring(short_sl) + ',"tp":' + str.tostring(short_tp) + ',"rr":' + str.tostring(rr_target) + ',"confluences":' + str.tostring(short_score) + ',"max_confluences":4,"details":{"fib_zone":' + str.tostring(c1_short) + ',"ma_vwap":' + str.tostring(c2_short) + ',"srsi":' + str.tostring(c3_short) + ',"pa":' + str.tostring(c4_short) + '}}', alert.freq_once_per_bar_close)
 
 alertcondition(long_signal,  "Setup D LONG",  "D LONG")
 alertcondition(short_signal, "Setup D SHORT", "D SHORT")

@@ -9,6 +9,7 @@
 indicator("SETUP B — Liquidity Sweep [Daniel]", overlay=true, max_bars_back=500)
 
 grp = "Parametry"
+webhook_secret = input.string("", "Webhook secret", group=grp)
 lookback_eq  = input.int(50, "Lookback equal highs/lows", minval=20, maxval=200, group=grp)
 eq_tolerance = input.float(0.15, "Tolerancja equal %", step=0.05, group=grp)
 rr_target    = input.float(3.0, "R/R target", minval=2.0, group=grp)
@@ -79,10 +80,10 @@ plot(swing_low,  "EqLow",  color.new(color.gray, 50), 1, plot.style_circles)
 
 // Alerts
 if long_signal
-    alert('{"secret":"DANIEL_TRADING_2026","setup":"B","direction":"LONG","ticker":"{{ticker}}","exchange":"{{exchange}}","timeframe":"{{interval}}","time":"{{time}}","price":' + str.tostring(close) + ',"entry":' + str.tostring(close) + ',"sl":' + str.tostring(long_sl) + ',"tp":' + str.tostring(long_tp) + ',"rr":' + str.tostring(rr_target) + ',"confluences":' + str.tostring(long_score) + ',"max_confluences":4,"details":{"sweep":' + str.tostring(c1_long) + ',"choch":' + str.tostring(c2_long) + ',"div":' + str.tostring(c3_long) + ',"rejection":' + str.tostring(c4_long) + '}}', alert.freq_once_per_bar_close)
+    alert('{"secret":"' + webhook_secret + '","setup":"B","direction":"LONG","ticker":"{{ticker}}","exchange":"{{exchange}}","timeframe":"{{interval}}","time":"{{time}}","price":' + str.tostring(close) + ',"entry":' + str.tostring(close) + ',"sl":' + str.tostring(long_sl) + ',"tp":' + str.tostring(long_tp) + ',"rr":' + str.tostring(rr_target) + ',"confluences":' + str.tostring(long_score) + ',"max_confluences":4,"details":{"sweep":' + str.tostring(c1_long) + ',"choch":' + str.tostring(c2_long) + ',"div":' + str.tostring(c3_long) + ',"rejection":' + str.tostring(c4_long) + '}}', alert.freq_once_per_bar_close)
 
 if short_signal
-    alert('{"secret":"DANIEL_TRADING_2026","setup":"B","direction":"SHORT","ticker":"{{ticker}}","exchange":"{{exchange}}","timeframe":"{{interval}}","time":"{{time}}","price":' + str.tostring(close) + ',"entry":' + str.tostring(close) + ',"sl":' + str.tostring(short_sl) + ',"tp":' + str.tostring(short_tp) + ',"rr":' + str.tostring(rr_target) + ',"confluences":' + str.tostring(short_score) + ',"max_confluences":4,"details":{"sweep":' + str.tostring(c1_short) + ',"choch":' + str.tostring(c2_short) + ',"div":' + str.tostring(c3_short) + ',"rejection":' + str.tostring(c4_short) + '}}', alert.freq_once_per_bar_close)
+    alert('{"secret":"' + webhook_secret + '","setup":"B","direction":"SHORT","ticker":"{{ticker}}","exchange":"{{exchange}}","timeframe":"{{interval}}","time":"{{time}}","price":' + str.tostring(close) + ',"entry":' + str.tostring(close) + ',"sl":' + str.tostring(short_sl) + ',"tp":' + str.tostring(short_tp) + ',"rr":' + str.tostring(rr_target) + ',"confluences":' + str.tostring(short_score) + ',"max_confluences":4,"details":{"sweep":' + str.tostring(c1_short) + ',"choch":' + str.tostring(c2_short) + ',"div":' + str.tostring(c3_short) + ',"rejection":' + str.tostring(c4_short) + '}}', alert.freq_once_per_bar_close)
 
 alertcondition(long_signal,  "Setup B LONG",  "B LONG")
 alertcondition(short_signal, "Setup B SHORT", "B SHORT")
