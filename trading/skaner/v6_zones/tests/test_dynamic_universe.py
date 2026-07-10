@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import json
 import tempfile
 import time
@@ -125,6 +126,32 @@ class UniverseSelectionTests(unittest.TestCase):
 
 
 class GateOrderFlowTests(unittest.TestCase):
+    def test_subscription_sync_removes_retired_markets(self) -> None:
+        class FakeWebSocket:
+            def __init__(self) -> None:
+                self.messages: list[dict] = []
+
+            async def send(self, raw: str) -> None:
+                self.messages.append(json.loads(raw))
+
+        websocket = FakeWebSocket()
+        states = {"SOL_USDT": writer.SymbolState("SOL", "SOL_USDT", 1.0)}
+        active = {"SOL_USDT"}
+        desired = {
+            "AAVE_USDT": {
+                "symbol": "AAVE",
+                "contract": "AAVE_USDT",
+                "contract_size": 0.01,
+            }
+        }
+
+        with patch.object(writer, "desired_markets", return_value=desired):
+            active = asyncio.run(writer.sync_subscriptions(websocket, states, active))
+
+        self.assertEqual(active, {"AAVE_USDT"})
+        self.assertEqual(set(states), {"AAVE_USDT"})
+        self.assertEqual([message["event"] for message in websocket.messages], ["unsubscribe", "subscribe"])
+
     def test_gate_contract_size_is_included_in_notional(self) -> None:
         state = writer.SymbolState("BTC", "BTC_USDT", contract_size=0.1)
         now_ms = int(time.time() * 1000)

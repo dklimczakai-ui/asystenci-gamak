@@ -250,8 +250,9 @@ async def sync_subscriptions(ws, states: dict[str, SymbolState], active: set[str
             "event": "unsubscribe", "payload": chunk,
         }))
         for contract in chunk:
-            if contract in states:
-                states[contract].connection_ok = False
+            state = states.pop(contract, None)
+            if state is not None:
+                state.connection_ok = False
 
     for chunk in _chunks(added, SUBSCRIPTION_CHUNK):
         for contract in chunk:
