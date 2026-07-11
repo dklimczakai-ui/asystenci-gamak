@@ -52,7 +52,7 @@ Struktura na serwerze:
    ```
    TG_BOT_TOKEN=...
    TG_CHAT_ID=...
-   WEBHOOK_SECRET=DANIEL_TRADING_2026
+   WEBHOOK_SECRET=<SET_IN_SECURE_ENV>
    ```
 5. **USUŃ `telegram_setup.php` z serwera!**
 

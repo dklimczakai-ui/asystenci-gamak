@@ -35,7 +35,7 @@ if (is_file($envFile)) {
 
 // ───────── KONFIGURACJA ─────────
 $CONFIG = [
-    'secret'          => getenv('WEBHOOK_SECRET') ?: 'DANIEL_TRADING_2026',
+    'secret'          => getenv('WEBHOOK_SECRET') ?: '',
     'telegram_token'  => getenv('TG_BOT_TOKEN') ?: 'SET_ENV_TG_BOT_TOKEN',
     'telegram_chat_id'=> getenv('TG_CHAT_ID')   ?: 'SET_ENV_TG_CHAT_ID',
     'log_dir'         => __DIR__ . '/logs',
@@ -97,7 +97,12 @@ if (json_last_error() !== JSON_ERROR_NONE) {
 }
 
 // ───────── AUTH — SECRET ─────────
-if (($data['secret'] ?? '') !== $CONFIG['secret']) {
+if (!is_string($CONFIG['secret']) || $CONFIG['secret'] === '') {
+    logMsg('ERROR', 'WEBHOOK_SECRET is not configured');
+    respond(503, ['error' => 'Webhook unavailable']);
+}
+$providedSecret = $data['secret'] ?? '';
+if (!is_string($providedSecret) || !hash_equals($CONFIG['secret'], $providedSecret)) {
     logMsg('WARN', "Invalid secret from IP $ip");
     respond(401, ['error' => 'Unauthorized']);
 }

@@ -1,0 +1,19 @@
+[Unit]
+Description=Gate Dynamic Order Flow State Writer
+After=network.target
+
+[Service]
+Type=simple
+User=scanner
+Group=scanner
+WorkingDirectory=/opt/scanner
+EnvironmentFile=/opt/scanner/.env
+Environment=PYTHONPATH=/opt/scanner
+ExecStart=/usr/bin/python3.11 -m v6_zones.of_state_writer
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
