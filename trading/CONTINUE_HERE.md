@@ -1,6 +1,8 @@
-# ✅ PROJEKT TRADING — DZIAŁA (stan 23.04.2026)
+# ARCHIWUM — PROJEKT TRADING (stan 23.04.2026)
 
 > Status: **Scanner + Risk Guard + Walk-Forward OK. Setup E audytowany — wynik MIXED, Faza 5 Lambda ZAMROŻONA do czasu znalezienia setupu z pozytywnym edge.**
+>
+> **Uwaga 11.07.2026:** to historyczny handoff. Aktualny stan systemu jest w `trading/dane/plan.md` i `trading/dane/decyzje.md`.
 
 ## 🚨 AKTYWNE ISSUES (23.04.2026)
 
@@ -22,11 +24,10 @@ Raport: `reports/walk_forward_E_20260423_0829.md`.
 Obecny zakres: 2024-04-23 → 2025-08-29 (~14 mies). Ostatnie 7-8 mies BRAK.
 Rozwiązania: incremental daily fetch przez tygodnie, alternatywny provider (Binance/CryptoCompare), albo zmniejszony próg statystyczny.
 
-### 3. Rozbieżność scanner.py (Lambda) vs scanner_mtf.py (lokalny)
-- `trading/skaner/lambda/lambda_handler.py` importuje `from scanner import scan_once` — STARY scanner (Setup A/B/C/D)
-- `scanner_mtf.py` (Multi-TF confluence, trader-aligned, FINALNY wg CONTINUE) ma risk_guard integration
-- **Przed Fazą 5 trzeba zdecydować:** migrate lambda_handler → scanner_mtf, albo zostawić scanner.py jako osobny "algorithmic secondary"
-- Rekomendacja: migrate, bo risk_guard nie zadziała z Lambda
+### 3. ✅ Wariant Lambda zamknięty i usunięty lokalnie (11.07.2026)
+- `trading-scanner-prod` nie został skutecznie wdrożony; trzy próby z 24.04.2026 zakończyły się usunięciem stosów CloudFormation.
+- Audyt wszystkich 17 aktywnych regionów AWS nie wykazał żadnej Lambdy trading/scanner/crypto ani powiązanych logów, warstw, harmonogramów czy obrazu ECR.
+- Aktywny system działa na EC2. Kod porzuconego wariantu pozostał w historii Git i backupie sprzed porządków.
 
 ### 4. ✅ Faza 5 DONE — Scanner 24/7 na EC2 t3.micro (2026-04-24)
 
@@ -289,9 +290,7 @@ python scanner_mtf.py --min-zone MEDIUM
 
 4. **🟡 Scanner MANUAL z risk_guard** — można używać TERAZ, paper tradingiem, dla SETUP E na BTC+AVAX (STABLE). SUI+TON NIE używać.
 
-5. **❄️ Faza 5 Lambda deploy — ZAMROŻONA** do spełnienia warunku: min 1 setup z STABLE + pozytywny avg train R na min 3 z 5 Tier 1.
-   - Checklist: `skaner/lambda/PRE_DEPLOY_CHECKLIST.md`
-   - Blocker: sekcja 4.
+5. **✅ Faza 5 Lambda zamknięta** — wariant porzucono 24.04.2026 na rzecz EC2, a nieużywany kod wdrożeniowy usunięto lokalnie 11.07.2026.
 
 6. **❄️ Faza 4 auto-execution — ZAMROŻONA** do po Fazie 5.
 
