@@ -3051,3 +3051,7 @@ html[lang="fi"] .hero-title, html[lang="fi"] .page-hero h1 {
     html[lang="fi"] h1 { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
     html[lang="fi"] h2 { font-size: clamp(1.5rem, 7vw, 2.1rem); }
 }
+/* Wersja fińska: proces ma 4 kroki (bez kroku „dofinansowanie”) */
+@media (min-width: 1025px) {
+    html[lang="fi"] .process { grid-template-columns: repeat(4, 1fr); }
+}
