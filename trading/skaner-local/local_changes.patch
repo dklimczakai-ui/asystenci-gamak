@@ -1,0 +1,177 @@
+--- a/v6_zones/gate_executor.py
++++ b/v6_zones/gate_executor.py
+@@ -25,7 +25,6 @@
+ from pathlib import Path
+ from typing import Optional
+ 
+-import boto3
+ import ccxt
+ 
+ 
+@@ -35,9 +34,8 @@
+ 
+ 
+ def _load_gate_keys() -> dict:
+-    """Load Gate.io API keys from AWS Secrets Manager (same as v5 order_executor.py)."""
+-    sm = boto3.client("secretsmanager", region_name=AWS_REGION)
+-    return json.loads(sm.get_secret_value(SecretId=SECRET_NAME)["SecretString"])
++    """Pakiet lokalny sluzy do symulacji i testow executora."""
++    raise RuntimeError("LOCAL_PAPER_ONLY: odczyt kluczy i AWS wylaczony")
+ 
+ 
+ # ---- v6.1 specific config ----
+@@ -512,18 +510,19 @@
+             if tp1_order_id:
+                 # Nogi z TP1: break-even dopiero po FAKTYCZNYM wypelnieniu TP1
+                 # (zysk czesciowo zrealizowany), nie po samym dotknieciu +1R.
+-                if leg.get("tp1_filled"):
+-                    continue
+-                tp1_status = self._fetch_order_status(tp1_order_id, symbol, trigger=False)
+-                if tp1_status != "closed":
+-                    continue
+-                leg["tp1_filled"] = True
+-                changed = True
+-                events.append({
+-                    "action": "position_tp1_filled", "leg_id": leg_id, "symbol": symbol,
+-                    "side": side, "tp1_price": leg.get("tp1_price"),
+-                    "tp1_contracts": leg.get("tp1_contracts"),
+-                })
++                if not leg.get("tp1_filled"):
++                    tp1_status = self._fetch_order_status(tp1_order_id, symbol, trigger=False)
++                    if tp1_status != "closed":
++                        continue
++                    leg["tp1_filled"] = True
++                    changed = True
++                    events.append({
++                        "action": "position_tp1_filled", "leg_id": leg_id, "symbol": symbol,
++                        "side": side, "tp1_price": leg.get("tp1_price"),
++                        "tp1_contracts": leg.get("tp1_contracts"),
++                    })
++                # TP1 i przesuniecie SL to dwa osobne zdarzenia. Ponawiaj BE
++                # po bledzie API, dopoki be_moved nie zostanie potwierdzone.
+                 contracts = float(leg.get("tp2_contracts") or leg.get("contracts") or 0)
+                 if contracts <= 0:
+                     events.append({"action": "position_manager_error", "leg_id": leg_id, "symbol": symbol, "reason": "tp1_filled_but_no_remaining_contracts"})
+--- a/v6_zones/real_trader_shadow.py
++++ b/v6_zones/real_trader_shadow.py
+@@ -133,17 +133,32 @@
+ 
+ 
+ def _close_leg_market(executor: GateV61Executor, leg: dict, reason: str) -> dict:
+-    """Anuluj brackety i zamknij pozycję nogi marketem (reduceOnly)."""
++    """Zachowaj zabezpieczenia do potwierdzenia zamkniecia reduce-only."""
+     symbol = leg["pair"]
+     close_side = "sell" if leg["side"] == "long" else "buy"
+-    for oid, trig in ((leg.get("sl_order_id"), True), (leg.get("tp_order_id"), False)):
+-        if oid:
+-            executor._cancel_order_safe(str(oid), symbol, trigger=trig)
+-    try:
+-        executor.ex.create_order(
+-            symbol=symbol, type="market", side=close_side, amount=float(leg["contracts"]),
+-            params={"reduceOnly": True, "text": (CLIENT_PREFIX + "close")[:30]},
+-        )
++    try:
++        close_id = leg.get("close_order_id")
++        if not close_id:
++            order = executor.ex.create_order(
++                symbol=symbol, type="market", side=close_side, amount=float(leg["contracts"]),
++                params={"reduceOnly": True, "text": (CLIENT_PREFIX + "close")[:30]},
++            )
++            close_id = str(order.get("id") or "")
++            if not close_id:
++                return {"ok": False, "reason": f"{reason} | close_id_missing"}
++            leg["close_order_id"] = close_id
++        status = executor._fetch_order_status(close_id, symbol, trigger=False)
++        if status != "closed":
++            if status == "canceled":
++                leg.pop("close_order_id", None)
++            return {"ok": False, "reason": f"{reason} | close_unconfirmed:{status}"}
++        cleanup = []
++        for oid, trig in ((leg.get("sl_order_id"), True), (leg.get("tp_order_id"), False)):
++            if oid:
++                ok, detail = executor._cancel_order_safe(str(oid), symbol, trigger=trig)
++                if not ok:
++                    cleanup.append({"id": str(oid), "trigger": trig, "reason": detail})
++        leg["cleanup_pending"] = cleanup
+         return {"ok": True, "reason": reason}
+     except Exception as e:
+         return {"ok": False, "reason": f"{reason} | close_fail: {e}"}
+@@ -151,6 +166,13 @@
+ 
+ def manage_legs(executor: GateV61Executor, state: dict, paper: dict) -> None:
+     for key, leg in state.get("legs", {}).items():
++        if leg.get("cleanup_pending"):
++            pending = []
++            for order in leg["cleanup_pending"]:
++                ok, _ = executor._cancel_order_safe(order["id"], leg["pair"], trigger=order["trigger"])
++                if not ok:
++                    pending.append(order)
++            leg["cleanup_pending"] = pending
+         if leg.get("status") != "open":
+             continue
+         symbol = leg["pair"]
+@@ -164,7 +186,16 @@
+             exit_kind = "sl" if sl_status == "closed" else "tp"
+             sibling = leg.get("tp_order_id") if exit_kind == "sl" else leg.get("sl_order_id")
+             if sibling:
+-                executor._cancel_order_safe(str(sibling), symbol, trigger=(exit_kind == "tp"))
++                ok, detail = executor._cancel_order_safe(str(sibling), symbol, trigger=(exit_kind == "tp"))
++                if not ok:
++                    leg.setdefault("cleanup_pending", []).append(
++                        {"id": str(sibling), "trigger": exit_kind == "tp", "reason": detail})
++            if leg.get("close_order_id"):
++                ok, detail = executor._cancel_order_safe(str(leg["close_order_id"]), symbol, trigger=False)
++                if not ok and executor._fetch_order_status(str(leg["close_order_id"]), symbol) not in ("closed", "canceled"):
++                    leg.setdefault("cleanup_pending", []).append(
++                        {"id": str(leg["close_order_id"]), "trigger": False, "reason": detail})
++            leg["close_pending"] = False
+             initial_stop = abs(float(leg.get("sl_price", 0)) - float(leg.get("sl_init", 0))) < 1e-12
+             if exit_kind == "sl" and initial_stop:
+                 ex_state = executor._load_state()
+@@ -184,16 +215,22 @@
+             continue
+ 
+         # 2. Paper zamkniety, real wciaz otwarty -> lustro: zamykamy
+-        if pt is None or pt.get("status") == "closed":
++        if pt is None:
++            append_audit({"system": "shadow_real", "action": "paper_state_unavailable",
++                          "signal_key": key, "symbol": symbol})
++            continue
++        if pt.get("status") == "closed":
+             outcome = (pt or {}).get("outcome", "paper_trade_missing")
+             res = _close_leg_market(executor, leg, f"paper_closed_{outcome}")
+             mirror_exit = (pt or {}).get("exit_price")
+             realized = _estimate_leg_pnl(leg, float(mirror_exit)) if (res["ok"] and mirror_exit) else None
+             if realized is not None:
+                 _add_realized(state, realized)
+-            leg["status"] = "closed_mirror" if res["ok"] else "manual_attention"
+-            leg["closed_at"] = _now_iso()
+-            append_audit({"system": "shadow_real", "action": "leg_closed_mirror", "signal_key": key,
++            leg["status"] = "closed_mirror" if res["ok"] else "open"
++            leg["close_pending"] = not res["ok"]
++            if res["ok"]:
++                leg["closed_at"] = _now_iso()
++            append_audit({"system": "shadow_real", "action": "leg_closed_mirror" if res["ok"] else "leg_close_retry", "signal_key": key,
+                           "symbol": symbol, "paper_outcome": outcome, "close_ok": res["ok"],
+                           "reason": res["reason"],
+                           "realized_est_usd": round(realized, 4) if realized is not None else None})
+@@ -237,6 +274,8 @@
+ def open_new_legs(executor: GateV61Executor, state: dict, paper: dict) -> None:
+     legs = state.setdefault("legs", {})
+     decisions = state.setdefault("decisions", {})
++    if any(leg.get("close_pending") or leg.get("cleanup_pending") for leg in legs.values()):
++        return
+     for key, pt in paper.items():
+         if pt.get("status") != "open" or key in legs or key in decisions:
+             continue
+--- a/v6_zones/orderflow_live.py
++++ b/v6_zones/orderflow_live.py
+@@ -27,7 +27,7 @@
+ from datetime import datetime, timezone
+ from pathlib import Path
+ 
+-OF_DIR = Path("/opt/scanner/state/of_live")
++OF_DIR = Path(os.getenv("V61_OF_STATE_DIR", "/opt/scanner/state/of_live"))
+ MAX_AGE_SEC = 90  # snapshot stale if older than this
+ MIN_TRADES_5M = int(os.getenv("V61_OF_MIN_TRADES_5M", "20"))
+ MIN_VOLUME_5M_USDT = float(os.getenv("V61_OF_MIN_VOLUME_5M_USDT", "1000"))

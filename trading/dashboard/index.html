@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRADING OPS — GATE-TRADER</title>
+<style>
+:root{
+  --bg:#07080d;
+  --bg-grad-1:#0b0d18;
+  --bg-grad-2:#130a1e;
+  --surface:#12141f;
+  --surface-2:#151827;
+  --surface-3:#1a1e30;
+  --border:rgba(255,255,255,.07);
+  --border-2:rgba(255,255,255,.12);
+  --ink:#f2f4fa;
+  --ink-2:#aab0c4;
+  --ink-3:#6b7288;
+  --grid:#232738;
+  --accent:#22d3ee;         /* chrome only, nie data */
+  --accent-2:#a78bfa;       /* chrome only */
+  /* seria danych — zwalidowane na surface #151827 */
+  --s-cyan:#0899b4;
+  --s-violet:#8b7ce8;
+  --s-green:#0d9e6e;
+  --s-red:#e05a5a;
+  --s-amber:#c98500;
+  --good:#0ca30c;
+  --radius:16px;
+  font-size:15px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(139,124,232,.14), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(8,153,180,.12), transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+}
+.shell{display:flex;min-height:100vh;max-width:1560px;margin:0 auto}
+/* ============ SIDEBAR ============ */
+.side{
+  width:228px;flex:0 0 228px;padding:26px 16px;
+  border-right:1px solid var(--border);
+  position:sticky;top:0;height:100vh;
+  display:flex;flex-direction:column;gap:6px;
+}
+.logo{display:flex;align-items:center;gap:10px;padding:0 10px 22px}
+.logo .dot{width:34px;height:34px;border-radius:10px;flex:0 0 34px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:grid;place-items:center;font-weight:800;color:#06121a;font-size:15px}
+.logo b{font-size:1.02rem;letter-spacing:.4px}
+.logo span{display:block;font-size:.68rem;color:var(--ink-3);letter-spacing:1.6px;text-transform:uppercase}
+.nav-btn{
+  display:flex;align-items:center;gap:10px;width:100%;
+  padding:10px 12px;border:0;border-radius:10px;background:transparent;
+  color:var(--ink-2);font:inherit;font-size:.92rem;cursor:pointer;text-align:left;
+}
+.nav-btn:hover{background:rgba(255,255,255,.05);color:var(--ink)}
+.nav-btn.active{background:linear-gradient(90deg,rgba(139,124,232,.22),rgba(34,211,238,.10));color:var(--ink);
+  box-shadow:inset 0 0 0 1px rgba(139,124,232,.35)}
+.nav-btn .ic{width:18px;text-align:center;opacity:.9}
+.side .foot{margin-top:auto;padding:12px 10px;font-size:.72rem;color:var(--ink-3);line-height:1.5}
+/* ============ MAIN ============ */
+main{flex:1;padding:26px 30px 60px;min-width:0}
+.pagehead{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;margin-bottom:20px}
+.pagehead h1{font-size:1.45rem;font-weight:700;letter-spacing:.2px}
+.pagehead .sub{color:var(--ink-3);font-size:.85rem}
+.badge{font-size:.72rem;padding:4px 10px;border-radius:99px;border:1px solid var(--border-2);color:var(--ink-2)}
+.badge.live{border-color:rgba(13,158,110,.5);color:#3fd39f}
+section{display:none}
+section.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* ============ CARDS / TILES ============ */
+.grid{display:grid;gap:14px}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:18px}
+.tile{background:linear-gradient(180deg,var(--surface-2),var(--surface));
+  border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+.tile .lbl{font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.tile .val{font-size:1.55rem;font-weight:750;letter-spacing:.3px}
+.tile .hint{font-size:.74rem;color:var(--ink-3);margin-top:6px}
+.pos{color:#3fd39f}.neg{color:#f08a8a}
+.card{background:linear-gradient(180deg,var(--surface-2),var(--surface));
+  border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px}
+.card h2{font-size:1.02rem;font-weight:650;margin-bottom:4px}
+.card .desc{font-size:.8rem;color:var(--ink-3);margin-bottom:14px}
+.cols-2{grid-template-columns:1fr 1fr}
+@media(max-width:1100px){.cols-2{grid-template-columns:1fr}.side{display:none}main{padding:20px 16px}}
+/* ============ CHART ============ */
+.chartwrap{position:relative}
+.chartwrap svg{width:100%;height:auto;display:block}
+.tt{position:absolute;pointer-events:none;background:#0d0f1a;border:1px solid var(--border-2);
+  border-radius:10px;padding:8px 11px;font-size:.78rem;color:var(--ink-2);display:none;z-index:5;
+  box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap}
+.tt b{color:var(--ink)}
+/* hbars */
+.hbar{display:grid;grid-template-columns:250px 1fr 64px;align-items:center;gap:10px;padding:5px 0;font-size:.83rem}
+.hbar .nm{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbar .tr{height:14px;background:rgba(255,255,255,.04);border-radius:5px;overflow:hidden}
+.hbar .fl{height:100%;border-radius:4px;background:var(--s-cyan)}
+.hbar .n{text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums}
+/* funnel */
+.funnel{display:flex;flex-direction:column;gap:8px}
+.fstage{display:grid;grid-template-columns:190px 1fr 90px;align-items:center;gap:12px;font-size:.85rem}
+.fstage .bar{height:22px;border-radius:6px;min-width:6px}
+.fstage .cnt{font-variant-numeric:tabular-nums;color:var(--ink-2);text-align:right}
+/* ============ TABLES ============ */
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th{color:var(--ink-3);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-2);
+  text-transform:uppercase;font-size:.68rem;letter-spacing:.8px;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--border);color:var(--ink-2);vertical-align:top;
+  font-variant-numeric:tabular-nums}
+tr:hover td{background:rgba(255,255,255,.025)}
+.tablewrap{overflow-x:auto}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.7rem;font-weight:600;
+  border:1px solid var(--border-2);white-space:nowrap}
+.chip.long{color:#3fd39f;border-color:rgba(13,158,110,.45)}
+.chip.short{color:#f08a8a;border-color:rgba(224,90,90,.45)}
+.chip.tp{color:#3fd39f;border-color:rgba(13,158,110,.45)}
+.chip.sl{color:#f08a8a;border-color:rgba(224,90,90,.45)}
+.chip.exec{color:#7fe3f5;border-color:rgba(8,153,180,.55)}
+.chip.warn{color:#ffce6b;border-color:rgba(201,133,0,.5)}
+.chip.mut{color:var(--ink-3)}
+/* ============ JOURNAL ============ */
+.jcard{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px 22px;margin-bottom:16px}
+.jhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.jhead .sym{font-size:1.05rem;font-weight:750;letter-spacing:.3px}
+.jhead .dt{color:var(--ink-3);font-size:.8rem}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.jfield{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;padding:10px 13px}
+.jfield .lbl{font-size:.66rem;letter-spacing:1px;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+.jfield .tx{font-size:.84rem;color:var(--ink-2);line-height:1.5}
+.jfield.lesson{grid-column:1/-1;border-color:rgba(139,124,232,.4);background:rgba(139,124,232,.07)}
+.jfield.lesson .lbl{color:var(--accent-2)}
+.jfield.why{border-color:rgba(8,153,180,.35);background:rgba(8,153,180,.06)}
+.jfield.why .lbl{color:#7fe3f5}
+.levels{display:flex;flex-wrap:wrap;gap:16px;font-size:.84rem;color:var(--ink-2);
+  background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.levels b{color:var(--ink);font-variant-numeric:tabular-nums}
+/* edge panel */
+.ciwrap{margin:18px 0 6px}
+.ciline{position:relative;height:56px}
+.ciaxis{position:absolute;left:0;right:0;top:27px;height:2px;background:var(--grid)}
+.cizero{position:absolute;top:14px;width:2px;height:28px;background:var(--ink-3)}
+.ciband{position:absolute;top:22px;height:12px;border-radius:6px;opacity:.85}
+.cimean{position:absolute;top:16px;width:4px;height:24px;border-radius:2px;background:var(--ink)}
+.cilab{position:absolute;top:44px;font-size:.7rem;color:var(--ink-3);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.progress{height:10px;background:rgba(255,255,255,.05);border-radius:6px;overflow:hidden;margin-top:6px}
+.progress .p{height:100%;background:linear-gradient(90deg,var(--s-cyan),var(--s-violet));border-radius:6px}
+.verdict{border-radius:12px;padding:14px 16px;font-size:.9rem;line-height:1.55;margin-top:14px;border:1px solid}
+.verdict.red{border-color:rgba(224,90,90,.4);background:rgba(224,90,90,.07)}
+.verdict.amber{border-color:rgba(201,133,0,.4);background:rgba(201,133,0,.07)}
+.verdict.green{border-color:rgba(13,158,110,.4);background:rgba(13,158,110,.07)}
+/* lessons */
+details.lesson{border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--surface-2)}
+details.lesson summary{padding:13px 16px;cursor:pointer;font-size:.9rem;font-weight:600;color:var(--ink-2);list-style:none}
+details.lesson summary:hover{color:var(--ink)}
+details.lesson[open] summary{border-bottom:1px solid var(--border);color:var(--ink)}
+details.lesson .body{padding:13px 16px;font-size:.83rem;color:var(--ink-2);line-height:1.6;white-space:pre-wrap}
+select{background:var(--surface-3);color:var(--ink);border:1px solid var(--border-2);border-radius:9px;
+  padding:7px 11px;font:inherit;font-size:.84rem}
+.note{font-size:.76rem;color:var(--ink-3);line-height:1.55;margin-top:10px}
+.note b{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="logo">
+      <div class="dot">T</div>
+      <div><b>TRADING OPS</b><span>Gate-Trader v6</span></div>
+    </div>
+    <button class="nav-btn active" data-tab="overview"><span class="ic">◈</span> Przegląd</button>
+    <button class="nav-btn" data-tab="journal"><span class="ic">✎</span> Dziennik tradera</button>
+    <button class="nav-btn" data-tab="decisions"><span class="ic">⚖</span> Decyzje systemu</button>
+    <button class="nav-btn" data-tab="shadow"><span class="ic">◫</span> Shadow / Paper</button>
+    <button class="nav-btn" data-tab="edge"><span class="ic">∿</span> Edge czy losowość?</button>
+    <button class="nav-btn" data-tab="lessons"><span class="ic">☰</span> Lekcje</button>
+    <div class="foot" id="footinfo"></div>
+  </aside>
+  <main>
+    <div class="pagehead">
+      <h1 id="pagetitle">Przegląd</h1>
+      <span class="badge live" id="genat"></span>
+      <span class="badge" id="rangeinfo"></span>
+      <span class="badge" id="livestatus">snapshot lokalny</span>
+    </div>
+
+    <!-- ================= PRZEGLĄD ================= -->
+    <section id="tab-overview" class="active">
+      <div class="grid tiles" id="tiles"></div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h2>Krzywa R — shadow/paper (silniki walidacyjne)</h2>
+          <div class="desc">Skumulowane R z 458 rozliczonych sygnałów paper (TP = +RR, SL = −1R). To walidacja logiki, nie realne pieniądze.</div>
+          <div class="chartwrap" id="curveChart"></div>
+        </div>
+        <div class="card">
+          <h2>Lejek decyzji — ostatnie 14 dni</h2>
+          <div class="desc">Dlaczego system NIE wchodzi: obserwacje → bramki → sygnały → egzekucje.</div>
+          <div class="funnel" id="funnel"></div>
+          <div class="note" id="funnelnote"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Ostatnie realne egzekucje (audit S3)</h2>
+        <div class="desc">Wpisy z <code>action=executed, mode=real</code>. Rozliczenie (SL/TP) dzieje się po stronie giełdy — status zamknięcia weryfikuj na koncie Gate lub w dzienniku.</div>
+        <div class="tablewrap"><table id="exectable"></table></div>
+      </div>
+    </section>
+
+    <!-- ================= DZIENNIK ================= -->
+    <section id="tab-journal">
+      <div class="card" style="margin-bottom:16px">
+        <h2>Dziennik tradera</h2>
+        <div class="desc">Połączenie: realne egzekucje automatu (audit S3, na górze — nierozliczone) + ręczne wpisy z <code>trading/dane/dziennik.md</code> (zamknięte, z PnL i lekcją).</div>
+      </div>
+      <div id="journalAuto"></div>
+      <div id="journalCards"></div>
+    </section>
+
+    <!-- ================= DECYZJE ================= -->
+    <section id="tab-decisions">
+      <div class="grid cols-2">
+        <div class="card">
+          <h2>Co blokuje wejścia (całość auditu)</h2>
+          <div class="desc">Rozkład bramek, które odrzuciły kandydatów na trade.</div>
+          <div id="skipbars"></div>
+        </div>
+        <div class="card">
+          <h2>Jak czytać ten strumień</h2>
+          <div class="desc">Audit = pełna „spowiedź" systemu.</div>
+          <div class="note">
+            <b>watch / context_warning</b> — system obserwuje strefę, warunki jeszcze niespełnione.<br>
+            <b>skip_*</b> — kandydat odrzucony przez konkretną bramkę (powód w kolumnie „Powód").<br>
+            <b>candidate_ranked</b> — kandydat przeszedł bramki, czeka na ranking/slot.<br>
+            <b>candidate_deferred_guard</b> — zatrzymany przez risk guard / limit pozycji.<br>
+            <b>paper_signal / paper_outcome</b> — sygnał i rozliczenie silnika walidacyjnego.<br>
+            <b>executed</b> — realne wejście na Gate (szczegóły w Dzienniku).
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Strumień decyzji <span style="float:right"><select id="decfilter"><option value="">wszystkie akcje</option></select></span></h2>
+        <div class="desc">Ostatnie 150 istotnych zdarzeń (bez szumu watch/context_warning).</div>
+        <div class="tablewrap"><table id="dectable"></table></div>
+      </div>
+    </section>
+
+    <!-- ================= SHADOW ================= -->
+    <section id="tab-shadow">
+      <div class="grid tiles" id="ptiles"></div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h2>Wynik per playbook (paper)</h2>
+          <div class="desc">Średnie R na sygnał — zielone zarabia, czerwone traci. Mały <i>n</i> = nie wyciągaj wniosków.</div>
+          <div id="pbbars"></div>
+        </div>
+        <div class="card">
+          <h2>Ostatnie rozliczenia paper</h2>
+          <div class="tablewrap"><table id="ptable"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EDGE ================= -->
+    <section id="tab-edge">
+      <div class="grid cols-2">
+        <div class="card">
+          <h2>REAL — konto Gate</h2>
+          <div class="desc">Zamknięte trady z dziennika (R ≈ netto / $3 risk).</div>
+          <div id="edgeReal"></div>
+        </div>
+        <div class="card">
+          <h2>PAPER — silniki walidacyjne</h2>
+          <div class="desc">458 rozliczonych sygnałów — tu statystyka zaczyna coś znaczyć.</div>
+          <div id="edgePaper"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Metodologia (z bazy wiedzy)</h2>
+        <div class="note" style="font-size:.84rem">
+          Reguły z <b>dane/strategie/2026-07-06_fable5_sweep_reclaim_projekt.md §5.2</b> i <b>foundations.md</b>:<br><br>
+          • Decyzja go/no-go na <b>bootstrapowym 90% przedziale ufności średniego R/trade</b>, nie na saldzie konta.<br>
+          • <b>n=30</b> odpowiada tylko na pytanie „czy nie jest zepsute" — przy WR 37% i RR 3:1 szansa bycia pod kreską po 30 tradach to ~35–40% czystej wariancji.<br>
+          • <b>Dowód edge'u = n≥150–300 tradów.</b> Realne oczekiwanie po kosztach: +0,05–0,20R/trade (nie +0,53R z backtestu).<br>
+          • Jeśli live odstaje od shadow-logu → problem <b>egzekucji</b>, nie strategii.<br>
+          • Minimum 200 obserwacji zanim setup idzie live (zasada #1 foundations.md).
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LEKCJE ================= -->
+    <section id="tab-lessons">
+      <div class="card" style="margin-bottom:16px">
+        <h2>Lekcje strategiczne</h2>
+        <div class="desc">Z <code>trading/dane/lekcje.md</code> — insighty zmieniające sposób pracy. Lekcje per-trade są w Dzienniku.</div>
+      </div>
+      <div id="lessonsList"></div>
+    </section>
+  </main>
+</div>
+
+<div class="tt" id="tooltip"></div>
+
+<script src="data/dashboard_data.js"></script>
+<script>
+const D = window.DASHBOARD_DATA;
+const DASHBOARD_GENERATED_AT = D?.meta?.generated_at || "";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = (v,d=2) => v==null ? "—" : Number(v).toLocaleString("pl-PL",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fdt = ts => ts ? ts.slice(0,16).replace("T"," ") : "—";
+
+/* ---------- nav ---------- */
+const titles = {overview:"Przegląd", journal:"Dziennik tradera", decisions:"Decyzje systemu",
+  shadow:"Shadow / Paper", edge:"Edge czy losowość?", lessons:"Lekcje"};
+function showTab(tab){
+  if(!titles[tab]) tab="overview";
+  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));
+  document.querySelectorAll("section").forEach(x=>x.classList.toggle("active",x.id==="tab-"+tab));
+  $("#pagetitle").textContent = titles[tab];
+}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>{
+  location.hash = b.dataset.tab; showTab(b.dataset.tab);
+}));
+window.addEventListener("hashchange",()=>showTab(location.hash.slice(1)));
+if(location.hash) showTab(location.hash.slice(1));
+
+/* ---------- header ---------- */
+$("#genat").textContent = "dane: " + fdt(D.meta.generated_at) + " UTC";
+$("#rangeinfo").textContent = D.meta.audit_range ? `audit ${D.meta.audit_range[0]} → ${D.meta.audit_range[1]} (${D.meta.audit_days} dni)` : "";
+$("#footinfo").innerHTML = `risk/trade: $${D.meta.risk_usd}<br>odśwież: <code>python build_data.py --sync</code><br><span style="opacity:.7">${esc(D.meta.caveat)}</span>`;
+
+/* ---------- tiles (overview) ---------- */
+const lastDay = D.funnel_daily[D.funnel_daily.length-1] || {};
+const tiles = [
+  {l:"PnL real (zamknięte)", v:fmt(D.real.closed_pnl_usdt)+" USDT", c:D.real.closed_pnl_usdt<0?"neg":"pos", h:D.real.closed_n+" tradów z dziennika"},
+  {l:"WR real", v: D.real.closed_n? Math.round(100*D.real.r_list.filter(r=>r>0).length/D.real.closed_n)+"%":"—", h:"n="+D.real.closed_n+" (za mało na wnioski)"},
+  {l:"Egzekucje real (audit)", v:D.real.executions.length, h:"od "+(D.real.executions[0]? fdt(D.real.executions[0].ts):"—"), c:"pos"},
+  {l:"Paper WR", v:D.paper.wr+"%", h:"n="+D.paper.n+" rozliczonych"},
+  {l:"Paper expectancy", v:(D.paper.avg_r>0?"+":"")+fmt(D.paper.avg_r,3)+"R", c:D.paper.avg_r>0?"pos":"neg", h:"total "+fmt(D.paper.total_r,1)+"R"},
+  {l:"Dziś: bramki / exec", v:(lastDay.blocked||0)+" / "+(lastDay.executed||0), h:lastDay.day||""},
+];
+$("#tiles").innerHTML = tiles.map(t=>`<div class="tile"><div class="lbl">${t.l}</div><div class="val ${t.c||""}">${t.v}</div><div class="hint">${t.h||""}</div></div>`).join("");
+
+/* ---------- cum R chart (SVG, hover) ---------- */
+function lineChart(el, pts, color){
+  if(!pts.length){el.innerHTML="<div class='note'>brak danych</div>";return}
+  const W=640,H=260,P={l:44,r:14,t:14,b:26};
+  const ys=pts.map(p=>p.cum_r);
+  let ymin=Math.min(0,...ys), ymax=Math.max(0,...ys);
+  const pad=(ymax-ymin)*.08||1; ymin-=pad; ymax+=pad;
+  const X=i=>P.l+(W-P.l-P.r)*i/(pts.length-1);
+  const Y=v=>P.t+(H-P.t-P.b)*(1-(v-ymin)/(ymax-ymin));
+  const path=pts.map((p,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(p.cum_r).toFixed(1)).join(" ");
+  const area=path+` L${X(pts.length-1).toFixed(1)},${Y(0).toFixed(1)} L${X(0).toFixed(1)},${Y(0).toFixed(1)} Z`;
+  // y ticks
+  let ticks=[],step=Math.ceil((ymax-ymin)/5);
+  for(let v=Math.ceil(ymin/step)*step;v<=ymax;v+=step)ticks.push(v);
+  const gid="g"+Math.random().toString(36).slice(2,7);
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${color}" stop-opacity=".28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/>
+    </linearGradient></defs>
+    ${ticks.map(v=>`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)" stroke-width="1"/>
+      <text x="${P.l-8}" y="${Y(v)+4}" fill="var(--ink-3)" font-size="11" text-anchor="end">${v}R</text>`).join("")}
+    <line x1="${P.l}" x2="${W-P.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <path d="${area}" fill="url(#${gid})"/>
+    <path d="${path}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>
+    <line id="${gid}x" x1="0" x2="0" y1="${P.t}" y2="${H-P.b}" stroke="var(--ink-3)" stroke-width="1" opacity="0"/>
+    <circle id="${gid}c" r="4.5" fill="${color}" stroke="#0d0f1a" stroke-width="2" opacity="0"/>
+    <rect x="${P.l}" y="${P.t}" width="${W-P.l-P.r}" height="${H-P.t-P.b}" fill="transparent" id="${gid}h"/>
+  </svg>`;
+  const svg=el.querySelector("svg"), hot=el.querySelector("#"+gid+"h"),
+        vx=el.querySelector("#"+gid+"x"), c=el.querySelector("#"+gid+"c"), tt=$("#tooltip");
+  hot.addEventListener("mousemove",e=>{
+    const r=svg.getBoundingClientRect(), sx=(e.clientX-r.left)*W/r.width;
+    const i=Math.max(0,Math.min(pts.length-1,Math.round((sx-P.l)/(W-P.l-P.r)*(pts.length-1))));
+    const p=pts[i];
+    vx.setAttribute("x1",X(i));vx.setAttribute("x2",X(i));vx.setAttribute("opacity",.5);
+    c.setAttribute("cx",X(i));c.setAttribute("cy",Y(p.cum_r));c.setAttribute("opacity",1);
+    tt.style.display="block";
+    tt.innerHTML=`<b>${fmt(p.cum_r,1)}R</b> skumulowane<br>${fdt(p.ts)} · sygnał #${i+1}`;
+    tt.style.left=(e.pageX+14)+"px";tt.style.top=(e.pageY-14)+"px";
+  });
+  hot.addEventListener("mouseleave",()=>{tt.style.display="none";vx.setAttribute("opacity",0);c.setAttribute("opacity",0)});
+}
+lineChart($("#curveChart"), D.paper.curve, getComputedStyle(document.documentElement).getPropertyValue("--s-cyan").trim());
+
+/* ---------- funnel ---------- */
+(function(){
+  const sum=k=>D.funnel_daily.reduce((a,d)=>a+(d[k]||0),0);
+  const stages=[
+    {l:"Obserwacje (watch)", v:sum("watch"), col:"var(--s-violet)"},
+    {l:"Odrzucone bramkami", v:sum("blocked"), col:"var(--s-amber)"},
+    {l:"Sygnały paper", v:sum("paper_signals"), col:"var(--s-cyan)"},
+    {l:"Egzekucje REAL", v:sum("executed"), col:"var(--s-green)"},
+  ];
+  const mx=Math.max(...stages.map(s=>s.v),1);
+  $("#funnel").innerHTML=stages.map(s=>`<div class="fstage">
+    <div>${s.l}</div>
+    <div><div class="bar" style="width:${Math.max(1.2,100*s.v/mx)}%;background:${s.col}"></div></div>
+    <div class="cnt">${s.v.toLocaleString("pl-PL")}</div></div>`).join("");
+  const ex=sum("executed"), bl=sum("blocked");
+  $("#funnelnote").innerHTML=`Selektywność: <b>${ex}</b> realnych wejść przy <b>${bl.toLocaleString("pl-PL")}</b> odrzuconych kandydatach w 14 dni. To celowe — filtry v6.3 podniosły expectancy z +0,14R do +0,53R w backteście.`;
+})();
+
+/* ---------- exec table ---------- */
+function execRows(){
+  const rows=[...D.real.executions].reverse();
+  return `<tr><th>Czas (UTC)</th><th>Symbol</th><th>Kier.</th><th>Playbook</th><th>Score</th><th>Entry</th><th>SL</th><th>TP</th><th>RR</th><th>Risk $</th></tr>`+
+  rows.map(e=>`<tr>
+    <td>${fdt(e.ts)}</td><td><b style="color:var(--ink)">${esc(e.symbol)}</b></td>
+    <td><span class="chip ${e.direction==="LONG"?"long":"short"}">${e.direction}</span></td>
+    <td>${esc(e.playbook)}</td><td>${fmt(e.score,1)} (${e.n_tools} narz.)</td>
+    <td>${fmt(e.entry)}</td><td>${fmt(e.sl)}</td><td>${fmt(e.tp)}</td>
+    <td>${fmt(e.rr_actual,2)}</td><td>${fmt(e.risk_usd,2)}</td></tr>`).join("");
+}
+$("#exectable").innerHTML=execRows();
+
+/* ---------- journal ---------- */
+function ofLine(e){
+  const o=e.of||{};
+  return `CVD 5m: ${fmt(o.cvd_5m,0)} · taker buy: ${o.taker_buy_5m!=null?Math.round(o.taker_buy_5m*100)+"%":"—"} · whale net: ${fmt(o.whale_net_5m,0)} · absorpcja: ${fmt(o.absorption_5m,1)} · agresja 60s: ${o.aggressive_60s!=null?Math.round(o.aggressive_60s*100)+"%":"—"}`;
+}
+$("#journalAuto").innerHTML = [...D.real.executions].reverse().map(e=>`
+  <div class="jcard">
+    <div class="jhead">
+      <span class="sym">${esc(e.symbol)} <span class="chip ${e.direction==="LONG"?"long":"short"}">${e.direction}</span></span>
+      <span class="chip exec">AUTO · audit S3</span>
+      <span class="chip warn">nierozliczone — sprawdź Gate / uzupełnij dziennik</span>
+      <span class="dt">${fdt(e.ts)} UTC · order ${esc(e.order_id)}</span>
+    </div>
+    <div class="levels">
+      <span>Entry <b>${fmt(e.entry)}</b></span><span>SL <b>${fmt(e.sl)}</b></span>
+      <span>TP <b>${fmt(e.tp)}</b></span><span>RR <b>${fmt(e.rr_actual,2)}</b></span>
+      <span>Kontrakty <b>${fmt(e.contracts,1)}</b></span><span>Notional <b>${fmt(e.notional,0)} $</b></span>
+      <span>Risk <b>${fmt(e.risk_usd,2)} $</b></span>
+    </div>
+    <div class="jgrid">
+      <div class="jfield why"><div class="lbl">Dlaczego wszedł</div><div class="tx">
+        <b>${esc(e.playbook)}</b> · score ${fmt(e.score,1)} z ${e.n_tools} narzędzi (${esc(e.sources)})<br>${esc(e.route_reason||"")}
+      </div></div>
+      <div class="jfield"><div class="lbl">Order flow przy wejściu</div><div class="tx">${ofLine(e)}<br>${esc(e.of_reason||"")}</div></div>
+      <div class="jfield"><div class="lbl">Kontekst rynku</div><div class="tx">${esc(e.bias_reason||"—")}</div></div>
+    </div>
+  </div>`).join("");
+
+const IMPORTANT={"SETUP":1,"SETUPY":1,"WYNIK":1,"WYNIK GATE ONE-WAY":1,"LEKCJA":1,"KONTEKST":1,"CO ZAWAŻYŁO":1,"KONFLUENCJE":1,"PSYCHE NA WEJŚCIU":1};
+$("#journalCards").innerHTML = D.journal.map(j=>{
+  const status=(j.fields.find(f=>f.label.toUpperCase().startsWith("STATUS"))||{}).text||"";
+  const closed=/CLOSED/i.test(status);
+  const r=j.netto_usdt!=null?(j.netto_usdt/D.meta.risk_usd):null;
+  return `<div class="jcard">
+    <div class="jhead">
+      <span class="sym">${esc(j.header)}</span>
+      <span class="chip ${closed?(j.netto_usdt>0?"tp":"sl"):"mut"}">${esc(status.split("—")[0].trim()||"?")}</span>
+      ${j.netto_usdt!=null?`<span class="chip ${j.netto_usdt>0?"tp":"sl"}">${j.netto_usdt>0?"+":""}${fmt(j.netto_usdt)} USDT ≈ ${r>0?"+":""}${fmt(r,1)}R</span>`:""}
+    </div>
+    <div class="jgrid">
+      ${j.fields.filter(f=>!f.label.toUpperCase().startsWith("STATUS")).map(f=>{
+        const L=f.label.toUpperCase();
+        const cls=L==="LEKCJA"?"lesson":(L.startsWith("SETUP")||L==="KONFLUENCJE"?"why":"");
+        return `<div class="jfield ${cls}"><div class="lbl">${esc(f.label)}</div><div class="tx">${esc(f.text)}</div></div>`;
+      }).join("")}
+    </div>
+  </div>`;
+}).join("");
+
+/* ---------- decisions ---------- */
+const skipMax=Math.max(...D.skip_breakdown.map(s=>s.n),1);
+$("#skipbars").innerHTML=D.skip_breakdown.map(s=>`<div class="hbar">
+  <div class="nm" title="${esc(s.label)}">${esc(s.label)}</div>
+  <div class="tr"><div class="fl" style="width:${100*s.n/skipMax}%"></div></div>
+  <div class="n">${s.n.toLocaleString("pl-PL")}</div></div>`).join("");
+
+const decSel=$("#decfilter");
+[...new Set(D.decisions.map(d=>d.action))].sort().forEach(a=>{
+  const o=document.createElement("option");o.value=a;o.textContent=a;decSel.appendChild(o);
+});
+function decRows(){
+  const f=decSel.value;
+  const rows=[...D.decisions].reverse().filter(d=>!f||d.action===f);
+  const chip=a=>a==="executed"?"exec":(a==="paper_outcome"?"mut":(a.startsWith("skip")||a.includes("guard")?"warn":"mut"));
+  return `<tr><th>Czas (UTC)</th><th>Akcja</th><th>Symbol</th><th>Kier.</th><th>Playbook</th><th>Score</th><th>RR</th><th>Powód / wynik</th></tr>`+
+    rows.map(d=>`<tr><td>${fdt(d.ts)}</td>
+      <td><span class="chip ${chip(d.action)}">${esc(d.action)}</span></td>
+      <td>${esc(d.symbol)}</td>
+      <td>${d.direction?`<span class="chip ${d.direction==="LONG"?"long":"short"}">${d.direction}</span>`:"—"}</td>
+      <td>${esc(d.playbook||"—")}</td><td>${d.score!=null?fmt(d.score,1):"—"}</td>
+      <td>${d.rr!=null?fmt(d.rr,2):"—"}</td>
+      <td style="max-width:420px">${d.outcome?`<span class="chip ${d.outcome==="TP"?"tp":"sl"}">${d.outcome}</span> `:""}${esc(d.reason||"")}</td></tr>`).join("");
+}
+$("#dectable").innerHTML=decRows();
+decSel.addEventListener("change",()=>{$("#dectable").innerHTML=decRows()});
+
+/* ---------- shadow ---------- */
+const pb=D.paper;
+$("#ptiles").innerHTML=[
+  {l:"Rozliczone sygnały",v:pb.n,h:"paper_outcome w audicie"},
+  {l:"Win rate",v:pb.wr+"%",h:pb.wins+" TP / "+(pb.outcomes.SL||0)+" SL"},
+  {l:"Śr. R / sygnał",v:(pb.avg_r>0?"+":"")+fmt(pb.avg_r,3)+"R",c:pb.avg_r>0?"pos":"neg",h:"po kosztach NIE uwzgl."},
+  {l:"Łączne R",v:(pb.total_r>0?"+":"")+fmt(pb.total_r,1)+"R",c:pb.total_r>0?"pos":"neg"},
+].map(t=>`<div class="tile"><div class="lbl">${t.l}</div><div class="val ${t.c||""}">${t.v}</div><div class="hint">${t.h||""}</div></div>`).join("");
+
+const pbMax=Math.max(...pb.playbooks.map(p=>Math.abs(p.avg_r)),0.1);
+$("#pbbars").innerHTML=pb.playbooks.map(p=>{
+  const w=Math.min(100,100*Math.abs(p.avg_r)/pbMax);
+  return `<div class="hbar">
+    <div class="nm" title="${esc(p.playbook)}">${esc(p.playbook)} <span style="color:var(--ink-3)">n=${p.n} · WR ${p.wr}%</span></div>
+    <div class="tr"><div class="fl" style="width:${Math.max(2,w)}%;background:${p.avg_r>=0?"var(--s-green)":"var(--s-red)"}"></div></div>
+    <div class="n">${p.avg_r>0?"+":""}${fmt(p.avg_r,2)}R</div></div>`;
+}).join("");
+
+$("#ptable").innerHTML=`<tr><th>Zamknięty</th><th>Symbol</th><th>Kier.</th><th>Playbook</th><th>Wynik</th><th>R</th><th>MFE</th></tr>`+
+  [...pb.trades_recent].reverse().map(t=>`<tr><td>${fdt(t.ts)}</td><td>${esc(t.symbol)}</td>
+    <td><span class="chip ${t.direction==="LONG"?"long":"short"}">${t.direction}</span></td>
+    <td>${esc(t.playbook)}</td><td><span class="chip ${t.outcome==="TP"?"tp":"sl"}">${t.outcome}</span></td>
+    <td>${t.r>0?"+":""}${fmt(t.r,2)}</td><td>${fmt(t.mfe_r,2)}</td></tr>`).join("");
+
+/* ---------- edge ---------- */
+function ciBlock(b, nList){
+  if(!b)return "<div class='note'>za mało danych na przedział ufności (n&lt;3)</div>";
+  const span=Math.max(Math.abs(b.lo),Math.abs(b.hi),Math.abs(b.mean),.4)*1.25;
+  const pct=v=>50+50*v/span;
+  const col=b.lo>0?"var(--s-green)":(b.hi<0?"var(--s-red)":"var(--s-amber)");
+  return `<div class="ciwrap">
+    <div class="ciline">
+      <div class="ciaxis"></div>
+      <div class="cizero" style="left:${pct(0)}%"></div>
+      <div class="ciband" style="left:${pct(b.lo)}%;width:${pct(b.hi)-pct(b.lo)}%;background:${col}"></div>
+      <div class="cimean" style="left:${pct(b.mean)}%"></div>
+      <div class="cilab" style="left:${pct(b.lo)}%">${fmt(b.lo,2)}R</div>
+      <div class="cilab" style="left:${pct(b.mean)}%;top:2px">śr. ${fmt(b.mean,2)}R</div>
+      <div class="cilab" style="left:${pct(b.hi)}%">${fmt(b.hi,2)}R</div>
+    </div>
+    <div class="note">90% bootstrapowy przedział ufności średniego R/trade (10 000 prób, n=${b.n}). Pionowa kreska = 0R.</div>
+  </div>`;
+}
+function nProgress(n){
+  const marks=[{cap:30,l:"n=30 — test „nie jest zepsute”"},{cap:150,l:"n=150 — wstępny dowód"},{cap:300,l:"n=300 — pełny dowód"}];
+  return marks.map(m=>`<div style="margin-top:10px;font-size:.78rem;color:var(--ink-2)">${m.l} <span style="float:right;color:var(--ink-3)">${Math.min(n,m.cap)}/${m.cap}</span>
+    <div class="progress"><div class="p" style="width:${Math.min(100,100*n/m.cap)}%"></div></div></div>`).join("");
+}
+function verdict(b,n,label){
+  if(!b||n<10) return {cls:"red",tx:`<b>${label}: to jeszcze LOSOWOŚĆ.</b> Przy n=${n} żadna statystyka nie ma mocy — każdy wynik (dobry i zły) mieści się w szumie. Wniosek operacyjny: nie zmieniaj strategii na bazie tych tradów, zbieraj próbkę i pilnuj wyłącznie jakości egzekucji (SL/BE/RR na fillu).`};
+  if(n<30) return {cls:"amber",tx:`<b>${label}: wciąż strefa szumu (n=${n}&lt;30).</b> Można patrzeć tylko, czy nic nie jest zepsute technicznie.`};
+  if(b.lo>0) return {cls:"green",tx:`<b>${label}: sygnał edge'u.</b> Dolna granica CI &gt; 0 przy n=${n}. Nadal potwierdzaj do n≥150–300.`};
+  if(b.hi<0) return {cls:"red",tx:`<b>${label}: statystycznie TRACI.</b> Górna granica CI &lt; 0 przy n=${n} — do przeglądu logiki, nie do dalszego grania.`};
+  if(n>=150) return {cls:"amber",tx:`<b>${label}: jeśli edge istnieje, jest MAŁY.</b> Przy n=${n} przedział wciąż dotyka zera (${fmt(b.lo,2)}…${fmt(b.hi,2)}R). Po odjęciu kosztów (~0,1–0,15R) obecna dolna granica nie wystarcza — pracuj nad selekcją setupów (patrz playbooki), nie nad zwiększaniem stawki.`};
+  return {cls:"amber",tx:`<b>${label}: nierozstrzygnięte.</b> CI obejmuje zero przy n=${n} — matematycznie nie do odróżnienia od losowości. Potrzeba ~${Math.max(150-n,0)} kolejnych tradów do wstępnego dowodu.`};
+}
+(function(){
+  const rb=D.real.bootstrap, n=D.real.closed_n;
+  const v=verdict(rb,n,"REAL");
+  $("#edgeReal").innerHTML=`
+    <div class="levels"><span>n <b>${n}</b></span><span>PnL <b class="${D.real.closed_pnl_usdt<0?'neg':'pos'}">${fmt(D.real.closed_pnl_usdt)} USDT</b></span>
+    <span>R razem <b>${fmt(D.real.r_list.reduce((a,b)=>a+b,0),1)}R</b></span></div>
+    ${ciBlock(rb)}${nProgress(n)}<div class="verdict ${v.cls}">${v.tx}</div>
+    <div class="note">Uwaga: wszystkie 4 zamknięte trady miały zidentyfikowane błędy WYKONANIA (brak BE, RR liczone na planie nie na fillu, miękki skip) — naprawione 10.07. Licznik czystej próbki startuje od tej daty.</div>`;
+  const pbq=D.paper_bootstrap, np=D.paper.n;
+  const v2=verdict(pbq,np,"PAPER");
+  $("#edgePaper").innerHTML=`
+    <div class="levels"><span>n <b>${np}</b></span><span>WR <b>${D.paper.wr}%</b></span>
+    <span>śr. R <b class="${D.paper.avg_r>0?'pos':'neg'}">${D.paper.avg_r>0?"+":""}${fmt(D.paper.avg_r,3)}R</b></span></div>
+    ${ciBlock(pbq)}${nProgress(np)}<div class="verdict ${v2.cls}">${v2.tx}</div>
+    <div class="note">Paper nie uwzględnia fees/slippage (~0,1–0,15R na trade przy taker 0,05%×2). Realny próg: dolna granica CI musi być &gt; koszt, nie &gt; 0.</div>`;
+})();
+
+/* ---------- lessons ---------- */
+$("#lessonsList").innerHTML=D.lessons.map(l=>`<details class="lesson"><summary>${esc(l.title)}</summary><div class="body">${esc(l.body)}</div></details>`).join("");
+/* ---------- local live refresh ---------- */
+(function(){
+  const liveStatus = $("#livestatus");
+  const onLocalServer = location.protocol === "http:" || location.protocol === "https:";
+  if (!onLocalServer) {
+    liveStatus.textContent = "snapshot (uruchom dashboard_server.py)";
+    return;
+  }
+
+  let requestInFlight = false;
+  async function pollVersion(){
+    if (requestInFlight) return;
+    requestInFlight = true;
+    try {
+      const response = await fetch("/api/version", {cache:"no-store"});
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const status = await response.json();
+      if (status.generated_at && status.generated_at !== DASHBOARD_GENERATED_AT) {
+        liveStatus.textContent = "nowe dane - odswiezam";
+        window.setTimeout(() => location.reload(), 80);
+        return;
+      }
+      liveStatus.textContent = status.error ? "ostatni snapshot (blad sync)" : "LIVE - S3 co 15 s";
+    } catch (_) {
+      liveStatus.textContent = "snapshot (brak serwera live)";
+    } finally {
+      requestInFlight = false;
+    }
+  }
+
+  pollVersion();
+  window.setInterval(pollVersion, 15000);
+})();
+</script>
+</body>
+</html>

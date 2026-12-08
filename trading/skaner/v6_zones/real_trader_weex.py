@@ -64,6 +64,13 @@ V62_AUCTION_GATE = os.getenv("V62_WEEX_AUCTION_GATE", "1").lower() not in ("0", 
 V62_IDEA_TTL_HOURS = float(os.getenv("V62_WEEX_IDEA_TTL_HOURS", "12"))
 V62_PB2_MIN_SCORE = float(os.getenv("V62_WEEX_PB2_MIN_SCORE", "6.5"))
 V62_PB2_MIN_TOOLS = int(os.getenv("V62_WEEX_PB2_MIN_TOOLS", "4"))
+# 2026-07-12: wejscie blizej niz 0.4% od POC/VWAP wewnatrz value = srodek rangu, blok
+V62_MID_VALUE_BUFFER_PCT = float(os.getenv("V62_MID_VALUE_BUFFER_PCT", "0.004"))
+# 2026-07-12: market kill-switch — przy gwaltownym ruchu BTC nie otwieramy pozycji
+# przeciwko ruchowi (HYPE long 11.07 22:37 kupiony w srodku dumpa, SL po 45 min)
+V61_KILLSWITCH = os.getenv("V61_KILLSWITCH", "1").lower() not in ("0", "false", "off")
+V61_KILLSWITCH_1H_PCT = float(os.getenv("V61_KILLSWITCH_1H_PCT", "1.5"))
+V61_KILLSWITCH_4H_PCT = float(os.getenv("V61_KILLSWITCH_4H_PCT", "3.0"))
 
 # ---- v6.3 data-driven entry filters (2026-06-30, from 455-trade historical backtest) ----
 # F1 trend-align: counter-1D-trend trades scored exp -0.20R (n=150) vs +0.32R aligned (n=198) -> block counter-trend
@@ -314,16 +321,29 @@ def classify_playbook(direction: str, matched, context) -> str:
 
 
 def setup_quality_gate(direction: str, matched, context, playbook: str) -> tuple[bool, str]:
+    # 2026-07-12: gate obowiazuje WSZYSTKIE playbooki. Wczesniejszy early-return
+    # "not_pb2" pozwolil PB3/PB4 wchodzic w srodku value (LINK short przy POC 10.07,
+    # SOL longi z migration=down 11.07) — wszystkie 6 wejsc skonczylo na SL.
     if context is None:
         return True, "quality_ok:no_context"
-    if playbook not in ("PB2_FVG_SINGLE_PRINT_RETEST", "PB2_TREND_FVG_RETEST"):
-        return True, "quality_ok:not_pb2"
-    if matched.score < V62_PB2_MIN_SCORE or matched.n_tools < V62_PB2_MIN_TOOLS:
-        return False, f"quality_blocks_pb2_weak: score={matched.score:.2f} tools={matched.n_tools} min_score={V62_PB2_MIN_SCORE:.2f} min_tools={V62_PB2_MIN_TOOLS}"
+    if playbook in ("PB2_FVG_SINGLE_PRINT_RETEST", "PB2_TREND_FVG_RETEST"):
+        if matched.score < V62_PB2_MIN_SCORE or matched.n_tools < V62_PB2_MIN_TOOLS:
+            return False, f"quality_blocks_pb2_weak: score={matched.score:.2f} tools={matched.n_tools} min_score={V62_PB2_MIN_SCORE:.2f} min_tools={V62_PB2_MIN_TOOLS}"
 
     migration = context.value_migration
     location = context.price_location
     regime = context.regime
+
+    # Zakaz wejsc przy samym POC/VWAP — rotacje gra sie od krawedzi, nie ze srodka.
+    price = getattr(context, "price", None)
+    if location == "inside_value" and price:
+        for ref_name in ("poc", "vwap"):
+            ref = getattr(context, ref_name, None)
+            if ref and abs(price - ref) / price < V62_MID_VALUE_BUFFER_PCT:
+                return False, (
+                    f"quality_blocks_entry_at_{ref_name}: |{price:.6g}-{ref:.6g}|/{price:.6g} "
+                    f"< {V62_MID_VALUE_BUFFER_PCT:.3%} ({context.reason})"
+                )
     if direction == "LONG":
         if regime == "transition" and migration == "down":
             return False, f"quality_blocks_long_transition_down: {context.reason}"
@@ -365,7 +385,24 @@ def v63_filter_gate(direction: str, matched, context, market_bias) -> tuple[bool
     return True, "v63_ok"
 
 
+def _balance_target_cap(direction: str, context) -> float | None:
+    """W reżimie balance realistyczny zasięg to krawędź value area, nie odległe strefy.
+
+    2026-07-12: wszystkie 6 SL z 10-11.07 miało targety 3.5-4.2% od wejścia w balance —
+    cena rotowała swoje 0.5-1%, TP nigdy nie było w zasięgu, SL zbierał szum.
+    """
+    if context is None or getattr(context, "regime", "") != "balance":
+        return None
+    if direction == "LONG":
+        vah = getattr(context, "vah", None)
+        return vah * 1.002 if vah else None
+    val = getattr(context, "val", None)
+    return val * 0.998 if val else None
+
+
 def build_trade_plan(direction: str, entry: float, atr: float, matched, confluence: list, context=None, playbook: str = "") -> tuple[float, float, float, float, str] | None:
+    # 2026-07-12: rr_fallback ZBANOWANY dla wszystkich playbookow — target z czystej
+    # matematyki 3R bez struktury po drodze dal 2/6 wejsc 10-11.07, oba SL.
     sl_buffer = atr * 0.5
     if direction == "LONG":
         sl = matched.bottom - sl_buffer
@@ -376,13 +413,13 @@ def build_trade_plan(direction: str, entry: float, atr: float, matched, confluen
         tp_cands = [c for c in confluence if c.type in ("bear", "neutral") and c.center > entry]
         raw_targets = [(f"auction_{name}", level) for name, level in auction_cands]
         raw_targets.extend([(f"zone_{c.type}", c.bottom) for c in tp_cands])
+        cap = _balance_target_cap(direction, context)
+        if cap is not None:
+            raw_targets = [(name, level) for name, level in raw_targets if level <= cap]
         valid_targets = [(name, level) for name, level in raw_targets if (level - entry) / risk >= MIN_RR]
-        if valid_targets:
-            target_name, tp = sorted(valid_targets, key=lambda x: x[1])[0]
-        else:
-            if playbook.startswith("PB3_"):
-                return None
-            target_name, tp = "rr_fallback", entry + risk * MIN_RR
+        if not valid_targets:
+            return None
+        target_name, tp = sorted(valid_targets, key=lambda x: x[1])[0]
         rr = (tp - entry) / risk
         if rr < MIN_RR:
             return None
@@ -396,13 +433,13 @@ def build_trade_plan(direction: str, entry: float, atr: float, matched, confluen
     tp_cands = [c for c in confluence if c.type in ("bull", "neutral") and c.center < entry]
     raw_targets = [(f"auction_{name}", level) for name, level in auction_cands]
     raw_targets.extend([(f"zone_{c.type}", c.top) for c in tp_cands])
+    cap = _balance_target_cap(direction, context)
+    if cap is not None:
+        raw_targets = [(name, level) for name, level in raw_targets if level >= cap]
     valid_targets = [(name, level) for name, level in raw_targets if (entry - level) / risk >= MIN_RR]
-    if valid_targets:
-        target_name, tp = sorted(valid_targets, key=lambda x: x[1], reverse=True)[0]
-    else:
-        if playbook.startswith("PB3_"):
-            return None
-        target_name, tp = "rr_fallback", entry - risk * MIN_RR
+    if not valid_targets:
+        return None
+    target_name, tp = sorted(valid_targets, key=lambda x: x[1], reverse=True)[0]
     rr = (entry - tp) / risk
     if rr < MIN_RR:
         return None
@@ -660,7 +697,7 @@ def evaluate_symbol_hourly(symbol: str, executor: WeexExecutor) -> dict:
 
     plan = build_trade_plan(direction, close, atr, matched, confluence, context, playbook)
     if plan is None:
-        plan_reason = "no_structural_target_at_min_rr" if playbook.startswith("PB3_") else "bad_risk_or_rr_too_low"
+        plan_reason = "no_structural_target_at_min_rr"
         append_audit({
             "ts": ts.isoformat(), "mode": "hourly", "symbol": symbol, "direction": direction,
             "action": "skip_trade_plan", "reason": plan_reason, "price": close,
@@ -820,7 +857,7 @@ def evaluate_symbol_stalk(
 
     plan = build_trade_plan(direction, entry, atr, matched, confluence, context, playbook)
     if plan is None:
-        plan_reason = "no_structural_target_at_min_rr" if playbook.startswith("PB3_") else "bad_risk_or_rr_too_low"
+        plan_reason = "no_structural_target_at_min_rr"
         append_audit({
             "ts": datetime.now(timezone.utc).isoformat(), "mode": "stalk", "symbol": symbol, "direction": direction,
             "action": "skip_trade_plan", "reason": plan_reason, "price": entry,
@@ -849,6 +886,28 @@ def evaluate_symbol_stalk(
             market_meta=market_meta,
         )
     return execute_plan(symbol, direction, entry, sl, tp, rr, matched, of_reason, of_state, executor, context, playbook, target_source, market_bias, route)
+
+
+def market_killswitch(executor) -> tuple[str | None, str]:
+    """Blokuje wejscia przeciw gwaltownemu ruchowi BTC (rynek-wide risk-off).
+
+    Zwraca (kierunek_do_zablokowania | None, powod). LONG blokowany przy dumpie
+    BTC (-1.5% 1h lub -3% 4h na zamknietych swiecach), SHORT symetrycznie przy pumpie.
+    """
+    try:
+        bars = executor.ex.fetch_ohlcv("BTC/USDT:USDT", timeframe="1h", limit=6)
+        closes = [float(b[4]) for b in bars][:-1]  # ostatnia swieca biezaca — odrzucamy
+        if len(closes) < 5:
+            return None, "killswitch_insufficient_bars"
+        chg_1h = (closes[-1] - closes[-2]) / closes[-2] * 100
+        chg_4h = (closes[-1] - closes[-5]) / closes[-5] * 100
+    except Exception as e:
+        return None, f"killswitch_data_unavailable: {e}"
+    if chg_1h <= -V61_KILLSWITCH_1H_PCT or chg_4h <= -V61_KILLSWITCH_4H_PCT:
+        return "LONG", f"btc_dump: 1h={chg_1h:.2f}% 4h={chg_4h:.2f}%"
+    if chg_1h >= V61_KILLSWITCH_1H_PCT or chg_4h >= V61_KILLSWITCH_4H_PCT:
+        return "SHORT", f"btc_pump: 1h={chg_1h:.2f}% 4h={chg_4h:.2f}%"
+    return None, f"killswitch_clear: 1h={chg_1h:.2f}% 4h={chg_4h:.2f}%"
 
 
 def execute_prepared(candidate: PreparedTrade, executor, rank: int) -> dict:
@@ -922,6 +981,9 @@ def run_once() -> dict:
         executor = GateV61Executor(
             risk_per_trade=V61_REAL_RISK_USD, leverage=10,
             max_open=V61_REAL_MAX_OPEN, max_daily_dd=V61_REAL_MAX_DD,
+            # 2026-07-12 (Daniel): limity OSOBNE per system — licz tylko nogi
+            # gate-tradera i jego wlasny dzienny PnL, nie cale konto
+            count_mode="managed_legs", pnl_mode="system_state",
         )
         venue = "gate"
     else:
@@ -1026,6 +1088,31 @@ def run_once() -> dict:
             })
 
     prepared.sort(key=lambda candidate: candidate.rank_key())
+
+    if prepared and V61_KILLSWITCH:
+        blocked_direction, ks_reason = market_killswitch(executor)
+        if blocked_direction:
+            surviving: list[PreparedTrade] = []
+            for candidate in prepared:
+                if candidate.direction == blocked_direction:
+                    append_audit({
+                        "ts": datetime.now(timezone.utc).isoformat(),
+                        "mode": SCAN_MODE,
+                        "execution_mode": EXECUTION_MODE,
+                        "symbol": candidate.symbol,
+                        "direction": candidate.direction,
+                        "action": "skip_market_killswitch",
+                        "reason": ks_reason,
+                        "score": candidate.matched.score,
+                    })
+                    summaries.append({
+                        "symbol": candidate.symbol, "action": "skip", "mode": SCAN_MODE,
+                        "direction": candidate.direction, "reason": f"market_killswitch: {ks_reason}",
+                    })
+                else:
+                    surviving.append(candidate)
+            prepared = surviving
+
     ranked_candidates = [candidate.summary(rank) for rank, candidate in enumerate(prepared, start=1)]
     for rank, candidate in enumerate(prepared, start=1):
         summaries.append(execute_prepared(candidate, executor, rank))

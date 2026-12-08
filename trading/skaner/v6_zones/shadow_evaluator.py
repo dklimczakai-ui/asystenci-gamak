@@ -41,7 +41,14 @@ from v6_zones.shadow_paper_tracker import (
     write_report,
 )
 
-SYMBOLS = ["SOL", "AVAX"]
+# 2026-08-03: uniwersum z ENV (CSV). Do 03.08 bylo zahardkodowane ["SOL","AVAX"], przez co
+# CALY system shadow — paper I real — widzial 2 monety, przy uniwersum gate-tradera = 26.
+# Default zachowuje stare zachowanie, szerokosc ustawia unit shadow-eval.service.
+# UWAGA: paper_state.json jest lustrem dla real_trader_shadow — poszerzenie tej listy
+# poszerza to, co MOZE trafic na real. Bariera: SHADOW_REAL_SYMBOLS w mostku.
+# Budzet czasu: ~5,5 s/symbol (I/O), timer 180 s -> sufit ok. 12 symboli.
+SYMBOLS = [s.strip().upper() for s in
+           os.getenv("SHADOW_EVAL_SYMBOLS", "SOL,AVAX").split(",") if s.strip()]
 SHADOW_DIR = Path(os.getenv("SHADOW_STATE_DIR", "/opt/scanner/state/shadow"))
 PAPER_STATE_PATH = Path(
     os.getenv("SHADOW_PAPER_STATE_PATH", str(SHADOW_DIR / "paper_state.json"))

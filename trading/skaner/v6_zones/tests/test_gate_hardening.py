@@ -33,7 +33,7 @@ class GateGuardTests(unittest.TestCase):
         ex.open_positions_count_v61 = lambda: 2
         ok, reason = ex.guards_ok("AVAX/USDT:USDT", "long")
         self.assertFalse(ok)
-        self.assertEqual(reason, "total_open_cap: 2 >= 2")
+        self.assertEqual(reason, "system_open_cap: 2 >= 2")
 
     def test_same_side_add_bypasses_distinct_symbol_cap(self) -> None:
         ex = self._executor()
@@ -174,15 +174,15 @@ class StrategyHardeningTests(unittest.TestCase):
         )
         self.assertIsNone(plan)
 
-    def test_trend_playbook_can_keep_fixed_rr_fallback(self) -> None:
+    def test_rr_fallback_banned_for_all_playbooks(self) -> None:
+        # 2026-07-12: rr_fallback zbanowany — bez strukturalnego targetu nie ma trade'u
+        # (2/6 realnych wejsc 10-11.07 mialo target rr_fallback, oba SL)
         matched = SimpleNamespace(bottom=99.0, top=101.0)
         plan = trader.build_trade_plan(
             "LONG", 100.0, 2.0, matched, [], context=None,
             playbook="PB2_TREND_FVG_RETEST",
         )
-        self.assertIsNotNone(plan)
-        self.assertAlmostEqual(plan[3], 3.0)
-        self.assertEqual(plan[4], "rr_fallback")
+        self.assertIsNone(plan)
 
     def test_stalk_hard_blocks_disallowed_auction_context(self) -> None:
         timestamps = pd.date_range("2026-07-01", periods=80, freq="h", tz="UTC")

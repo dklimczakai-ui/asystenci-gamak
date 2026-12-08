@@ -1,3 +1,27 @@
+## 2026-10-03 — aktualny stan lokalny i laboratorium
+
+Skaner `skaner-local` pracuje lokalnie w trybie paper na BTC/ETH/SOL/AVAX.
+Health potwierdza `orders_enabled=false`, `aws=false`. Historyczne wpisy o
+EC2/live ponizej nie opisuja aktualnego lokalnego uruchomienia.
+
+Wdrozone `laboratorium/`: 5 hipotez, 3 zestawy parametrow, publiczne dane Gate
+4h z 175 dni plus rozgrzewka, aktualna historia funding, koszty notional,
+chronologiczny trening/walidacja/holdout, zapis wszystkich prob i progi awansu.
+Pierwszy wynik: brak finalistow; holdout nieotwarty. Breakout volume ma
++8.8683 R (34 transakcje) w walidacji, ale -20.5935 R (82) w treningu.
+Nie wybrano nowej strategii do uruchomienia na podstawie tego wyniku.
+
+Obserwator Jev: osobny proces, lokalne snapshoty nowych sygnalow, API domyslnie
+wylaczone. Wymaga osobnego klucza TypeSafe poza repo i START_JEV_API.cmd.
+Model jev-1.13.0, limit 100 prob/dobe, bez zlecen, bez historycznego backfillu.
+Panel: `laboratorium/PANEL.html`. START/STATUS/STOP i README.txt w tym katalogu.
+Testy silnika i obserwatora: 20/20; starego skanera nie restartowano.
+Rollback: zatrzymanie obserwatora; dokumenty sprzed wdrozenia w backup/laboratorium_*.
+Najblizsze dzialanie: zbierac forward paper; po dodaniu klucza mierzyc Jev
+obserwacyjnie, bez traktowania confidence jako prawdopodobienstwa zysku.
+
+---
+
 # ARCHIWUM — PROJEKT TRADING (stan 23.04.2026)
 
 > Status: **Scanner + Risk Guard + Walk-Forward OK. Setup E audytowany — wynik MIXED, Faza 5 Lambda ZAMROŻONA do czasu znalezienia setupu z pozytywnym edge.**

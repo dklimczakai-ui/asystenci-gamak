@@ -1,0 +1,6 @@
+.deps/
+state/
+__pycache__/
+v6_zones/**/__pycache__/
+v6_zones/data/
+*.log

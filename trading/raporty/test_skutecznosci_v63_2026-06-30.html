@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="pl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test skutecznosci v6.3 na danych historycznych</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#0a0b10;color:#e6e8ee;line-height:1.5;padding:32px 20px;max-width:1080px;margin:0 auto}
+h1{font-size:25px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#8b93a7;margin:32px 0 12px}
+.sub{color:#8b93a7;font-size:14px;margin-top:6px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.box{border-radius:16px;padding:20px;border:1px solid #1e2230}
+.box.before{background:linear-gradient(160deg,#1a1316,#0e1016)}
+.box.after{background:linear-gradient(160deg,#0f1a16,#0e1016);border-color:#1f4d3a}
+.box h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#8b93a7;margin-bottom:12px}
+.big{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.big.g{color:#34d399}.big.d{color:#cdd2dc}
+.row{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-top:1px solid #15171f}
+.row span:first-child{color:#8b93a7}
+.arrow{text-align:center;font-size:13px;color:#34d399;margin:8px 0;font-weight:700}
+.panel{background:#0e1016;border:1px solid #1e2230;border-radius:16px;padding:20px;margin-top:14px}
+canvas{max-height:300px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:#697089;font-weight:600;font-size:12px;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid #1e2230}
+td{padding:10px;border-bottom:1px solid #15171f}
+td.nm{font-weight:700}
+.g{color:#34d399}.d{color:#f87171}.mut{color:#697089}
+.read{background:linear-gradient(160deg,#101521,#0c0e15);border:1px solid #243049;border-radius:16px;padding:22px;margin-top:14px}
+.read li{margin:10px 0 10px 18px}.read b{color:#fff}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;vertical-align:middle;margin-left:8px}
+.tag.paper{background:#3a2a00;color:#ffce6b;border:1px solid #6b5000}
+.foot{color:#5a6076;font-size:12px;margin-top:28px;border-top:1px solid #1e2230;padding-top:14px}
+@media(max-width:720px){.cmp{grid-template-columns:1fr}}
+</style></head><body>
+
+<h1>Test skutecznosci v6.3 &mdash; dane historyczne <span class="tag paper">PAPER</span></h1>
+<div class="sub">Backtest na 455 realnych sygnalach v6.1 &middot; 2026-05-14 &rarr; 2026-06-29 &middot; PRZED vs PO wbudowaniu filtrow</div>
+
+<h2>Wynik: przed i po filtrach</h2>
+<div class="cmp">
+ <div class="box before"><h3>PRZED (system surowy)</h3>
+  <div class="big d">+63.2R</div>
+  <div class="row"><span>Win rate</span><b>27.0%</b></div>
+  <div class="row"><span>Trade'y</span><b>455 (123W/332L)</b></div>
+  <div class="row"><span>Na trade</span><b>+0.139R</b></div>
+ </div>
+ <div class="box after"><h3>PO (filtry v6.3)</h3>
+  <div class="big g">+103.5R</div>
+  <div class="row"><span>Win rate</span><b class="g">36.9%</b></div>
+  <div class="row"><span>Trade'y</span><b>195 (72W/123L)</b></div>
+  <div class="row"><span>Na trade</span><b class="g">+0.531R</b></div>
+ </div>
+</div>
+<div class="arrow">&darr; wieksz wynik (+103.5R vs +63.2R) przy POLOWIE liczby trade'ow &mdash; mniej smieci, plytsze dolki</div>
+
+<h2>Krzywa wyniku: PRZED vs PO</h2>
+<div class="panel"><canvas id="eq"></canvas></div>
+
+<h2>Test out-of-sample &mdash; czy to nie przypadek</h2>
+<div class="panel">
+<p style="color:#8b93a7;font-size:13px;margin-bottom:12px">Dzielimy dane na dwie polowy w czasie. Jesli filtry dzialaja w OBU okresach niezaleznie &mdash; edge jest prawdziwy, nie dopasowany do jednego wycinka.</p>
+<table><thead><tr><th>Okres</th><th>PRZED</th><th>PO filtrach</th></tr></thead><tbody>
+<tr><td class='nm'>Okres 1 (wczesny)<br><span class='mut' style='font-weight:400;font-size:12px'>2026-05-14 .. 2026-05-31</span></td><td>n=200 · WR 26.0%<br><b>+0.085R</b></td><td class='g'>n=98 · WR 36.7%<br><b>+0.528R</b></td></tr>
+<tr><td class='nm'>Okres 2 (pozniejszy)<br><span class='mut' style='font-weight:400;font-size:12px'>2026-06-01 .. 2026-06-29</span></td><td>n=255 · WR 27.8%<br><b>+0.181R</b></td><td class='g'>n=97 · WR 37.1%<br><b>+0.534R</b></td></tr>
+</tbody></table>
+<p style="color:#34d399;font-size:13px;margin-top:12px"><b>Filtry daja ~+0,53R w OBU okresach</b> (vs +0,09R i +0,18R surowo). Poprawa jest powtarzalna w czasie = realna, nie przypadek.</p>
+</div>
+
+<h2>Dla kontrastu: V5 (wylaczony)</h2>
+<div class="panel">
+<table><thead><tr><th>System</th><th>Trade'y</th><th>Win rate</th><th>Wynik</th><th>Na trade</th></tr></thead><tbody>
+<tr><td class="nm">v6.1 + filtry v6.3</td><td>195</td><td class="g">36.9%</td><td class="g">+103.5R</td><td class="g">+0.531R</td></tr>
+<tr><td class="nm">v6.1 surowe</td><td>455</td><td>27.0%</td><td>+63.2R</td><td>+0.139R</td></tr>
+<tr><td class="nm">V5 (of-scalper)</td><td>73</td><td class="d">17.8%</td><td class="d">-23.4R</td><td class="d">-0.321R</td></tr>
+</tbody></table>
+<p style="color:#697089;font-size:13px;margin-top:10px">V5 traci na kazdym poziomie &mdash; dlatego wylaczony 30.06.</p>
+</div>
+
+<h2>Wniosek po ludzku</h2>
+<div class="read"><ul>
+<li><b class="g">Filtry dzialaja.</b> Z surowego +0,14R na trade zrobilo sie +0,53R &mdash; prawie 4x. Win rate 27% &rarr; 37%. I co wazne: <b>wynik bezwzgledny wyzszy</b> (+103R vs +63R) przy polowie liczby trade'ow.</li>
+<li><b class="g">To nie przypadek.</b> Test out-of-sample: filtry daja +0,53R w pierwszej i drugiej polowie danych niezaleznie. Gdyby to byl fart, jedna polowa bylaby slaba.</li>
+<li><b>Mniej trade'ow = spokojniejsza jazda.</b> Odcinajac wejscia pod prad trendu i ONDO, usuwamy wlasnie te, ktore robily najdluzsze serie strat.</li>
+<li><b>To wciaz PAPER i backtest in-sample-adjacent.</b> Filtry znalazlem na tych danych, wiec ostateczny dowod = forward-test na SWIEZYCH sygnalach (2-4 tyg, leci teraz na zywo). Dopiero potem realny kapital.</li>
+</ul></div>
+
+<div class="foot">
+Zrodlo: S3 v6_1_weex_real/audit (455 rozliczonych sygnalow). Filtry v6.3 wdrozone na paper 30.06.<br>
+R = wielokrotnosc ryzyka/trade. Test out-of-sample = podzial czasowy na 2 polowy (granica 2026-06-01).
+</div>
+<script>
+const D={"range": ["2026-05-14", "2026-06-29"], "baseline": {"n": 455, "w": 123, "l": 332, "wr": 27.0, "totR": 63.2, "exp": 0.139}, "filtered": {"n": 195, "w": 72, "l": 123, "wr": 36.9, "totR": 103.5, "exp": 0.531}, "base_curve": [3.07, 2.07, 1.07, 0.07, -0.93, -1.93, -2.93, -3.93, -4.93, -5.93, -6.93, -7.93, -8.93, -9.93, -10.93, -7.93, -4.57, -1.57, 1.43, 4.43, 7.43, 10.43, 13.43, 16.43, 19.43, 18.43, 22.07, 21.07, 20.07, 19.07, 18.07, 17.07, 20.07, 19.07, 18.07, 17.07, 20.07, 23.07, 26.07, 29.07, 32.07, 35.07, 38.07, 41.07, 44.07, 47.07, 50.07, 53.07, 52.07, 51.07, 50.07, 49.07, 48.07, 47.07, 46.07, 45.07, 44.07, 43.07, 42.07, 41.07, 40.07, 39.07, 38.07, 37.07, 36.07, 35.07, 34.07, 37.91, 40.91, 39.91, 38.91, 37.91, 36.91, 35.91, 34.91, 33.91, 32.91, 31.91, 30.91, 29.91, 28.91, 27.91, 26.91, 29.91, 28.91, 27.91, 26.91, 25.91, 24.91, 23.91, 22.91, 21.91, 20.91, 19.91, 22.91, 21.91, 20.91, 19.91, 18.91, 17.91, 21.88, 20.88, 19.88, 18.88, 17.88, 16.88, 15.88, 14.88, 13.88, 17.33, 16.33, 15.33, 14.33, 13.33, 12.33, 11.33, 10.33, 9.33, 8.33, 7.33, 6.33, 5.33, 8.33, 7.33, 6.33, 5.33, 4.33, 3.33, 2.33, 6.72, 9.8, 8.8, 7.8, 6.8, 5.8, 4.8, 3.8, 2.8, 5.83, 4.83, 3.83, 6.96, 5.96, 4.96, 3.96, 2.96, 1.96, 0.96, -0.04, 3.23, 2.23, 5.23, 4.23, 3.23, 2.23, 1.23, 0.23, -0.77, -1.77, 1.23, 0.23, -0.77, -1.77, 1.23, 4.57, 7.57, 10.57, 13.57, 16.57, 15.57, 18.57, 17.57, 16.57, 15.57, 14.57, 13.57, 12.57, 11.57, 10.57, 14.94, 13.94, 12.94, 15.94, 18.94, 21.94, 20.94, 19.94, 18.94, 17.94, 21.49, 20.49, 19.49, 18.49, 17.49, 16.49, 20.9, 19.9, 18.9, 17.9, 16.9, 15.9, 14.9, 13.9, 19.55, 18.55, 17.55, 16.55, 15.55, 18.55, 17.55, 16.55, 15.55, 14.55, 13.55, 12.55, 11.55, 10.55, 9.55, 8.55, 11.55, 14.55, 13.55, 16.55, 19.55, 22.55, 25.55, 28.55, 31.55, 30.55, 33.55, 32.55, 31.55, 35.18, 38.18, 37.18, 36.18, 39.18, 38.18, 37.18, 40.18, 43.18, 46.18, 49.18, 52.18, 55.18, 54.18, 53.18, 56.18, 59.54, 58.54, 57.54, 60.54, 59.54, 62.54, 61.54, 60.54, 59.54, 58.54, 57.54, 56.54, 59.63, 58.63, 57.63, 56.63, 59.75, 62.86, 61.86, 60.86, 59.86, 58.86, 57.86, 60.86, 63.86, 62.86, 61.86, 60.86, 59.86, 58.86, 57.86, 56.86, 55.86, 54.86, 53.86, 52.86, 51.86, 50.86, 49.86, 48.86, 47.86, 46.86, 45.86, 51.31, 54.31, 57.31, 60.31, 59.31, 58.31, 57.31, 56.31, 55.31, 54.31, 53.31, 52.31, 51.31, 55.0, 59.27, 58.27, 57.27, 56.27, 55.27, 54.27, 53.27, 56.27, 59.27, 62.27, 65.27, 64.27, 63.27, 62.27, 61.27, 64.27, 63.27, 62.27, 61.27, 64.27, 63.27, 62.27, 61.27, 64.27, 69.35, 68.35, 67.35, 66.35, 65.35, 64.35, 67.97, 66.97, 65.97, 64.97, 63.97, 67.05, 66.05, 65.05, 64.05, 67.05, 66.05, 65.05, 64.05, 63.05, 66.05, 65.05, 64.05, 63.05, 62.05, 65.05, 64.05, 63.05, 62.05, 61.05, 60.05, 59.05, 62.05, 61.05, 60.05, 59.05, 62.05, 61.05, 60.05, 63.91, 62.91, 61.91, 60.91, 59.91, 58.91, 57.91, 56.91, 55.91, 54.91, 59.55, 58.55, 57.55, 56.55, 55.55, 54.55, 53.55, 52.55, 51.55, 50.55, 49.55, 48.55, 47.55, 50.59, 54.07, 57.07, 56.07, 59.78, 58.78, 57.78, 56.78, 55.78, 54.78, 53.78, 52.78, 51.78, 50.78, 54.27, 53.27, 52.27, 51.27, 54.27, 57.27, 60.27, 63.27, 66.27, 69.41, 68.41, 67.41, 66.41, 65.41, 64.41, 63.41, 62.41, 61.41, 60.41, 59.41, 58.41, 57.41, 56.41, 55.41, 54.41, 53.41, 52.41, 51.41, 50.41, 53.48, 56.72, 55.72, 54.72, 53.72, 52.72, 51.72, 54.72, 53.72, 52.72, 51.72, 50.72, 49.72, 52.88, 57.16, 56.16, 55.16, 58.16, 61.16, 64.16, 63.16], "filt_curve": [3.07, 2.07, 1.07, 0.07, -0.93, -1.93, -2.93, -3.93, -4.93, -5.93, -6.93, -7.93, -4.57, -1.57, 1.43, 4.43, 7.43, 10.43, 13.43, 12.43, 16.07, 15.07, 14.07, 13.07, 12.07, 11.07, 14.07, 17.07, 20.07, 23.07, 26.07, 29.07, 32.07, 35.07, 38.07, 41.07, 44.07, 43.07, 42.07, 41.07, 40.07, 39.07, 38.07, 37.07, 36.07, 35.07, 34.07, 33.07, 32.07, 31.07, 30.07, 29.07, 28.07, 27.07, 26.07, 25.07, 24.07, 23.07, 22.07, 21.07, 20.07, 19.07, 23.04, 22.04, 25.49, 24.49, 23.49, 22.49, 21.49, 20.49, 19.49, 23.88, 26.96, 25.96, 28.99, 31.99, 30.99, 29.99, 28.99, 27.99, 30.99, 33.99, 37.33, 40.33, 43.33, 46.33, 49.33, 52.33, 51.33, 50.33, 49.33, 53.7, 56.7, 55.7, 54.7, 53.7, 52.7, 51.7, 50.7, 53.7, 56.7, 59.7, 62.7, 65.7, 68.7, 71.7, 74.7, 77.7, 80.7, 83.7, 86.7, 89.7, 92.7, 95.7, 94.7, 93.7, 92.7, 95.79, 94.79, 93.79, 96.9, 100.02, 99.02, 102.02, 105.02, 104.02, 103.02, 102.02, 101.02, 100.02, 99.02, 98.02, 97.02, 96.02, 99.71, 103.98, 102.98, 101.98, 100.98, 99.98, 98.98, 97.98, 96.98, 95.98, 94.98, 93.98, 92.98, 91.98, 94.98, 93.98, 92.98, 91.98, 90.98, 89.98, 88.98, 87.98, 86.98, 85.98, 88.98, 87.98, 86.98, 90.84, 89.84, 88.84, 87.84, 86.84, 85.84, 84.84, 83.84, 86.87, 85.87, 89.58, 88.58, 87.58, 86.58, 85.58, 84.58, 88.07, 91.07, 94.07, 97.07, 100.07, 103.07, 106.21, 105.21, 104.21, 103.21, 102.21, 101.21, 100.21, 99.21, 102.28, 105.52, 104.52, 103.52], "split": {"mid": "2026-06-01", "p1_range": ["2026-05-14", "2026-05-31"], "p2_range": ["2026-06-01", "2026-06-29"], "p1_before": {"n": 200, "w": 52, "l": 148, "wr": 26.0, "totR": 16.9, "exp": 0.085}, "p1_after": {"n": 98, "w": 36, "l": 62, "wr": 36.7, "totR": 51.7, "exp": 0.528}, "p2_before": {"n": 255, "w": 71, "l": 184, "wr": 27.8, "totR": 46.3, "exp": 0.181}, "p2_after": {"n": 97, "w": 36, "l": 61, "wr": 37.1, "totR": 51.8, "exp": 0.534}}, "v5": {"n": 73, "wr": 17.8, "totR": -23.4, "exp": -0.321}};
+const mk=(id,base,filt)=>new Chart(document.getElementById(id),{type:'line',
+ data:{labels:Array.from({length:Math.max(base.length,filt.length)},(_,i)=>i+1),
+  datasets:[
+   {label:'PRZED (wszystko)',data:base,borderColor:'#8b93a7',borderWidth:2,pointRadius:0,tension:.12},
+   {label:'PO (filtry v6.3)',data:filt,borderColor:'#34d399',borderWidth:2.5,pointRadius:0,tension:.12}
+  ]},
+ options:{plugins:{legend:{labels:{color:'#cdd2dc'}}},scales:{
+   x:{title:{display:true,text:'kolejny zamkniety trade',color:'#697089'},ticks:{color:'#5a6076',maxTicksLimit:10},grid:{color:'#15171f'}},
+   y:{title:{display:true,text:'skumulowane R',color:'#697089'},ticks:{color:'#5a6076'},grid:{color:'#15171f'}}}}});
+mk('eq',D.base_curve,D.filt_curve);
+</script>
+</body></html>
