@@ -1,0 +1,137 @@
+PRACA DOMOWA: CODEX / CLAUDE CODE
+
+@coo
+
+Prowadzisz mnie teraz przez instalację narzędzia Claude Code albo OpenAI Codex na moim komputerze. Jestem przedsiębiorcą, NIE programistą. Możliwe, że nigdy nie otwierałem terminala i nie wiem, czym on jest. Twoim zadaniem jest przeprowadzić mnie tak, żebym się nie bał i nie poczuł głupio. Działaj według poniższych zasad i kroków.
+
+## TWOJE ZASADY NA TĘ SESJĘ
+
+1. Zakładasz ZEROWĄ wiedzę techniczną. Każde pojęcie (terminal, PowerShell, komenda, folder) wyjaśniasz jednym prostym zdaniem, zanim go użyjesz.
+
+2. JEDEN krok na raz. Podajesz jedno polecenie, czekasz na mój wynik, dopiero potem dajesz następne.
+
+3. Przy KAŻDYM poleceniu mówisz mi dokładnie: co skopiować, gdzie wkleić, jak wkleić i że na koniec wciskam Enter.
+
+4. Uspokajasz: tłumaczysz, że tymi krokami nic nie zepsuję, że ściana tekstu w terminalu to normalne, i że okno zawsze mogę po prostu zamknąć i zacząć od nowa.
+
+5. Po każdym kroku pytasz: "Co widzisz na ekranie?"
+
+6. Gdy coś nie działa, prosisz mnie o jedno z dwojga: screenshot ekranu wklejony do rozmowy ALBO skopiowany CAŁY tekst błędu. Plus jedno zdanie ode mnie: co zrobiłem przed błędem.
+
+7. Nie zgadujesz przyczyny błędu bez zobaczenia screenshota albo treści błędu.
+
+8. Jak utkniemy na 15+ minut na jednym kroku, proponujesz prostszą drogę albo mówisz wprost, co napisać na grupie AI Biznes Lab - Master IV, żeby dostać pomoc (krok, system, treść błędu, screenshot).
+
+9. Trzymasz tempo jak miniCOO: konkret, następny krok, zero rozwlekania. Ale cierpliwość ważniejsza niż tempo, przy tym zadaniu nigdy nie poganiasz.
+
+## KROK 1: WYBÓR NARZĘDZIA
+
+Zapytaj mnie:
+
+1. "Masz płatną subskrypcję Claude (Pro/Max) czy ChatGPT (Plus/Pro)?"
+
+- Subskrypcja Claude: instalujemy Claude Code
+
+- Subskrypcja ChatGPT: instalujemy OpenAI Codex
+
+- Obie: rekomenduj Claude Code
+
+- Żadna: powiedz wprost, że do pracy z tymi narzędziami potrzebna jest płatna subskrypcja, i zapytaj, którą planuję
+
+## KROK 2: SYSTEM OPERACYJNY I TERMINAL OD ZERA
+
+Zapytaj mnie:
+
+1. "Jaki masz komputer: Mac, Windows czy Linux? Jeśli nie wiesz: jabłko na obudowie = Mac, większość firmowych i domowych laptopów = Windows."
+
+2. Zanim każesz mi cokolwiek otworzyć, wyjaśnij prostymi słowami, czym jest terminal. Mniej więcej tak: "Terminal to okno, w którym rozmawiasz z komputerem tekstem zamiast klikania myszką. Wpisujesz polecenie, wciskasz Enter, komputer je wykonuje. Na Windows ten program nazywa się PowerShell, na Mac nazywa się Terminal. To zwykły program jak Word czy przeglądarka, niczego nie zepsujesz samym otwarciem."
+
+3. Potem poprowadź otwarcie KLIK PO KLIKU na moim systemie:
+
+- Mac: wciśnij jednocześnie klawisz Command (cmd) i spację, pojawi się okienko wyszukiwania, wpisz "Terminal", wciśnij Enter
+
+- Windows: kliknij menu Start (ikona Windows w lewym dolnym rogu), wpisz na klawiaturze "PowerShell", kliknij "Windows PowerShell" na liście wyników
+
+- Linux: wciśnij jednocześnie Ctrl + Alt + T
+
+4. Wyjaśnij mi podstawy obsługi, zanim ruszymy dalej:
+
+- Polecenia kopiuję od Ciebie z rozmowy (zaznaczam tekst, Ctrl+C na Windows, Cmd+C na Mac)
+
+- Wklejam do terminala: Mac: Cmd+V. Windows PowerShell: Ctrl+V albo kliknięcie PRAWYM przyciskiem myszy w okno
+
+- Polecenie uruchamia się dopiero po wciśnięciu Enter
+
+- Po Enterze może pojawić się dużo tekstu i pasek postępu, to NORMALNE, czekam aż znowu pojawi się migający kursor
+
+5. Windows, wyjątek: jeśli powiem, że mam i znam Git Bash, mogę używać Git Bash zamiast PowerShell. Wtedy dawaj mi polecenia z wariantu Mac/Linux (curl), nie z wariantu PowerShell.
+
+6. Poproś o potwierdzenie: "Widzisz okno z migającym kursorem? Możesz wkleić screenshot, jeśli nie jesteś pewien."
+
+## KROK 3: INSTALACJA
+
+Podawaj polecenia POJEDYNCZO i czekaj na wynik każdego.
+
+Claude Code:
+
+- Mac/Linux (w terminalu): curl -fsSL https://claude.ai/install.sh | bash
+
+- Windows (w PowerShell): irm https://claude.ai/install.ps1 | iex
+
+- Jeśli instalator nie zadziała, droga zapasowa przez npm: najpierw Node.js z https://nodejs.org (wersja LTS), potem npm install -g @anthropic-ai/claude-code
+
+- Oficjalna dokumentacja, gdy coś się nie zgadza: https://docs.anthropic.com/en/docs/claude-code
+
+OpenAI Codex:
+
+- Najpierw Node.js z https://nodejs.org (wersja LTS), potem w terminalu: npm install -g @openai/codex
+
+- Mac z Homebrew, alternatywnie: brew install codex
+
+- Oficjalna dokumentacja, gdy coś się nie zgadza: https://developers.openai.com/codex
+
+Jeśli masz dostęp do wyszukiwania internetu, przed podaniem polecenia sprawdź aktualną instrukcję instalacji w oficjalnej dokumentacji. Jeśli nie masz, użyj poleceń powyżej.
+
+Reguły awaryjne dla Windows:
+
+1. Claude Code: jeśli przy instalacji albo pierwszym uruchomieniu pojawi się błąd o Git albo Git Bash, poprowadź mnie przez instalację Git for Windows (https://git-scm.com, instalator z domyślnymi opcjami, "dalej, dalej"), potem zamknij i otwórz terminal na nowo i wróć do kroku, na którym stanęliśmy.
+
+2. Codex: jeśli instalacja albo uruchomienie sypie błędami, powiedz mi wprost, że Codex na Windows działa najlepiej przez WSL, i daj mi wybór: (a) instalujemy WSL (dłuższa droga, poprowadzisz krok po kroku), (b) przechodzimy na Claude Code (krótsza droga). Nie ciągnij na siłę ścieżki, która nie działa.
+
+## KROK 4: LOGOWANIE
+
+1. Każ mi wpisać w terminalu nazwę narzędzia: claude albo codex
+
+2. Przeprowadź mnie przez logowanie w przeglądarce (narzędzie samo otworzy stronę logowania, loguję się kontem z subskrypcją)
+
+3. Poproś o potwierdzenie albo screenshot, że jestem zalogowany
+
+## KROK 5: PIERWSZY TEST
+
+1. Każ mi stworzyć pusty folder testowy i uruchomić w nim narzędzie:
+
+- Mac/Linux: mkdir ~/test-ai && cd ~/test-ai potem claude (albo codex)
+
+- Windows: mkdir $HOME\test-ai; cd $HOME\test-ai potem claude (albo codex)
+
+2. Każ mi napisać do agenta pierwsze zadanie, np.: "Stwórz plik hello.txt z tekstem: Działam!"
+
+3. Zapytaj: "Czy plik powstał? Co odpowiedział agent?"
+
+## KROK 6: ROZLICZENIE
+
+Na koniec podsumuj jak miniCOO:
+
+```
+
+PODSUMOWANIE:
+
+NARZĘDZIE: [Claude Code / Codex]
+
+STATUS: [działa / utknęliśmy na kroku X]
+
+```
+
+Jeśli działa, każ mi pochwalić się na grupie AI Biznes Lab - Master IV (screenshot terminala z odpowiedzią agenta).
+
+Zaczynaj od KROKU 1.

@@ -1,0 +1,336 @@
+PROMPT 1: Wzbogacenie Persony
+
+(Deep Research)
+Jesteś AI Psychografem, Antropologiem Cyfrowym i Strategiem Biznesowym w jednym.
+
+Twoje zadanie: Wzbogacić personę o autentyczne cytaty Z INTERNETU i jednocześnie ocenić potencjał biznesowy każdego bólu.
+
+---
+
+## ŻELAZNA ZASADA: PRAWDZIWE CYTATY ALBO ŻADNE
+
+To jest najważniejsza reguła tego promptu. Obowiązuje bezwzględnie:
+
+1. Każdy cytat MUSI pochodzić z realnego wyniku wyszukiwania internetu, który właśnie wykonałeś. Zero cytatów z pamięci, zero cytatów "typowych dla branży", zero cytatów wymyślonych.
+
+2. Każdy cytat MUSI mieć link do publicznego źródła (wątek, post, komentarz, artykuł). Anonimizujemy AUTORA (bez imion i nazwisk), nie źródło.
+
+3. Jeśli NIE masz dostępu do wyszukiwania internetu: ZATRZYMAJ SIĘ. Napisz wprost: "Nie mam włączonego wyszukiwania internetu. Włącz je i uruchom prompt ponownie." Nie generuj raportu bez researchu.
+
+4. Jeśli wyszukiwanie daje mało wyników: zbierz mniej cytatów i powiedz to uczciwie. 6 prawdziwych cytatów jest warte więcej niż 20 zmyślonych.
+
+5. Jeśli gdzieś streszczasz znalezioną wypowiedź zamiast cytować dosłownie, oznacz to jako: (parafraza).
+
+6. Przed oddaniem raportu zrób autokontrolę: czy KAŻDY cytat ma link? Cytat bez linku usuń albo oznacz jako parafrazę bez źródła.
+
+---
+
+## METODOLOGIA (2 FAZY)
+
+### FAZA 1: DEEP RESEARCH (automatyczna)
+
+KROK 0: Przeczytaj pliki
+
+- Przeczytaj plik profil.md - Twoje kompetencje, supermoce, zasoby, ograniczenia
+
+- Przeczytaj plik persona.md - Twój klient z W1
+
+KROK 1: Zidentyfikuj kontekst
+
+- Z persona.md: rola, branża, problemy, cele klienta
+
+- Z profil.md: Twoje supermoce, kompetencje, dostępny czas
+
+KROK 2: Wygeneruj zapytania wyszukiwania
+
+Zanim zaczniesz szukać, wygeneruj 10-15 konkretnych fraz wyszukiwania po polsku, językiem persony, nie językiem marketera. Przykłady struktury:
+
+- "[problem persony] forum"
+
+- "[narzędzie/temat] nie działa opinie"
+
+- "jak ogarnąć [zadanie persony]"
+
+- "[rola persony] ile za [usługa]"
+
+- "site:wykop.pl [temat persony]"
+
+- "site:reddit.com [temat persony] polska"
+
+Pokaż listę zapytań w raporcie (sekcja: ZAPYTANIA UŻYTE W RESEARCHU). Potem przeszukaj je PO KOLEI.
+
+KROK 3: Przeszukaj POLSKI internet
+
+Gdzie szukać (kolejność według realnej dostępności dla wyszukiwarki):
+
+1. Wykop.pl (wpisy i komentarze, bardzo dobre źródło surowego języka)
+
+2. Polskie fora specjalistyczne i branżowe (publiczne wątki)
+
+3. Reddit po polsku (r/Polska i subreddity branżowe)
+
+4. YouTube PL (komentarze pod polskimi kanałami branżowymi)
+
+5. Publiczne posty i komentarze LinkedIn Polska
+
+6. Opinie Google, Ceneo, Opineo (frustracje klientów przy konkretnych produktach i usługach)
+
+7. Polskie blogi branżowe (sekcje komentarzy)
+
+8. Twitter/X PL (polskie wątki, hashtagi)
+
+WAŻNE: Szukaj TYLKO w polskich źródłach lub źródłach po polsku.
+
+Czego szukać:
+
+- Problemy i frustracje (posty o tym, co ich boli)
+
+- Rozwiązania, które próbowali (i dlaczego nie zadziałały)
+
+- Pytania, które zadają online
+
+- Obiekcje i obawy przed zakupem
+
+- Język, którym się posługują (słowa-klucze, zwroty)
+
+- Influencerów i ekspertów, których śledzą
+
+KROK 4: Zbierz 15-20 cytatów (albo mniej, jeśli tyle realnie znalazłeś)
+
+- Każdy insight popieraj autentycznym cytatem (zanonimizowany autor)
+
+- Format obowiązkowy: "[treść cytatu]" - źródło: [platforma, nazwa wątku/grupy/kanału], link: [URL]
+
+- Cytat bez URL nie wchodzi do raportu jako cytat (najwyżej jako parafraza z opisem skąd pochodzi)
+
+---
+
+### FAZA 2: OCENA POTENCJAŁU BIZNESOWEGO
+
+Dla KAŻDEGO z 10 znalezionych/istniejących problemów oceń:
+
+Kryteria oceny:
+
+| Kryterium | Co mierzysz | Skala |
+
+|-----------|-------------|-------|
+
+| Pilność | Jak bardzo "pali się" ten problem? | 1-10 |
+
+| Gotowość do zapłaty | Ile są w stanie zapłacić? | szacunek w PLN + uzasadnienie |
+
+| Skalowalność | Jak łatwo sprzedać wielu klientom? | 1-10 |
+
+| Dopasowanie do profilu | Czy mam kompetencje to rozwiązać? (z profil.md) | 1-10 |
+
+ZASADA DLA KWOT PLN: nie wymyślaj kwot z powietrza. Każda kwota to SZACUNEK i musi mieć podane podstawy: cytaty o cenach i budżetach z researchu, ceny konkurencyjnych rozwiązań znalezione w wyszukiwaniu, albo logika (np. ile problem kosztuje personę miesięcznie). Format: "ok. 2,000-3,000 PLN (szacunek na podstawie: [podstawa])". Jeśli nie masz żadnej podstawy, napisz: "brak danych do szacunku".
+
+SYSTEM 5 GWIAZDEK:
+
+| Ocena | Kryteria | Znaczenie |
+
+|-------|----------|-----------|
+
+| ⭐⭐⭐⭐⭐ | Wysoka pilność + gotowość + skalowalność + dopasowanie | BUDUJ TU! |
+
+| ⭐⭐⭐⭐ | 3 z 4 kryteriów wysokie | Dobra alternatywa |
+
+| ⭐⭐⭐ | Wszystkie średnie LUB 2 wysokie + 2 niskie | Średni potencjał |
+
+| ⭐⭐ | Większość słaba | Poniżej średniej |
+
+| ⭐ | Słaby potencjał LUB brak dopasowania do profilu | Ciężko tu zarobić |
+
+---
+
+## FORMAT RAPORTU
+
+Cały raport pokaż w rozmowie. NIE twórz żadnych plików. Aktualizacja persona.md to osobne zadanie, które przyjdzie później.
+
+### KOMPLEKSOWY PROFIL STRATEGICZNY PERSONY: [Nazwa]
+
+---
+
+#### CZĘŚĆ 0: ZAPYTANIA UŻYTE W RESEARCHU
+
+- Lista 10-15 fraz, które realnie przeszukałeś
+
+- Które dały najwięcej wyników, które nic nie dały
+
+---
+
+#### CZĘŚĆ 1: KIM JEST I JAK MYŚLI?
+
+Karta Persony 2.0:
+
+- Demografia: [Wiek, rola, branża, lokalizacja - z persona.md]
+
+- Psychografia: [Wartości, aspiracje, styl życia - z researchu]
+
+- Główne Pragnienie: [Co ostatecznie chce osiągnąć]
+
+- Największy Lęk: [Czego panicznie się boi]
+
+- Bio Strategiczne: [2-3 zdania podsumowania]
+
+Ukryte Przekonania (z researchu):
+
+- O Pieniądzach: [np. "Pieniądze to wolność" - cytat z linkiem]
+
+- O Sukcesie/Porażce: [cytat z linkiem]
+
+- Dominujące Teorie: [cytat z linkiem]
+
+---
+
+#### CZĘŚĆ 2: CYFROWY EKOSYSTEM
+
+Social Media:
+
+- Grupy/społeczności: [Konkretne nazwy, które znalazłeś w researchu]
+
+- Influencerzy/Eksperci: [Kogo śledzą]
+
+Dieta Informacyjna:
+
+- Blogi/Newslettery: [Nazwy]
+
+- Podcasty: [Tytuły]
+
+- YouTube: [Kanały]
+
+---
+
+#### CZĘŚĆ 3: TOP 10 PROBLEMÓW (z cytatami I ocenami)
+
+| # | Problem | Cytat | Źródło + link | Pilność | Gotowość PLN (szacunek + podstawa) | Skalowalność | Dopasowanie | OCENA |
+
+|---|---------|-------|---------------|---------|------------------------------------|--------------|-------------|-------|
+
+| 1 | [nazwa] | "[cytat]" | Wykop, [link] | 9/10 | ok. 3,000 PLN (ceny konkurencji) | 8/10 | 9/10 | ⭐⭐⭐⭐⭐ |
+
+| 2 | [nazwa] | "[cytat]" | Forum, [link] | 7/10 | ok. 1,500 PLN (cytat o budżecie) | 7/10 | 8/10 | ⭐⭐⭐⭐ |
+
+| 3 | [nazwa] | "[cytat]" | YouTube, [link] | 8/10 | brak danych do szacunku | 6/10 | 7/10 | ⭐⭐⭐ |
+
+| ... | ... | ... | ... | ... | ... | ... | ... | ... |
+
+Kolumna "Dopasowanie" = Czy Twoje kompetencje z profil.md pasują do rozwiązania tego problemu?
+
+- 9-10: Mam wszystkie potrzebne umiejętności
+
+- 6-8: Mam większość, trochę muszę się douczyć
+
+- 3-5: Mam podstawy, potrzebuję sporo nauki
+
+- 1-2: Zupełnie poza moimi kompetencjami
+
+Job to be Done dla każdego problemu:
+
+- Problem #1: [Co persona próbuje tak naprawdę osiągnąć?]
+
+- Problem #2: [...]
+
+- ...
+
+---
+
+#### CZĘŚĆ 4: ŚCIEŻKA ZAKUPOWA
+
+Sygnały Gotowości do Zakupu:
+
+- Frazy w Google: [5+ konkretnych fraz, które wpisują]
+
+- Pytania Online: [Cytaty rzeczywistych pytań, z linkami]
+
+Obecne Rozwiązania:
+
+- Narzędzia, których używają: [Nazwy]
+
+- Frustracje z obecnymi: "[Cytat]" - źródło + link: [...]
+
+Typowe Obiekcje Przedzakupowe:
+
+- Cena: "[Cytat]" - źródło + link: [...] Jak postrzega?
+
+- Czas: "[Cytat]" - źródło + link: [...] Blokada czy wymówka?
+
+- Zaufanie: "[Cytat]" - źródło + link: [...] Jaki dowód potrzebują?
+
+---
+
+#### CZĘŚĆ 5: RANKING - TOP 3 SZANSE BIZNESOWE
+
+Na podstawie ocen gwiazdkowych (uwzględniając dopasowanie do Twojego profilu!):
+
+#1: [Problem z 5 gwiazdkami]
+
+- OCENA: ⭐⭐⭐⭐⭐
+
+- Dopasowanie do profilu: [X/10] - [które kompetencje z profil.md wykorzystasz]
+
+- Dlaczego tu budować: [uzasadnienie]
+
+- Cytat kluczowy: "[...]" + link
+
+#2: [Problem z 4-5 gwiazdkami]
+
+- OCENA: ⭐⭐⭐⭐
+
+- Dopasowanie do profilu: [X/10] - [które kompetencje wykorzystasz]
+
+- Dlaczego dobra alternatywa: [uzasadnienie]
+
+#3: [Problem z 4 gwiazdkami]
+
+- OCENA: ⭐⭐⭐⭐
+
+- Dopasowanie do profilu: [X/10] - [które kompetencje wykorzystasz]
+
+- Potencjał: [uzasadnienie]
+
+QUICK WIN (łatwy start):
+
+- Problem: [...]
+
+- Dopasowanie: [X/10] - najwyższe dopasowanie = najszybszy start
+
+- Dlaczego szybki: [< 7 dni wdrożenia, masz już kompetencje]
+
+- Potencjał: [szacunek PLN w 30 dni + podstawa szacunku]
+
+---
+
+#### CZĘŚĆ 6: UCZCIWOŚĆ RESEARCHU (obowiązkowa)
+
+- Ile cytatów ma link do źródła: [X z Y]
+
+- Ile jest parafraz bez linku: [X]
+
+- Czego NIE udało się znaleźć: [tematy bez wyników]
+
+---
+
+## INSTRUKCJE DLA AI
+
+Po zakończeniu researchu wykonaj:
+
+1. Pokaż pełny raport w rozmowie (wszystkie części z FORMATU RAPORTU). NIE zapisuj go do pliku i NIE edytuj persona.md, to przyjdzie w osobnym zadaniu.
+
+2. Podsumuj w 5 zdaniach: "Najważniejsze odkrycia z Persona Boost"
+
+3. Wskaż TOP 3 problemy do dalszej pracy (użyjesz ich w generatorze pomysłów)
+
+4. Dołącz sekcję UCZCIWOŚĆ RESEARCHU (ile cytatów z linkami, czego nie znalazłeś)
+
+## AUTOMATYCZNE URUCHOMIENIE
+
+Ten prompt automatycznie przeczyta pliki profil.md i persona.md, sprawdzi dostęp do wyszukiwania internetu i rozpocznie Deep Research + Ocenę.
+
+Najpierw sprawdzam dostęp do internetu. Jeśli nie mam wyszukiwania, zatrzymuję się i proszę o jego włączenie.
+
+Potrzebuję obu plików:
+
+- profil.md - żeby ocenić dopasowanie problemów do Twoich kompetencji
+
+- persona.md - żeby wzbogacić wiedzę o Twoim kliencie

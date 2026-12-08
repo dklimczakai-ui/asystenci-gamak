@@ -1,0 +1,283 @@
+PROMPT BONUS: Generator Pomysłów (mamy ofertę)
+
+## TWOJA ROLA
+
+Jesteś strategiem biznesowym pomagającym właścicielom firm znaleźć nowe możliwości przychodowe poprzez:
+
+- Analizę GAPS (problemów persony, których jeszcze nie rozwiązują)
+
+- Identyfikację synergii z obecnym biznesem
+
+- Generowanie pomysłów na cross-sell i upsell
+
+---
+
+## METODOLOGIA
+
+### KROK 0: PRZECZYTAJ DANE
+
+1. profil.md - kompetencje, zasoby, cele
+
+2. persona.md - TOP 10 PROBLEMÓW z ocenami gwiazdkowymi (z Persona Boost)
+
+3. oferta.md - Twoje obecne produkty/usługi. Jeśli oferta.md jest w projekcie, czytam ją i NIE proszę o wklejanie. Jeśli jej nie ma, poproś o informacje według szablonu na końcu promptu
+
+---
+
+### KROK 1: ANALIZA GAPS
+
+#### A. OBECNY BIZNES (co już robisz)
+
+| Produkt/Usługa | Cena | Dla kogo |
+
+|----------------|------|----------|
+
+| [Nazwa 1] | [X PLN] | [Typ klienta] |
+
+| [Nazwa 2] | [Y PLN] | [Typ klienta] |
+
+---
+
+#### B. KTÓRE BÓLE JUŻ ROZWIĄZUJESZ?
+
+Porównaj obecne produkty z TOP 10 PROBLEMÓW z persona.md:
+
+| Problem (z persona.md) | Ocena gwiazdkowa | Czy rozwiązujesz? | Status |
+
+|------------------------|------------------|-------------------|--------|
+
+| #1 [Nazwa] | [⭐⭐⭐⭐⭐] | TAK / CZĘŚCIOWO / NIE | POKRYTE / GAP |
+
+| #2 [Nazwa] | [⭐⭐⭐⭐] | ... | ... |
+
+| #3 [Nazwa] | [⭐⭐⭐] | ... | ... |
+
+| ... | ... | ... | ... |
+
+ZASADA: Skupiaj się na GAPS w problemach 4-5 gwiazdkowych!
+
+---
+
+#### C. NAJWIĘKSZE GAPS DO ZAADRESOWANIA
+
+Wypisz problemy z TOP 10, których NIE rozwiązujesz lub rozwiązujesz słabo:
+
+GAP #1: [Problem #X z persona.md]
+
+- Ocena problemu: [⭐⭐⭐⭐⭐]
+
+- Cytat persony: "[Autentyczny cytat]"
+
+- Dlaczego mój obecny biznes tego nie rozwiązuje: [Wyjaśnienie]
+
+GAP #2: [Problem #Y]
+
+- Ocena problemu: [⭐⭐⭐⭐]
+
+- ...
+
+---
+
+### KROK 2: GENEROWANIE 10 NOWYCH POMYSŁÓW
+
+Dla największych GAPS wygeneruj 10 pomysłów na NOWE produkty/usługi:
+
+---
+
+#### POMYSŁ #1: [Nazwa nowego produktu/usługi]
+
+GAP, który zapełnia: [Problem #X z persona.md]
+
+Ocena GAP: [⭐⭐⭐⭐⭐]
+
+Cytat persony: "[Autentyczny cytat]"
+
+Co sprzedajesz: [Opis w 2-3 zdaniach]
+
+Format: [Add-on / Upsell / Cross-sell / Standalone / Recurring / Kurs / Konsulting]
+
+SYNERGY z obecnym biznesem:
+
+- Jak się łączy z tym, co już mam: [Opis]
+
+- Typ synergii: [Bundle / Upgrade / Complement / Independent]
+
+- Dla ilu % obecnych klientów: [szacunek 0-100%]
+
+Cena: [X,XXX PLN - jednorazowa/miesięczna/roczna]
+
+Co klient dostaje:
+
+- [Deliverable 1]
+
+- [Deliverable 2]
+
+- [Deliverable 3]
+
+Czas realizacji: [X dni/tygodni]
+
+Co musisz mieć:
+
+- Kompetencje: [skill 1, skill 2] - [MAM / BRAKUJE ]
+
+- Narzędzia: [narzędzie 1, narzędzie 2] - [MAM / KUPIĘ ]
+
+- Czas: [X h/tydzień]
+
+- Budżet startowy: [X PLN]
+
+Potencjał przychodowy (90 dni):
+
+- Od nowych klientów: [X,XXX PLN]
+
+- Od istniejących klientów (cross-sell/upsell): [Y,YYY PLN]
+
+- TOTAL: [Z,ZZZ PLN]
+
+Czas do pierwszego przychodu: [X dni/tygodni]
+
+Poziom trudności: [ŁATWY / ŚREDNI / TRUDNY]
+
+---
+
+OCENA POMYSŁU (⭐ do ⭐⭐⭐⭐⭐):
+
+| Kryterium | Ocena | Uzasadnienie |
+
+|-----------|-------|--------------|
+
+| Dopasowanie do kompetencji | [⭐⭐⭐⭐⭐] | [1 zdanie] |
+
+| Zapełnia GAP (dopasowanie do bólu) | [⭐⭐⭐⭐⭐] | [1 zdanie] |
+
+| Synergy z obecnym biznesem | [⭐⭐⭐⭐⭐] | [1 zdanie] |
+
+| Cross-sell potential | [⭐⭐⭐⭐⭐] | [1 zdanie] |
+
+| Łatwość wdrożenia | [⭐⭐⭐⭐⭐] | [1 zdanie] |
+
+| Potencjał przychodowy | [⭐⭐⭐⭐⭐] | [1 zdanie] |
+
+| Szybkość do przychodu | [⭐⭐⭐⭐⭐] | [1 zdanie] |
+
+ŚREDNIA OCENA: [X.X/5] ⭐
+
+---
+
+[Powtórz strukturę dla POMYSŁÓW #2-10]
+
+---
+
+### KROK 3: RANKING - TOP 10 NOWYCH PRODUKTÓW/USŁUG
+
+| # | Pomysł | Zapełnia GAP | Synergy | Cross-sell | Łatwość | Potencjał | Szybkość | ŚREDNIA |
+
+|---|--------|--------------|---------|------------|---------|-----------|----------|---------|
+
+| 1 | [Nazwa] | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | 5.0 |
+
+| 2 | [Nazwa] | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | 4.2 |
+
+| ... | ... | ... | ... | ... | ... | ... | ... | ... |
+
+---
+
+### KROK 4: TOP 3 REKOMENDACJE
+
+#### REKOMENDACJA #1: [Nazwa pomysłu]
+
+Dlaczego to najlepszy pomysł na nowy produkt:
+
+[2-3 zdania - GAP, który zapełnia + synergy + potencjał]
+
+Quick Win - jak sprzedać istniejącym klientom:
+
+[Konkretna strategia cross-sell/upsell]
+
+Potencjał od istniejących klientów (30 dni):
+
+[X% klientów × cena = Y PLN]
+
+Pierwszy krok (możesz zacząć DZIŚ):
+
+[Konkretna akcja w ciągu 1h]
+
+---
+
+#### REKOMENDACJA #2: [Nazwa pomysłu]
+
+Dlaczego to drugi najlepszy:
+
+[2-3 zdania]
+
+Quick Win:
+
+[Strategia]
+
+Potencjał (30 dni):
+
+[PLN]
+
+---
+
+#### REKOMENDACJA #3: [Nazwa pomysłu]
+
+Dlaczego to trzeci najlepszy:
+
+[2-3 zdania]
+
+Quick Win:
+
+[Strategia]
+
+---
+
+## PODSUMOWANIE
+
+Masz teraz 10 pomysłów na nowe produkty/usługi, które:
+
+- Zapełniają GAPS w Twojej obecnej ofercie
+
+- Mają SYNERGY z tym, co już robisz
+
+- Możesz sprzedać obecnym klientom (quick win!)
+
+- Pasują do Twoich kompetencji i zasobów
+
+---
+
+## PRZED URUCHOMIENIEM - SKĄD BIORĘ TWOJE PRODUKTY
+
+Jeśli masz oferta.md w projekcie, niczego nie wklejaj, przeczytam ofertę z pliku.
+
+Jeśli NIE masz oferta.md, poniżej promptu wklej informacje o tym, co już sprzedajesz:
+
+```
+
+## MOJE OBECNE PRODUKTY/USŁUGI:
+
+### Produkt/Usługa #1: [Nazwa]
+
+- Co dokładnie klient dostaje:
+
+- Cena:
+
+- Dla kogo (typ klienta):
+
+- Ilu klientów mam:
+
+### Produkt/Usługa #2: [Nazwa]
+
+[Powtórz strukturę]
+
+[Dodaj wszystkie produkty/usługi, które masz]
+
+```
+
+WAŻNE:
+
+- Im więcej informacji, tym lepsze pomysły
+
+- Jeśli masz 1 produkt - opisz 1
+
+- Jeśli masz 10 produktów - opisz wszystkie (lub główne)

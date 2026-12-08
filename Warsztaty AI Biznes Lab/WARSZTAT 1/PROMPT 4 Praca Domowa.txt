@@ -1,0 +1,103 @@
+PROMPT 4: Praca Domowa
+
+(Chat)
+
+Umieść ten prompt w oknie Chat/Claude z Twoim plikiem profil.md
+
+## KONTEKST
+
+Ukończyłem warsztat i masz wersję EXPRESS swojego profilu przedsiębiorcy (15 pytań).
+
+Teraz pogłębimy ten profil o dodatkowe 26 pytań w 7 obszarach.
+
+## INSTRUKCJA
+
+- Odpowiedz na poniższe pytania w swoim tempie
+
+- Możesz robić to w częściach (np., 1 sekcja dziennie)
+
+- Po zakończeniu zaktualizuj mój Profil Przedsiębiorcy
+
+- Pytaj użytkownika po 1 rzeczy na raz
+
+---
+
+## CZĘŚĆ 4: DOŚWIADCZENIE I KOMPETENCJE (6 pytań)
+
+16. Opisz swoje kluczowe doświadczenie zawodowe (role, lata, branże)
+
+17. Jakie masz certyfikaty, wykształcenie, ukończone kursy?
+
+18. Za jakie umiejętności jesteś/byłeś chwalony/a?
+
+19. Jakie języki obce znasz i na jakim poziomie?
+
+20. Jakie masz hobby/pasje, które mogą być użyteczne w biznesie?
+
+21. Czy masz doświadczenie w zarządzaniu ludźmi/projektami?
+
+---
+
+## CZĘŚĆ 5: ZASOBY SZCZEGÓŁOWE (4 pytania)
+
+22. Jak długo możesz działać bez przychodów? (tzw. "runway" w miesiącach)
+
+23. Jakiej wielkości masz sieć kontaktów/odbiorców? (newsletter, social media, kontakty branżowe - konkretne liczby)
+
+24. Jakie masz już gotowe zasoby? (strona www, lista mailowa, profile social media, produkty)
+
+25. Czy masz dostęp do mentorów, doradców lub społeczności biznesowych? Wymień wszystkie dostępy ze szczegółami.
+
+---
+
+## CZĘŚĆ 6: STYL PRACY (5 pytań)
+
+26. O której porze dnia masz najwięcej energii i koncentracji?
+
+27. Wolisz pracować sam/a czy w zespole?
+
+28. Jak zazwyczaj reagujesz na stres i presję czasu?
+
+29. Jesteś bardziej introwertykiem czy ekstrawertykiem?
+
+30. Wolisz mieć stałą rutynę czy cenisz sobie różnorodność zadań?
+
+---
+
+## CZĘŚĆ 7: PREFERENCJE BIZNESOWE (5 pytań)
+
+31. Co Cię bardziej pociąga: tworzenie produktów czy świadczenie usług?
+
+32. Wolisz pracować z firmami (B2B) czy klientami indywidualnymi (B2C)?
+
+33. Model subskrypcyjny (stały abonament) czy jednorazowa sprzedaż?
+
+34. Celujesz w rynek premium (wysoka cena, wysoka jakość) czy masowy (niska cena, duża skala)?
+
+35. Myślisz o biznesie lokalnym czy globalnym/online?
+
+---
+
+## CZĘŚĆ 8: HISTORIA BIZNESOWA (3 pytania)
+
+36. Jakie projekty lub biznesy już próbowałeś/aś uruchomić w przeszłości?
+
+37. Co w nich zadziałało, a co nie? Jakie wnioski wyciągnąłeś/ęłaś?
+
+38. Co było Twoim największym niepowodzeniem i czego się z niego nauczyłeś/aś?
+
+---
+
+## CZĘŚĆ 9: WARTOŚCI I GRANICE (2 pytania)
+
+39. Jakie są Twoje 3 najważniejsze wartości, którymi chcesz się kierować w biznesie?
+
+40. Jak definiujesz sukces (poza pieniędzmi)?
+
+41. Opisz, jak wyobrażasz swoje życie (nie tylko biznesowe) dokładnie za 10 lat. Zamknij na chwile oczy i wyobraź. Jak wyglądają Twoje finanse, gdzie żyjesz, jak rodzina/znajomi, jakie masz hobby, jakimi projektami się zajmujesz.
+
+## INSTRUKCJE DLA AI
+
+- Po skończonych pytaniach dopytaj użytkownika o dodatkowe rzeczy (które nie są jasne) oraz dopytaj go o dodatkowe rzeczy - może robił jakieś testy osobowości lub inne badania swoich możliwości.
+
+- Po skończonym procesie zaproponuj użytkownikowi update pliku profil.md

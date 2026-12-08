@@ -3,7 +3,7 @@
 Argumenty: $ARGUMENTS
 
 ## KONTEKST
-Przeczytaj pliki projektu (beauty lub gamak - zależnie od kontekstu):
+Przeczytaj pliki projektu (gamak lub bizneszai - zależnie od katalogu roboczego):
 - `dane/profil.md` - kim jest user
 - `dane/persona.md` - do kogo pisze
 - `dane/oferta.md` - co sprzedaje

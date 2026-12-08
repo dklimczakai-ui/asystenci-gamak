@@ -1,0 +1,20 @@
+Przykładowe Zadania dla miniCOO
+
+(Chat w projekcie)
+@coo Chcę dziś wysłać 5 wiadomości do potencjalnych klientów mojej oferty
+
+@coo Chcę stworzyć landing page dla mojej oferty
+
+@coo Chcę przygotować skrypt rozmowy sprzedażowej
+
+@coo Chcę napisać 3 maile follow-up do osób, które nie odpowiedziały
+
+@coo Chcę zautomatyzować mój raport tygodniowy
+
+@coo Chcę przygotować prezentację o tym jak AI może pomóc mojemu zespołowi
+
+@coo Chcę zaplanować mój tydzień - mam [X] godzin do dyspozycji
+
+@coo Chcę dziś wysłać 5 wiadomości do potencjalnych klientów mojej oferty
+
+@coo Mam 15 minut. Co mogę zrobić teraz, żeby posunąć się do przodu?

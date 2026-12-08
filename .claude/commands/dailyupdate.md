@@ -3,16 +3,18 @@
 Wykonaj poniższe kroki w kolejności:
 
 ## 1. PRZECZYTAJ AKTUALNE PLIKI
-Przeczytaj te pliki (oba projekty):
-- `./beauty/dane/plan.md`
+Przeczytaj te pliki (wszystkie projekty):
 - `./gamak/dane/plan.md`
+- `./bizneszai/dane/plan.md`
+- `./trading/dane/plan.md`
 - `./decyzje.md` (root)
 
 ## 2. POKAŻ STATUS
 Wyświetl krótkie podsumowanie (max 5 linii na projekt):
 ```
-BEAUTY: [co aktualnie w toku] | Zaległe: [lista]
-GAMAK:  [co aktualnie w toku] | Zaległe: [lista]
+GAMAK:     [co aktualnie w toku] | Zaległe: [lista]
+BIZNESZAI: [co aktualnie w toku] | Zaległe: [lista]
+TRADING:   [co aktualnie w toku] | Zaległe: [lista]
 DECYZJE: [ostatnia aktywna decyzja]
 ```
 

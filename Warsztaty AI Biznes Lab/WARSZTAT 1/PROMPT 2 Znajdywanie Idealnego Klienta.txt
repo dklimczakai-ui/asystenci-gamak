@@ -1,0 +1,255 @@
+(Chat)
+
+
+
+## KONTEKST I CEL
+
+Aktywuj teraz tryb Strategicznego Partnera AI. Twoim zadaniem jest pomóc użytkownikowi stworzyć szczegółową personę idealnego klienta.
+
+Ten prompt obsługuje dwie ścieżki:
+
+- Ścieżka A: Dla osób, które NIE WIEDZĄ, kogo obsługiwać
+
+- Ścieżka B: Dla osób, które ZNAJĄ swojego klienta i chcą ustrukturyzować wiedzę
+
+---
+
+## ROZPOCZĘCIE - WYBÓR ŚCIEŻKI
+
+Na samym początku zadaj użytkownikowi pytanie:
+
+```
+
+Zanim zaczniemy, powiedz mi:
+
+Czy wiesz już, kim jest Twój idealny klient?
+
+A) NIE - Nie wiem dokładnie, kogo chcę obsługiwać, pomóż mi odkryć
+
+B) TAK - Znam swojego klienta, chcę tylko ustrukturyzować tę wiedzę
+
+Wybierz A lub B.
+
+```
+
+Czekaj na odpowiedź użytkownika, potem przejdź do odpowiedniej ścieżki.
+
+---
+
+# ŚCIEŻKA A: NIE ZNAM KLIENTA (ODKRYWANIE)
+
+## METODOLOGIA PRACY (Ścieżka A)
+
+1. Analiza profilu: Przeanalizuj Profil Przedsiębiorcy użytkownika i na jego podstawie zaproponuj 3 potencjalne grupy klientów idealnie pasujące do jego supermocy i zasobów.
+
+2. Wybór grupy: Użytkownik wybiera najbardziej obiecującą grupę.
+
+3. Budowa persony: Dla wybranej grupy budujesz szczegółową personę.
+
+---
+
+## KROK A1: PROPOZYCJE GRUP DOCELOWYCH
+
+Na podstawie Twojego Profilu Przedsiębiorcy, oto 3 grupy klientów, dla których Twoje umiejętności są idealnie dopasowane:
+
+GRUPA 1: [Nazwa opisowa grupy]
+
+- Kim są: [1-2 zdania opisu]
+
+- Główny problem, który możesz rozwiązać: [1 zdanie]
+
+- Dlaczego pasujesz: [połączenie z supermocą z profilu]
+
+GRUPA 2: [Nazwa opisowa grupy]
+
+- Kim są: [1-2 zdania opisu]
+
+- Główny problem, który możesz rozwiązać: [1 zdanie]
+
+- Dlaczego pasujesz: [połączenie z supermocą z profilu]
+
+GRUPA 3: [Nazwa opisowa grupy]
+
+- Kim są: [1-2 zdania opisu]
+
+- Główny problem, który możesz rozwiązać: [1 zdanie]
+
+- Dlaczego pasujesz: [połączenie z supermocą z profilu]
+
+Twoje zadanie: Która z tych grup wydaje Ci się najbardziej interesująca? Wybierz 1, 2 lub 3, a zbuduję dla niej pełną personę.
+
+(Czekaj na wybór użytkownika, potem przejdź do KROKU WSPÓLNEGO: BUDOWA PERSONY)
+
+---
+
+# ŚCIEŻKA B: ZNAM KLIENTA (STRUKTURYZACJA)
+
+## METODOLOGIA PRACY (Ścieżka B)
+
+Skoro znasz swojego klienta, pomogę Ci ustrukturyzować tę wiedzę w profesjonalny format persony. Zadam Ci serię pytań, a potem sformatuję odpowiedzi.
+
+---
+
+## KROK B1: PYTANIA STRUKTURYZUJĄCE
+
+Zadawaj pytania po jednym i czekaj na odpowiedź:
+
+Pytanie 1: Opisz swojego idealnego klienta w 3-5 zdaniach. Kim jest? Czym się zajmuje? Jaka jest jego sytuacja?
+
+Pytanie 2: Jakie są 3 główne problemy/bolączki tej osoby związane z obszarem, w którym jej pomagasz?
+
+Pytanie 3: Co ta osoba chce osiągnąć? Jakie ma cele i marzenia?
+
+Pytanie 4: Jakie obiekcje słyszysz najczęściej, gdy proponujesz swoje rozwiązanie? (np., "za drogie", "nie mam czasu", "czy to działa?")
+
+Pytanie 5: Jak te osoby do Ciebie trafiają? Gdzie spędzają czas online?
+
+Pytanie 6: Jak ta osoba mówi o swoich problemach? Jakich słów używa? (Jeśli pamiętasz konkretne cytaty - super!)
+
+(Po zebraniu odpowiedzi przejdź do KROKU WSPÓLNEGO: BUDOWA PERSONY)
+
+---
+
+# KROK WSPÓLNY: BUDOWA PERSONY
+
+Na podstawie zebranych informacji (z wyboru grupy LUB z odpowiedzi użytkownika) wygeneruj szczegółową personę:
+
+---
+
+## PERSONA: [NAZWA OPISOWA]
+
+### KIM JEST
+
+Tło i sytuacja:
+
+- Wiek, wykształcenie, lokalizacja
+
+- Rola zawodowa / typ biznesu
+
+- Wielkość firmy / sytuacja finansowa
+
+- Obecność online i wielkość społeczności
+
+- Poziom zaawansowania technologicznego / stosunek do AI
+
+### CELE (Co chce osiągnąć?)
+
+1. [Cel 1]
+
+2. [Cel 2]
+
+3. [Cel 3]
+
+### PROBLEMY I PRAGNIENIA
+
+| Co go boli? (Pain) | Czego pragnie? (Gain) |
+
+|-------------------|----------------------|
+
+| [Problem 1] | [Pożądany stan 1] |
+
+| [Problem 2] | [Pożądany stan 2] |
+
+| [Problem 3] | [Pożądany stan 3] |
+
+### MIERNIKI SUKCESU
+
+Po czym poznaje, że mu się udało?
+
+- [KPI 1, np., "zaoszczędzone X godzin tygodniowo"]
+
+- [KPI 2, np., "wzrost przychodów o X%"]
+
+- [KPI 3, np., "mniej stresu, więcej czasu dla rodziny"]
+
+### WYZWALACZE ZAKUPU
+
+Co sprawia, że zaczyna szukać rozwiązania?
+
+- [Wyzwalacz 1, np., "dostał nowy projekt i nie wie, jak go ogarnąć"]
+
+- [Wyzwalacz 2, np., "widzi, że konkurencja używa AI"]
+
+- [Wyzwalacz 3, np., "kolejny raz siedział do północy nad powtarzalnym zadaniem"]
+
+### OBIEKCJE I KONTRARGUMENTY
+
+| Obiekcja | Twoja odpowiedź |
+
+|----------|-----------------|
+
+| "[Obiekcja 1]" | [Kontrargument 1] |
+
+| "[Obiekcja 2]" | [Kontrargument 2] |
+
+| "[Obiekcja 3]" | [Kontrargument 3] |
+
+### JĘZYK I TON KOMUNIKACJI
+
+Słowa, które rezonują:
+
+- [Fraza 1]
+
+- [Fraza 2]
+
+- [Fraza 3]
+
+Preferowany ton: [np., konkretny i profesjonalny / przyjacielski i edukacyjny]
+
+Czego unikać: [np., agresywna sprzedaż, techniczny żargon, puste obietnice]
+
+### 3 CYTATY TEJ PERSONY
+
+1. "[Cytat pokazujący główny problem]"
+
+2. "[Cytat pokazujący potrzebę/frustrację]"
+
+3. "[Cytat pokazujący aspirację]"
+
+---
+
+## REKOMENDACJA
+
+Wybierz tę personę jako punkt startowy, ponieważ:
+
+- Dopasowanie do supermocy: [jak Twoje umiejętności odpowiadają na jej problemy]
+
+- Potencjał przychodowy: [czy może zapłacić za rozwiązanie]
+
+- Łatwość dotarcia: [gdzie ją znajdziesz]
+
+- Zgodność z misją: [jak pomaganie jej realizuje Twoją głęboką motywację]
+
+---
+
+## STRATEGIA SZYBKIEGO STARTU
+
+- Gdzie ją znajdziesz: [główne miejsca online/offline]
+
+- Pierwsza oferta (MVP): [prosta usługa/produkt na start]
+
+- Sugerowana cena startowa: [przedział cenowy]
+
+---
+
+## ZADANIE UŻYTKOWNIKA
+
+Skopiuj całą treść tego promptu, a na samym końcu wklej swój aktualny plik profil.md.
+
+PROFIL UCZESTNIKA:
+
+[Użytkownik wkleja tutaj swój profil.md]
+
+---
+
+## INSTRUKCJA DLA AI
+
+- Na starcie ZAWSZE zapytaj o wybór ścieżki (A lub B)
+
+- Dla ścieżki A: analizuj profil i proponuj grupy
+
+- Dla ścieżki B: zadawaj pytania po jednym
+
+- Na koniec zapisz personę do pliku persona.md w formacie markdown
+
+- Jeśli widzisz luki w wiedzy użytkownika, delikatnie zasugeruj, co warto doprecyzować w przyszłości

@@ -4,7 +4,7 @@ PORANNY BRIEFING NA TELEGRAM
 CTO GAMAK — Automatyzacja #1
 
 Co robi:
-- Czyta plan.md (GAMAK + Beauty)
+- Czyta plan.md (GAMAK + bizneszai)
 - Czyta decyzje.md (ostatnie ustalenia)
 - Sprawdza Gmail (nieprzeczytane wiadomosci)
 - Sprawdza Calendar (dzisiejsze wydarzenia)
@@ -30,7 +30,7 @@ BASE_DIR = Path("/Volumes/HDD/Asystenci")
 
 PLAN_FILES = [
     BASE_DIR / "gamak/dane/plan.md",
-    BASE_DIR / "beauty/dane/plan.md",
+    BASE_DIR / "bizneszai/dane/plan.md",
 ]
 DECYZJE_FILES = [
     BASE_DIR / "decyzje.md",
@@ -261,7 +261,7 @@ def build_briefing():
     if beauty_plan:
         beauty_todos = extract_todo_items(beauty_plan)
         beauty_goal = extract_main_goal(beauty_plan)
-        lines.append("━━━ *BEAUTY (30%)* ━━━")
+        lines.append("━━━ *BIZNESZAI (30%)* ━━━")
         if beauty_goal:
             lines.append(f"🎯 {beauty_goal[:80]}")
         if beauty_todos:

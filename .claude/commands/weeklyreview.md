@@ -1,23 +1,28 @@
 # Weekly Review - Przegląd tygodnia
 
 ## 1. PRZECZYTAJ WSZYSTKIE PLIKI
-Przeczytaj (oba projekty):
-- `./beauty/dane/plan.md`
+Przeczytaj (wszystkie projekty):
 - `./gamak/dane/plan.md`
+- `./bizneszai/dane/plan.md`
+- `./trading/dane/plan.md`
 - `./decyzje.md` (root)
-- `./beauty/dane/oferta.md`
 - `./gamak/dane/oferta.md`
 
 ## 2. PODSUMOWANIE TYGODNIA
 Dla każdego projektu pokaż:
 
 ```
-=== BEAUTY ===
+=== GAMAK ===
 ZROBIONE: [lista ukończonych zadań z tego tygodnia]
 PRZESUNIĘTE: [co miało być zrobione a nie zostało]
 ZALEGŁE: [commitments/obietnice które się ciągną]
 
-=== GAMAK ===
+=== BIZNESZAI ===
+ZROBIONE: [lista]
+PRZESUNIĘTE: [lista]
+ZALEGŁE: [lista]
+
+=== TRADING ===
 ZROBIONE: [lista]
 PRZESUNIĘTE: [lista]
 ZALEGŁE: [lista]
@@ -29,7 +34,7 @@ ZALEGŁE: [lista]
 ## 3. HEALTH CHECK PLIKÓW
 Sprawdź rozmiar (liczbę linii) kluczowych plików:
 - plan.md (limit: 500 linii)
-- decyzje.md (limit: 100 linii)
+- decyzje.md (limit: 800 linii — starsze wpisy do dane/archiwum/)
 - profil.md (limit: 500 linii)
 - oferta.md (limit: 1000 linii)
 

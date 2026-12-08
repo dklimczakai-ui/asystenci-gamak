@@ -6,253 +6,411 @@
     <title>Asystenci AI - Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%230a0a0a'/><text x='50' y='68' font-size='55' font-weight='bold' text-anchor='middle' fill='%2300d4aa'>AI</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='12' width='100' height='100' fill='%230A0A0A'/><text x='50' y='68' font-size='55' font-weight='800' font-family='Inter Tight, sans-serif' text-anchor='middle' fill='%23C8FF00'>AI</text></svg>">
     <style>
         :root {
-            --color-bg: #0a0a0a;
-            --color-bg-light: #111111;
-            --color-bg-card: #1a1a1a;
-            --color-bg-card-hover: #222222;
-            --color-accent: #00d4aa;
-            --color-accent-dim: rgba(0, 212, 170, 0.15);
-            --color-accent-glow: rgba(0, 212, 170, 0.3);
-            --color-beauty: #e040a0;
-            --color-beauty-dim: rgba(224, 64, 160, 0.15);
-            --color-beauty-glow: rgba(224, 64, 160, 0.3);
-            --color-gamak: #40a0e0;
-            --color-gamak-dim: rgba(64, 160, 224, 0.15);
-            --color-gamak-glow: rgba(64, 160, 224, 0.3);
-            --color-padel: #a040e0;
-            --color-padel-dim: rgba(160, 64, 224, 0.15);
-            --color-padel-glow: rgba(160, 64, 224, 0.3);
-            --color-skill: #e0a040;
-            --color-skill-dim: rgba(224, 160, 64, 0.15);
-            --color-skill-glow: rgba(224, 160, 64, 0.3);
-            --color-text: #e8e8e8;
-            --color-text-muted: #999999;
-            --color-text-dim: #666666;
-            --color-border: #2a2a2a;
-            --font: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-            --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
-            --radius: 12px;
-            --radius-lg: 20px;
-            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            /* Surface — bizneszai depth */
+            --color-bg: #0A0A0A;
+            --color-bg-light: #0F0F0F;
+            --color-bg-card: #141414;
+            --color-bg-card-hover: #1A1A1A;
+
+            /* Text */
+            --color-text: #FAFAFA;
+            --color-text-strong: #FFFFFF;
+            --color-text-muted: #B5B5B5;
+            --color-text-dim: #6B6B6B;
+            --color-text-faint: #404040;
+
+            /* Accent — electric lime (Cursor energy, default Claude) */
+            --color-accent: #C8FF00;
+            --color-accent-bright: #DAFF44;
+            --color-accent-dim: rgba(200, 255, 0, 0.10);
+            --color-accent-glow: rgba(200, 255, 0, 0.25);
+
+            /* Category tints — cleaner Linear-style */
+            --color-biznes: #FF6BB3;
+            --color-biznes-dim: rgba(255, 107, 179, 0.10);
+            --color-biznes-glow: rgba(255, 107, 179, 0.22);
+            --color-gamak: #5BA8FF;
+            --color-gamak-dim: rgba(91, 168, 255, 0.10);
+            --color-gamak-glow: rgba(91, 168, 255, 0.22);
+            --color-padel: #B57BFF;
+            --color-padel-dim: rgba(181, 123, 255, 0.10);
+            --color-padel-glow: rgba(181, 123, 255, 0.22);
+            --color-skill: #FFB347;
+            --color-skill-dim: rgba(255, 179, 71, 0.10);
+            --color-skill-glow: rgba(255, 179, 71, 0.22);
+
+            /* Codex secondary — warm orange (Anthropic CTA) */
+            --color-codex: #FF6B35;
+            --color-codex-bright: #FF8757;
+            --color-codex-dim: rgba(255, 107, 53, 0.10);
+            --color-codex-glow: rgba(255, 107, 53, 0.25);
+
+            /* Borders — hairline */
+            --color-border: #1F1F1F;
+            --color-border-strong: #2A2A2A;
+
+            /* Typography */
+            --font-display: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Monaco, Consolas, monospace;
+            --font: var(--font-body);
+
+            /* Brutalist radii */
+            --r-xs: 4px;
+            --r-sm: 6px;
+            --r: 8px;
+            --r-md: 10px;
+            --r-lg: 12px;
+            --radius: var(--r);
+            --radius-lg: var(--r-lg);
+
+            /* Shadows */
+            --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 32px rgba(0, 0, 0, 0.5);
+
+            /* Transitions */
+            --t-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --t-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
         body {
-            font-family: var(--font);
-            font-size: 16px;
-            line-height: 1.7;
+            font-family: var(--font-body);
+            font-size: 15px;
+            line-height: 1.6;
             color: var(--color-text);
             background-color: var(--color-bg);
             -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
             min-height: 100vh;
             overflow-x: hidden;
+            font-feature-settings: 'ss01', 'cv11';
+            text-rendering: optimizeLegibility;
         }
+
+        /* Subtle grain overlay (bizneszai signature) */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+            mix-blend-mode: overlay;
+        }
+
+        ::selection { background: var(--color-accent); color: var(--color-bg); }
+        body[data-mode="codex"] ::selection { background: var(--color-codex); color: var(--color-bg); }
+
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: var(--color-bg-light); }
+        ::-webkit-scrollbar-thumb { background: var(--color-border-strong); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
+        body[data-mode="codex"] ::-webkit-scrollbar-thumb:hover { background: var(--color-codex); }
 
         /* ===== HERO ===== */
         .hero {
-            padding: 4rem 2rem 3rem;
+            padding: 6rem 2rem 3rem;
             text-align: center;
             position: relative;
             overflow: hidden;
+            z-index: 2;
         }
 
         .hero::before {
             content: '';
             position: absolute;
-            top: -60%;
+            top: -50%;
             left: 50%;
             transform: translateX(-50%);
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, var(--color-accent-dim) 0%, transparent 70%);
+            width: 1100px;
+            height: 1100px;
+            background: radial-gradient(circle, var(--color-accent-glow) 0%, transparent 60%);
+            opacity: 0.45;
             border-radius: 50%;
             pointer-events: none;
+            filter: blur(40px);
+            transition: var(--t-slow);
         }
 
-        .hero-content {
-            position: relative;
-            z-index: 1;
-        }
+        .hero-content { position: relative; z-index: 1; }
 
         .hero-tag {
-            display: inline-block;
-            padding: 0.4rem 1.2rem;
-            background: var(--color-accent-dim);
-            color: var(--color-accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.9rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--color-border-strong);
+            color: var(--color-text-muted);
             border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            text-transform: none;
+            margin-bottom: 2rem;
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            box-shadow: 0 0 8px var(--color-accent-glow);
+        }
+
+        body[data-mode="codex"] .hero-tag::before {
+            background: var(--color-codex);
+            box-shadow: 0 0 8px var(--color-codex-glow);
         }
 
         .hero h1 {
-            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5.5vw, 4.6rem);
             font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -1.5px;
-            margin-bottom: 1rem;
+            line-height: 1.02;
+            letter-spacing: -0.045em;
+            margin-bottom: 1.4rem;
+            color: var(--color-text-strong);
         }
 
-        .hero h1 .accent { color: var(--color-accent); }
-        .hero h1 .beauty { color: var(--color-beauty); }
+        .hero h1 .accent { color: var(--color-accent); font-style: italic; font-weight: 700; }
+        .hero h1 .biznes { color: var(--color-biznes); }
         .hero h1 .gamak { color: var(--color-gamak); }
 
         .hero-desc {
-            font-size: 1rem;
+            font-family: var(--font-body);
+            font-size: 1.05rem;
             color: var(--color-text-muted);
-            max-width: 550px;
-            margin: 0 auto 2rem;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            letter-spacing: -0.01em;
+            line-height: 1.55;
         }
 
         .hero-stats {
             display: flex;
             justify-content: center;
-            gap: 3rem;
-            padding-top: 2rem;
+            gap: 4rem;
+            padding-top: 2.5rem;
             border-top: 1px solid var(--color-border);
-            max-width: 500px;
+            max-width: 560px;
             margin: 0 auto;
         }
 
         .stat-number {
-            font-size: 2rem;
+            font-family: var(--font-display);
+            font-size: 2.4rem;
             font-weight: 800;
             color: var(--color-accent);
             line-height: 1;
+            letter-spacing: -0.04em;
         }
 
         .stat-label {
+            font-family: var(--font-mono);
             font-size: 0.7rem;
             color: var(--color-text-dim);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-top: 0.3rem;
+            text-transform: lowercase;
+            letter-spacing: 0;
+            margin-top: 0.5rem;
         }
 
         /* ===== CONTAINER ===== */
         .container {
-            max-width: 1200px;
+            max-width: 1280px;
             margin: 0 auto;
             padding: 0 2rem;
+            position: relative;
+            z-index: 2;
         }
 
         /* ===== SETUP BANNER ===== */
         .setup-banner {
             background: var(--color-bg-card);
-            border: 1px solid var(--color-accent);
-            border-radius: var(--radius);
+            border: 1px solid var(--color-border-strong);
+            border-left: 2px solid var(--color-accent);
+            border-radius: var(--r);
             padding: 1.2rem 1.5rem;
-            margin-bottom: 2.5rem;
+            margin-bottom: 3rem;
             display: none;
         }
+
+        body[data-mode="codex"] .setup-banner { border-left-color: var(--color-codex); }
 
         .setup-banner.show { display: block; }
 
         .setup-banner h3 {
+            font-family: var(--font-mono);
             color: var(--color-accent);
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+            text-transform: lowercase;
+            letter-spacing: 0;
         }
+
+        body[data-mode="codex"] .setup-banner h3 { color: var(--color-codex); }
 
         .setup-banner p {
             color: var(--color-text-muted);
-            font-size: 0.85rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .setup-banner p.setup-note {
+            color: var(--color-text-dim);
+            font-size: 0.8rem;
+            margin-top: 0.7rem;
+            padding-top: 0.7rem;
+            border-top: 1px solid var(--color-border-strong);
         }
 
         .setup-banner code {
-            background: var(--color-accent-dim);
-            color: var(--color-accent);
-            padding: 2px 6px;
-            border-radius: 4px;
+            font-family: var(--font-mono);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--color-border-strong);
+            color: var(--color-text);
+            padding: 1px 6px;
+            border-radius: var(--r-xs);
             font-size: 0.8rem;
         }
 
         .btn-setup {
-            margin-top: 0.8rem;
+            margin-top: 0.9rem;
             padding: 0.5rem 1.2rem;
             background: var(--color-accent);
             color: var(--color-bg);
-            border: none;
+            border: 1px solid var(--color-accent);
             border-radius: 50px;
-            font-family: var(--font);
+            font-family: var(--font-body);
             font-size: 0.8rem;
             font-weight: 600;
             cursor: pointer;
             transition: var(--transition);
+            letter-spacing: -0.01em;
         }
 
         .btn-setup:hover {
-            background: #00eabb;
-            box-shadow: 0 0 20px var(--color-accent-glow);
+            background: var(--color-accent-bright);
+            box-shadow: 0 0 0 4px var(--color-accent-glow);
+            transform: translateY(-1px);
+        }
+
+        body[data-mode="codex"] .btn-setup {
+            background: var(--color-codex);
+            border-color: var(--color-codex);
+        }
+        body[data-mode="codex"] .btn-setup:hover {
+            background: var(--color-codex-bright);
+            box-shadow: 0 0 0 4px var(--color-codex-glow);
         }
 
         /* ===== SECTIONS ===== */
-        .section {
-            margin-bottom: 3.5rem;
-        }
+        .section { margin-bottom: 4rem; }
 
         .section-header {
             display: flex;
-            align-items: center;
-            gap: 0.8rem;
+            align-items: baseline;
+            gap: 1rem;
             margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--color-border);
         }
 
         .section-tag {
-            display: inline-block;
-            padding: 0.3rem 1rem;
-            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.25rem 0.7rem;
+            border-radius: var(--r-xs);
+            font-family: var(--font-mono);
             font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 0;
+            text-transform: lowercase;
+            border: 1px solid;
         }
 
-        .section-tag.global { background: var(--color-accent-dim); color: var(--color-accent); }
-        .section-tag.beauty { background: var(--color-beauty-dim); color: var(--color-beauty); }
-        .section-tag.gamak { background: var(--color-gamak-dim); color: var(--color-gamak); }
-        .section-tag.padel { background: var(--color-padel-dim); color: var(--color-padel); }
-        .section-tag.skill { background: var(--color-skill-dim); color: var(--color-skill); }
+        .section-tag::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+        }
+
+        .section-tag.global { background: var(--color-accent-dim); color: var(--color-accent); border-color: rgba(200, 255, 0, 0.25); }
+        .section-tag.global::before { background: var(--color-accent); }
+        .section-tag.trading { background: rgba(52, 211, 153, 0.10); color: #34D399; border-color: rgba(52, 211, 153, 0.25); }
+        .section-tag.trading::before { background: #34D399; }
+        .card.trading .card-icon { background: rgba(52, 211, 153, 0.10); border-color: rgba(52, 211, 153, 0.2); }
+        .card.trading .card-role { color: #34D399; }
+        .card.trading .btn-launch { background: #34D399; border-color: #34D399; color: #0b0f14; }
+        .section-tag.biznes { background: var(--color-biznes-dim); color: var(--color-biznes); border-color: rgba(255, 107, 179, 0.25); }
+        .section-tag.biznes::before { background: var(--color-biznes); }
+        .section-tag.gamak { background: var(--color-gamak-dim); color: var(--color-gamak); border-color: rgba(91, 168, 255, 0.25); }
+        .section-tag.gamak::before { background: var(--color-gamak); }
+        .section-tag.padel { background: var(--color-padel-dim); color: var(--color-padel); border-color: rgba(181, 123, 255, 0.25); }
+        .section-tag.padel::before { background: var(--color-padel); }
+        .section-tag.skill { background: var(--color-skill-dim); color: var(--color-skill); border-color: rgba(255, 179, 71, 0.25); }
+        .section-tag.skill::before { background: var(--color-skill); }
 
         .section-title {
-            font-size: 1.3rem;
+            font-family: var(--font-display);
+            font-size: 1.35rem;
             font-weight: 700;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.025em;
+            color: var(--color-text-strong);
         }
 
         /* ===== GRID ===== */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.2rem;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1rem;
         }
 
         /* ===== CARD ===== */
         .card {
             background: var(--color-bg-card);
             border: 1px solid var(--color-border);
-            border-radius: var(--radius);
-            padding: 1.5rem;
+            border-radius: var(--r);
+            padding: 1.4rem;
             transition: var(--transition);
             position: relative;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--r);
+            background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,0.03), transparent 40%);
+            pointer-events: none;
+            opacity: 0;
+            transition: var(--transition);
         }
 
         .card:hover {
             background: var(--color-bg-card-hover);
-            transform: translateY(-3px);
+            border-color: var(--color-border-strong);
+            transform: translateY(-2px);
             box-shadow: var(--shadow-card);
         }
+
+        .card:hover::after { opacity: 1; }
 
         .card::before {
             content: '';
@@ -260,77 +418,94 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 2px;
+            height: 1px;
             transition: var(--transition);
+            opacity: 0.6;
         }
 
-        .card.global::before { background: var(--color-accent); }
-        .card.beauty::before { background: var(--color-beauty); }
-        .card.gamak::before { background: var(--color-gamak); }
-        .card.padel::before { background: var(--color-padel); }
-        .card.skill::before { background: var(--color-skill); }
+        .card.global::before { background: linear-gradient(90deg, transparent, var(--color-accent), transparent); }
+        .card.biznes::before { background: linear-gradient(90deg, transparent, var(--color-biznes), transparent); }
+        .card.gamak::before { background: linear-gradient(90deg, transparent, var(--color-gamak), transparent); }
+        .card.padel::before { background: linear-gradient(90deg, transparent, var(--color-padel), transparent); }
+        .card.skill::before { background: linear-gradient(90deg, transparent, var(--color-skill), transparent); }
 
-        .card.global:hover { box-shadow: 0 8px 40px rgba(0, 212, 170, 0.08); }
-        .card.beauty:hover { box-shadow: 0 8px 40px rgba(224, 64, 160, 0.08); }
-        .card.gamak:hover { box-shadow: 0 8px 40px rgba(64, 160, 224, 0.08); }
-        .card.padel:hover { box-shadow: 0 8px 40px rgba(160, 64, 224, 0.08); }
-        .card.skill:hover { box-shadow: 0 8px 40px rgba(224, 160, 64, 0.08); }
+        .card:hover::before { opacity: 1; height: 1px; }
+
+        .card.global:hover { box-shadow: 0 12px 40px rgba(200, 255, 0, 0.06), var(--shadow-card); }
+        .card.biznes:hover { box-shadow: 0 12px 40px rgba(255, 107, 179, 0.06), var(--shadow-card); }
+        .card.gamak:hover  { box-shadow: 0 12px 40px rgba(91, 168, 255, 0.06), var(--shadow-card); }
+        .card.padel:hover  { box-shadow: 0 12px 40px rgba(181, 123, 255, 0.06), var(--shadow-card); }
+        .card.skill:hover  { box-shadow: 0 12px 40px rgba(255, 179, 71, 0.06), var(--shadow-card); }
 
         .card-top {
             display: flex;
             align-items: center;
-            gap: 1rem;
-            margin-bottom: 0.8rem;
+            gap: 0.9rem;
+            margin-bottom: 0.9rem;
+            position: relative;
+            z-index: 1;
         }
 
         .card-icon {
-            font-size: 1.8rem;
-            width: 48px;
-            height: 48px;
+            font-size: 1.6rem;
+            width: 44px;
+            height: 44px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: var(--radius);
+            border-radius: var(--r-sm);
             flex-shrink: 0;
+            border: 1px solid var(--color-border-strong);
         }
 
-        .card.global .card-icon { background: var(--color-accent-dim); }
-        .card.beauty .card-icon { background: var(--color-beauty-dim); }
-        .card.gamak .card-icon { background: var(--color-gamak-dim); }
-        .card.padel .card-icon { background: var(--color-padel-dim); }
-        .card.skill .card-icon { background: var(--color-skill-dim); }
+        .card.global .card-icon { background: var(--color-accent-dim); border-color: rgba(200, 255, 0, 0.2); }
+        .card.biznes .card-icon { background: var(--color-biznes-dim); border-color: rgba(255, 107, 179, 0.2); }
+        .card.gamak  .card-icon { background: var(--color-gamak-dim); border-color: rgba(91, 168, 255, 0.2); }
+        .card.padel  .card-icon { background: var(--color-padel-dim); border-color: rgba(181, 123, 255, 0.2); }
+        .card.skill  .card-icon { background: var(--color-skill-dim); border-color: rgba(255, 179, 71, 0.2); }
 
-        .card-info { flex: 1; }
+        .card-info { flex: 1; min-width: 0; }
 
         .card-title {
-            font-size: 1rem;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
             font-weight: 700;
-            letter-spacing: -0.3px;
+            letter-spacing: -0.025em;
+            color: var(--color-text-strong);
+            line-height: 1.2;
+            margin-bottom: 0.15rem;
         }
 
         .card-role {
+            font-family: var(--font-mono);
             font-size: 0.7rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-weight: 500;
+            text-transform: lowercase;
+            letter-spacing: 0;
+            color: var(--color-text-dim);
         }
 
         .card.global .card-role { color: var(--color-accent); }
-        .card.beauty .card-role { color: var(--color-beauty); }
-        .card.gamak .card-role { color: var(--color-gamak); }
-        .card.padel .card-role { color: var(--color-padel); }
-        .card.skill .card-role { color: var(--color-skill); }
+        .card.biznes .card-role { color: var(--color-biznes); }
+        .card.gamak  .card-role { color: var(--color-gamak); }
+        .card.padel  .card-role { color: var(--color-padel); }
+        .card.skill  .card-role { color: var(--color-skill); }
 
         .card-desc {
             font-size: 0.85rem;
             color: var(--color-text-muted);
-            line-height: 1.5;
-            margin-bottom: 1.2rem;
+            line-height: 1.55;
+            margin-bottom: 1.3rem;
+            flex: 1;
+            position: relative;
+            z-index: 1;
         }
 
         .card-actions {
             display: flex;
-            gap: 0.6rem;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 1;
         }
 
         .btn-card {
@@ -339,62 +514,74 @@
             gap: 0.4rem;
             padding: 0.55rem 1.1rem;
             border-radius: 50px;
-            font-family: var(--font);
-            font-size: 0.75rem;
+            font-family: var(--font-body);
+            font-size: 0.78rem;
             font-weight: 600;
             text-decoration: none;
             transition: var(--transition);
             cursor: pointer;
-            border: none;
+            border: 1px solid transparent;
             color: var(--color-text);
+            letter-spacing: -0.01em;
+            white-space: nowrap;
         }
 
-        .btn-launch {
-            color: var(--color-bg);
-        }
+        .btn-launch { color: var(--color-bg); border: 1px solid; }
 
-        .card.global .btn-launch { background: var(--color-accent); }
-        .card.beauty .btn-launch { background: var(--color-beauty); }
-        .card.gamak .btn-launch { background: var(--color-gamak); }
-        .card.padel .btn-launch { background: var(--color-padel); }
-        .card.skill .btn-launch { background: var(--color-skill); }
+        .card.global .btn-launch { background: var(--color-accent); border-color: var(--color-accent); }
+        .card.biznes .btn-launch { background: var(--color-biznes); border-color: var(--color-biznes); }
+        .card.gamak  .btn-launch { background: var(--color-gamak); border-color: var(--color-gamak); }
+        .card.padel  .btn-launch { background: var(--color-padel); border-color: var(--color-padel); }
+        .card.skill  .btn-launch { background: var(--color-skill); border-color: var(--color-skill); }
 
-        .btn-launch:hover {
-            transform: translateY(-1px);
-        }
+        .btn-launch:hover { transform: translateY(-1px); }
 
-        .card.global .btn-launch:hover { box-shadow: 0 0 20px var(--color-accent-glow); }
-        .card.beauty .btn-launch:hover { box-shadow: 0 0 20px var(--color-beauty-glow); }
-        .card.gamak .btn-launch:hover { box-shadow: 0 0 20px var(--color-gamak-glow); }
-        .card.padel .btn-launch:hover { box-shadow: 0 0 20px var(--color-padel-glow); }
-        .card.skill .btn-launch:hover { box-shadow: 0 0 20px var(--color-skill-glow); }
+        .card.global .btn-launch:hover { box-shadow: 0 0 0 4px var(--color-accent-glow); }
+        .card.biznes .btn-launch:hover { box-shadow: 0 0 0 4px var(--color-biznes-glow); }
+        .card.gamak  .btn-launch:hover { box-shadow: 0 0 0 4px var(--color-gamak-glow); }
+        .card.padel  .btn-launch:hover { box-shadow: 0 0 0 4px var(--color-padel-glow); }
+        .card.skill  .btn-launch:hover { box-shadow: 0 0 0 4px var(--color-skill-glow); }
 
         .btn-copy {
             background: transparent;
-            border: 1.5px solid var(--color-border);
+            border: 1px solid var(--color-border-strong);
+            color: var(--color-text-muted);
         }
 
         .btn-copy:hover {
             border-color: var(--color-text-dim);
+            color: var(--color-text);
+            background: rgba(255, 255, 255, 0.02);
         }
 
         /* ===== FOOTER ===== */
         .footer {
             text-align: center;
             color: var(--color-text-dim);
+            font-family: var(--font-mono);
             font-size: 0.75rem;
-            padding: 2rem;
-            margin-top: 2rem;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
             border-top: 1px solid var(--color-border);
-            letter-spacing: 0.3px;
+            letter-spacing: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer strong {
+            font-family: var(--font-body);
+            font-weight: 600;
+            color: var(--color-text-muted);
         }
 
         .footer code {
+            font-family: var(--font-mono);
             background: var(--color-bg-card);
             padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            border: 1px solid var(--color-border);
+            border-radius: var(--r-xs);
+            font-size: 0.72rem;
+            border: 1px solid var(--color-border-strong);
+            color: var(--color-text);
         }
 
         /* ===== TOAST ===== */
@@ -405,14 +592,21 @@
             background: var(--color-bg-card);
             border: 1px solid var(--color-accent);
             color: var(--color-accent);
+            font-family: var(--font-mono);
             padding: 0.8rem 1.4rem;
             border-radius: 50px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 500;
             display: none;
-            z-index: 100;
-            box-shadow: 0 0 30px var(--color-accent-glow);
+            z-index: 1000;
+            box-shadow: 0 0 0 4px var(--color-accent-glow);
             animation: slideIn 0.3s var(--transition);
+        }
+
+        body[data-mode="codex"] .toast {
+            border-color: var(--color-codex);
+            color: var(--color-codex);
+            box-shadow: 0 0 0 4px var(--color-codex-glow);
         }
 
         @keyframes slideIn {
@@ -420,13 +614,94 @@
             to { transform: translateY(0); opacity: 1; }
         }
 
+        /* ===== AI MODE TABS ===== */
+        .ai-tabs {
+            display: inline-flex;
+            justify-content: center;
+            gap: 0.25rem;
+            margin: 0 auto 3rem;
+            padding: 0.3rem;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border-strong);
+            border-radius: 50px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .ai-tabs-wrap {
+            display: flex;
+            justify-content: center;
+            margin: -1.5rem 0 0;
+            position: relative;
+            z-index: 3;
+        }
+
+        .ai-tab {
+            padding: 0.55rem 1.3rem;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        .ai-tab:hover { color: var(--color-text); }
+
+        .ai-tab.active[data-mode="claude"] {
+            background: var(--color-accent);
+            color: var(--color-bg);
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 4px var(--color-accent-glow);
+        }
+
+        .ai-tab.active[data-mode="codex"] {
+            background: var(--color-codex);
+            color: var(--color-bg);
+            border-color: var(--color-codex);
+            box-shadow: 0 0 0 4px var(--color-codex-glow);
+        }
+
+        .ai-tab .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .ai-tab[data-mode="claude"] .dot { background: var(--color-accent); box-shadow: 0 0 6px var(--color-accent); }
+        .ai-tab[data-mode="codex"] .dot { background: var(--color-codex); box-shadow: 0 0 6px var(--color-codex); }
+        .ai-tab.active .dot { background: var(--color-bg); box-shadow: none; }
+
+        /* Codex mode: switch hero accent + stat color */
+        body[data-mode="codex"] .hero::before {
+            background: radial-gradient(circle, var(--color-codex-glow) 0%, transparent 60%);
+        }
+        body[data-mode="codex"] .hero h1 .accent { color: var(--color-codex); }
+        body[data-mode="codex"] .stat-number { color: var(--color-codex); }
+
         /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
-            .grid { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 1.8rem; }
-            .hero-stats { gap: 1.5rem; }
+            .grid { grid-template-columns: 1fr; gap: 0.75rem; }
+            .hero { padding: 4rem 1rem 2rem; }
+            .hero h1 { font-size: 2.2rem; letter-spacing: -0.04em; }
+            .hero-desc { font-size: 0.95rem; margin-bottom: 2rem; }
+            .hero-stats { gap: 2rem; padding-top: 1.5rem; }
+            .stat-number { font-size: 1.8rem; }
             body { padding: 0; }
             .container { padding: 0 1rem; }
+            .section { margin-bottom: 3rem; }
+            .section-header { flex-wrap: wrap; }
+            .ai-tabs-wrap { margin-top: 0; padding: 0 1rem; }
+            .card { padding: 1.2rem; }
+            .footer { padding: 2rem 1rem; }
         }
     </style>
 </head>
@@ -435,16 +710,16 @@
     <!-- HERO -->
     <div class="hero">
         <div class="hero-content">
-            <div class="hero-tag">Dashboard Claude Code</div>
-            <h1><span class="beauty">Beauty</span> + <span class="gamak">GAMAK</span> <span class="accent">Asystenci</span></h1>
-            <p class="hero-desc">Odpal dowolnego asystenta jednym klikiem. Wszystkie sesje otwierają się w Git Bash.</p>
+            <div class="hero-tag">Dashboard Claude Code + Codex</div>
+            <h1><span class="gamak">GAMAK</span> + <span class="biznes">BiznesZAI</span> + <span style="color:#34D399">Trading</span> <span class="accent">Asystenci</span></h1>
+            <p class="hero-desc">Odpal dowolnego asystenta jednym klikiem. Wszystkie sesje lądują w jednym panelu Herdr — zero rozsypanych okien.</p>
             <div class="hero-stats">
                 <div>
-                    <div class="stat-number">18</div>
+                    <div class="stat-number">24</div>
                     <div class="stat-label">Asystentów</div>
                 </div>
                 <div>
-                    <div class="stat-number">2</div>
+                    <div class="stat-number">3</div>
                     <div class="stat-label">Projekty</div>
                 </div>
                 <div>
@@ -455,13 +730,22 @@
         </div>
     </div>
 
+    <!-- AI MODE TABS -->
+    <div class="ai-tabs-wrap">
+        <div class="ai-tabs" role="tablist">
+            <button class="ai-tab active" data-mode="claude" onclick="switchMode('claude')"><span class="dot"></span>Claude Code</button>
+            <button class="ai-tab" data-mode="codex" onclick="switchMode('codex')"><span class="dot"></span>Codex CLI</button>
+        </div>
+    </div>
+
     <div class="container">
 
         <!-- SETUP -->
         <div class="setup-banner show" id="setupBanner">
-            <h3>Jednorazowa konfiguracja</h3>
-            <p>Aby przyciski "Odpal" działały, uruchom jako Administrator: <code>launchers\register-protocol.bat</code></p>
-            <p>Po kliknięciu "Odpal" Brave zapyta o pozwolenie — zaznacz "Zawsze zezwalaj".</p>
+            <h3>Wszystko gotowe</h3>
+            <p>Herdr 0.8.2 zainstalowany, protokoły zarejestrowane, wykrywanie stanu asystentów włączone.</p>
+            <p>Jedyne, co robisz: trzymaj otwarty <strong>Panel Herdr</strong> i klikaj "Odpal". Asystenci lądują w nim jako zakładki.</p>
+            <p class="setup-note">Odłączenie się od panelu: <code>ctrl+b</code>, potem <code>q</code> — sesje pracują dalej. Powrót: <code>herdr</code>. Gdyby panel kiedyś nie działał, dashboard sam otworzy osobne okno Git Bash, jak dawniej.</p>
             <button class="btn-setup" onclick="hideSetup()">Gotowe, ukryj</button>
         </div>
 
@@ -474,6 +758,20 @@
             <div class="grid">
                 <div class="card global">
                     <div class="card-top">
+                        <div class="card-icon">🧩</div>
+                        <div class="card-info">
+                            <div class="card-title">Panel Herdr</div>
+                            <div class="card-role">Dom wszystkich sesji</div>
+                        </div>
+                    </div>
+                    <div class="card-desc">Jedno okno zamiast dwudziestu. Każdy asystent dostaje własny workspace, a pasek boczny pokazuje, który pracuje, który czeka na Ciebie, a który skończył. Zamknięcie okna nie zabija sesji.</div>
+                    <div class="card-actions">
+                        <a class="btn-card btn-launch" data-target="herdr-start">▶ Otwórz panel</a>
+                        <button class="btn-card btn-copy" data-literal="herdr">📋 Kopiuj</button>
+                    </div>
+                </div>
+                <div class="card global">
+                    <div class="card-top">
                         <div class="card-icon">⚙️</div>
                         <div class="card-info">
                             <div class="card-title">COO</div>
@@ -482,116 +780,46 @@
                     </div>
                     <div class="card-desc">Egzekucja, planowanie dnia/tygodnia, priorytety. Logan Roy style.</div>
                     <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://coo">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd(&quot;claude '@coo'&quot;)">📋 Kopiuj</button>
+                        <a class="btn-card btn-launch" data-target="coo">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@coo'">📋 Kopiuj</button>
                     </div>
                 </div>
                 <div class="card global">
                     <div class="card-top">
                         <div class="card-icon">💻</div>
                         <div class="card-info">
-                            <div class="card-title">Claude Code</div>
+                            <div class="card-title" data-title-claude="Claude Code" data-title-codex="Codex CLI">Claude Code</div>
                             <div class="card-role">Czysta sesja</div>
                         </div>
                     </div>
-                    <div class="card-desc">Nowa sesja Claude Code bez asystenta. Czyste okno terminala.</div>
+                    <div class="card-desc" data-desc-claude="Nowa sesja Claude Code bez asystenta. Czyste okno terminala." data-desc-codex="Nowa sesja Codex CLI bez asystenta. Czyste okno terminala.">Nowa sesja Claude Code bez asystenta. Czyste okno terminala.</div>
                     <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://claude-clean">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd('claude')">📋 Kopiuj</button>
+                        <a class="btn-card btn-launch" data-target-claude="claude-clean" data-target-codex="codex-clean">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="">📋 Kopiuj</button>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- BEAUTY -->
+        <!-- PRYWATNE -->
         <div class="section">
             <div class="section-header">
-                <span class="section-tag beauty">Beauty</span>
-                <span class="section-title">AI Agency — 30%</span>
+                <span class="section-tag global">Prywatne</span>
+                <span class="section-title">Finanse domowe</span>
             </div>
             <div class="grid">
-                <div class="card beauty">
+                <div class="card global">
                     <div class="card-top">
-                        <div class="card-icon">👑</div>
+                        <div class="card-icon">🏠</div>
                         <div class="card-info">
-                            <div class="card-title">CEO Beauty</div>
-                            <div class="card-role">Strategia & koordynacja</div>
+                            <div class="card-title">Budżet Domowy</div>
+                            <div class="card-role">@budzet · CFO gospodarstwa</div>
                         </div>
                     </div>
-                    <div class="card-desc">Rozkład na zespół, decyzje, multi-perspektywa, przegląd tygodnia.</div>
+                    <div class="card-desc">Wydatki, paragony, limity, raty, długi i symulacje domowego budżetu.</div>
                     <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://beauty-ceo">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd(&quot;claude '@beauty/dane/ceo.md'&quot;)">📋 Kopiuj</button>
-                    </div>
-                </div>
-                <div class="card beauty">
-                    <div class="card-top">
-                        <div class="card-icon">💰</div>
-                        <div class="card-info">
-                            <div class="card-title">CSO Beauty</div>
-                            <div class="card-role">Sprzedaż</div>
-                        </div>
-                    </div>
-                    <div class="card-desc">Lejki, odpowiedzi na maile, trening, quick wins. Jordan Belfort style.</div>
-                    <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://beauty-cso">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd(&quot;claude '@cso'&quot;)">📋 Kopiuj</button>
-                    </div>
-                </div>
-                <div class="card beauty">
-                    <div class="card-top">
-                        <div class="card-icon">📣</div>
-                        <div class="card-info">
-                            <div class="card-title">CMO Beauty</div>
-                            <div class="card-role">Marketing</div>
-                        </div>
-                    </div>
-                    <div class="card-desc">Strategia marketingowa, kampanie, branding, pozycjonowanie.</div>
-                    <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://beauty-cmo">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd(&quot;claude '@cmo'&quot;)">📋 Kopiuj</button>
-                    </div>
-                </div>
-                <div class="card beauty">
-                    <div class="card-top">
-                        <div class="card-icon">👻</div>
-                        <div class="card-info">
-                            <div class="card-title">Ghost Beauty</div>
-                            <div class="card-role">Cyfrowy bliźniak</div>
-                        </div>
-                    </div>
-                    <div class="card-desc">Pisanie w Twoim stylu, odpowiedzi za Ciebie, maile, DM.</div>
-                    <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://beauty-ghost">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd(&quot;claude '@ghost'&quot;)">📋 Kopiuj</button>
-                    </div>
-                </div>
-                <div class="card beauty">
-                    <div class="card-top">
-                        <div class="card-icon">📝</div>
-                        <div class="card-info">
-                            <div class="card-title">Content Beauty</div>
-                            <div class="card-role">Content Machine</div>
-                        </div>
-                    </div>
-                    <div class="card-desc">Research treści, generowanie postów na 8 platform, repurpose.</div>
-                    <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://beauty-content">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd(&quot;claude '@content'&quot;)">📋 Kopiuj</button>
-                    </div>
-                </div>
-                <div class="card beauty">
-                    <div class="card-top">
-                        <div class="card-icon">🔧</div>
-                        <div class="card-info">
-                            <div class="card-title">CTO Beauty</div>
-                            <div class="card-role">Technologia</div>
-                        </div>
-                    </div>
-                    <div class="card-desc">Integracje, automatyzacje, API, MCP, bezpieczeństwo.</div>
-                    <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://beauty-cto">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd(&quot;claude '@cto'&quot;)">📋 Kopiuj</button>
+                        <a class="btn-card btn-launch" data-target="budzet">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@budzet'">📋 Kopiuj</button>
                     </div>
                 </div>
             </div>
@@ -614,8 +842,8 @@
                     </div>
                     <div class="card-desc">Rozkład na zespół, decyzje, multi-perspektywa, przegląd tygodnia.</div>
                     <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://gamak-ceo">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd(&quot;claude '@gamak/dane/ceo.md'&quot;)">📋 Kopiuj</button>
+                        <a class="btn-card btn-launch" data-target="gamak-ceo">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@gamak/dane/ceo.md'">📋 Kopiuj</button>
                     </div>
                 </div>
                 <div class="card gamak">
@@ -628,8 +856,8 @@
                     </div>
                     <div class="card-desc">Lejki, odpowiedzi na maile, trening, quick wins. Jordan Belfort style.</div>
                     <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://gamak-cso">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd(&quot;claude '@cso'&quot;)">📋 Kopiuj</button>
+                        <a class="btn-card btn-launch" data-target="gamak-cso">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@cso'">📋 Kopiuj</button>
                     </div>
                 </div>
                 <div class="card gamak">
@@ -642,8 +870,8 @@
                     </div>
                     <div class="card-desc">Strategia marketingowa, kampanie, branding, pozycjonowanie.</div>
                     <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://gamak-cmo">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd(&quot;claude '@cmo'&quot;)">📋 Kopiuj</button>
+                        <a class="btn-card btn-launch" data-target="gamak-cmo">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@cmo'">📋 Kopiuj</button>
                     </div>
                 </div>
                 <div class="card gamak">
@@ -656,8 +884,8 @@
                     </div>
                     <div class="card-desc">Pisanie w Twoim stylu, odpowiedzi za Ciebie, maile, DM.</div>
                     <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://gamak-ghost">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd(&quot;claude '@ghost'&quot;)">📋 Kopiuj</button>
+                        <a class="btn-card btn-launch" data-target="gamak-ghost">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@ghost'">📋 Kopiuj</button>
                     </div>
                 </div>
                 <div class="card gamak">
@@ -670,8 +898,8 @@
                     </div>
                     <div class="card-desc">Research treści, generowanie postów na 8 platform, repurpose.</div>
                     <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://gamak-content">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd(&quot;claude '@content'&quot;)">📋 Kopiuj</button>
+                        <a class="btn-card btn-launch" data-target="gamak-content">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@content'">📋 Kopiuj</button>
                     </div>
                 </div>
                 <div class="card gamak">
@@ -684,8 +912,8 @@
                     </div>
                     <div class="card-desc">Integracje, automatyzacje, API, MCP, bezpieczeństwo.</div>
                     <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://gamak-cto">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd(&quot;claude '@cto'&quot;)">📋 Kopiuj</button>
+                        <a class="btn-card btn-launch" data-target="gamak-cto">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@cto'">📋 Kopiuj</button>
                     </div>
                 </div>
                 <div class="card gamak">
@@ -698,8 +926,8 @@
                     </div>
                     <div class="card-desc">Ghost writer Wiesława. PFU, oferty, kosztorysy infrastruktury sportowej.</div>
                     <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://wiesiek">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd(&quot;claude '@wiesiek'&quot;)">📋 Kopiuj</button>
+                        <a class="btn-card btn-launch" data-target="wiesiek">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@wiesiek'">📋 Kopiuj</button>
                     </div>
                 </div>
             </div>
@@ -722,8 +950,210 @@
                     </div>
                     <div class="card-desc">Dostawcy, pricing, GTM, certyfikaty EU, przetargi B2G. Marty Cagan style.</div>
                     <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://padel-raze-pm">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd(&quot;claude '@pm'&quot;)">📋 Kopiuj</button>
+                        <a class="btn-card btn-launch" data-target="padel-raze-pm">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@pm'">📋 Kopiuj</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BIZNESZAI -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-tag biznes">BiznesZAI</span>
+                <span class="section-title">Marka osobista — bizneszai.pl</span>
+            </div>
+            <div class="grid">
+                <div class="card biznes">
+                    <div class="card-top">
+                        <div class="card-icon">👑</div>
+                        <div class="card-info">
+                            <div class="card-title">CEO BiznesZAI</div>
+                            <div class="card-role">Strategia & koordynacja</div>
+                        </div>
+                    </div>
+                    <div class="card-desc">Marka osobista bizneszai.pl: strony, branding, systemy AI. Rozkład na zespół, decyzje.</div>
+                    <div class="card-actions">
+                        <a class="btn-card btn-launch" data-target="bizneszai-ceo">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@ceo'">📋 Kopiuj</button>
+                    </div>
+                </div>
+                <div class="card biznes">
+                    <div class="card-top">
+                        <div class="card-icon">💰</div>
+                        <div class="card-info">
+                            <div class="card-title">CSO BiznesZAI</div>
+                            <div class="card-role">Sprzedaż</div>
+                        </div>
+                    </div>
+                    <div class="card-desc">Leady na strony/systemy AI, odpowiedzi na maile, quick wins.</div>
+                    <div class="card-actions">
+                        <a class="btn-card btn-launch" data-target="bizneszai-cso">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@cso'">📋 Kopiuj</button>
+                    </div>
+                </div>
+                <div class="card biznes">
+                    <div class="card-top">
+                        <div class="card-icon">📣</div>
+                        <div class="card-info">
+                            <div class="card-title">CMO BiznesZAI</div>
+                            <div class="card-role">Marketing</div>
+                        </div>
+                    </div>
+                    <div class="card-desc">Pozycjonowanie marki osobistej, kampanie, portfolio.</div>
+                    <div class="card-actions">
+                        <a class="btn-card btn-launch" data-target="bizneszai-cmo">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@cmo'">📋 Kopiuj</button>
+                    </div>
+                </div>
+                <div class="card biznes">
+                    <div class="card-top">
+                        <div class="card-icon">👻</div>
+                        <div class="card-info">
+                            <div class="card-title">Ghost BiznesZAI</div>
+                            <div class="card-role">Cyfrowy bliźniak</div>
+                        </div>
+                    </div>
+                    <div class="card-desc">Pisanie w Twoim stylu — maile, DM, komentarze.</div>
+                    <div class="card-actions">
+                        <a class="btn-card btn-launch" data-target="bizneszai-ghost">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@ghost'">📋 Kopiuj</button>
+                    </div>
+                </div>
+                <div class="card biznes">
+                    <div class="card-top">
+                        <div class="card-icon">📝</div>
+                        <div class="card-info">
+                            <div class="card-title">Content BiznesZAI</div>
+                            <div class="card-role">Content Machine</div>
+                        </div>
+                    </div>
+                    <div class="card-desc">Posty o AI w biznesie, case studies z realizacji.</div>
+                    <div class="card-actions">
+                        <a class="btn-card btn-launch" data-target="bizneszai-content">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@content'">📋 Kopiuj</button>
+                    </div>
+                </div>
+                <div class="card biznes">
+                    <div class="card-top">
+                        <div class="card-icon">🔧</div>
+                        <div class="card-info">
+                            <div class="card-title">CTO BiznesZAI</div>
+                            <div class="card-role">Technologia</div>
+                        </div>
+                    </div>
+                    <div class="card-desc">Strona bizneszai.pl, realizacje dla klientów, integracje.</div>
+                    <div class="card-actions">
+                        <a class="btn-card btn-launch" data-target="bizneszai-cto">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@cto'">📋 Kopiuj</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRADING -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-tag trading">Trading</span>
+                <span class="section-title">Krypto — osobny projekt</span>
+            </div>
+            <div class="grid">
+                <div class="card trading">
+                    <div class="card-top">
+                        <div class="card-icon">🎯</div>
+                        <div class="card-info">
+                            <div class="card-title">Trader</div>
+                            <div class="card-role">Koordynator tradingu</div>
+                        </div>
+                    </div>
+                    <div class="card-desc">Decyzje go/no-go, pre-trade checklist, BRIEF PO LAGU. Peter Brandt + ChartHackers.</div>
+                    <div class="card-actions">
+                        <a class="btn-card btn-launch" data-target="trader">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@trader'">📋 Kopiuj</button>
+                    </div>
+                </div>
+                <div class="card trading">
+                    <div class="card-top">
+                        <div class="card-icon">📊</div>
+                        <div class="card-info">
+                            <div class="card-title">Analityk</div>
+                            <div class="card-role">Deep TA multi-timeframe</div>
+                        </div>
+                    </div>
+                    <div class="card-desc">1D→4H→1H→15m, SMC, fib, VWAP, konfluencje.</div>
+                    <div class="card-actions">
+                        <a class="btn-card btn-launch" data-target="analityk">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@analityk'">📋 Kopiuj</button>
+                    </div>
+                </div>
+                <div class="card trading">
+                    <div class="card-top">
+                        <div class="card-icon">🛡️</div>
+                        <div class="card-info">
+                            <div class="card-title">Risk</div>
+                            <div class="card-role">Position sizing & DD</div>
+                        </div>
+                    </div>
+                    <div class="card-desc">10% per trade, stop w systemie, limity DD, FOMO guard. Van Tharp.</div>
+                    <div class="card-actions">
+                        <a class="btn-card btn-launch" data-target="risk">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@risk'">📋 Kopiuj</button>
+                    </div>
+                </div>
+                <div class="card trading">
+                    <div class="card-top">
+                        <div class="card-icon">📡</div>
+                        <div class="card-info">
+                            <div class="card-title">Scout</div>
+                            <div class="card-role">Skaner watchlisty</div>
+                        </div>
+                    </div>
+                    <div class="card-desc">25 aktywów, raporty daily/weekly, anti-lag.</div>
+                    <div class="card-actions">
+                        <a class="btn-card btn-launch" data-target="scout">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@scout'">📋 Kopiuj</button>
+                    </div>
+                </div>
+                <div class="card trading">
+                    <div class="card-top">
+                        <div class="card-icon">🌊</div>
+                        <div class="card-info">
+                            <div class="card-title">Flowtrader</div>
+                            <div class="card-role">Order flow</div>
+                        </div>
+                    </div>
+                    <div class="card-desc">Baza wiedzy strategii, spec setupów dla automatu scalpera.</div>
+                    <div class="card-actions">
+                        <a class="btn-card btn-launch" data-target="flowtrader">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@flowtrader'">📋 Kopiuj</button>
+                    </div>
+                </div>
+                <div class="card trading">
+                    <div class="card-top">
+                        <div class="card-icon">🛠️</div>
+                        <div class="card-info">
+                            <div class="card-title">Quant</div>
+                            <div class="card-role">Budowa systemów tradingowych</div>
+                        </div>
+                    </div>
+                    <div class="card-desc">Łączy dane, sygnały i ryzyko w działający system. Kod, backtesty, paper, pomiar.</div>
+                    <div class="card-actions">
+                        <a class="btn-card btn-launch" data-target="quant">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@quant'">📋 Kopiuj</button>
+                    </div>
+                </div>
+                <div class="card trading">
+                    <div class="card-top">
+                        <div class="card-icon">🏆</div>
+                        <div class="card-info">
+                            <div class="card-title">CC Trader</div>
+                            <div class="card-role">Metoda Chart Champions</div>
+                        </div>
+                    </div>
+                    <div class="card-desc">Cała wiedza CC (269 lekcji, 41 ściąg). Werdykt setupu albo tryb mentora („wytłumacz”).</div>
+                    <div class="card-actions">
+                        <a class="btn-card btn-launch" data-target="cctrader">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'@dane/cctrader.md'">📋 Kopiuj</button>
                     </div>
                 </div>
             </div>
@@ -746,8 +1176,8 @@
                     </div>
                     <div class="card-desc">Codzienny update: status, co zrobione, aktualizacja planów.</div>
                     <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://daily-update">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd(&quot;claude '/dailyupdate'&quot;)">📋 Kopiuj</button>
+                        <a class="btn-card btn-launch" data-target="daily-update">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'/dailyupdate'">📋 Kopiuj</button>
                     </div>
                 </div>
                 <div class="card skill">
@@ -760,8 +1190,8 @@
                     </div>
                     <div class="card-desc">Piątkowy przegląd tygodnia: podsumowanie + plan na nowy tydzień.</div>
                     <div class="card-actions">
-                        <a class="btn-card btn-launch" href="claude://weekly-review">▶ Odpal</a>
-                        <button class="btn-card btn-copy" onclick="copyCmd(&quot;claude '/weeklyreview'&quot;)">📋 Kopiuj</button>
+                        <a class="btn-card btn-launch" data-target="weekly-review">▶ Odpal</a>
+                        <button class="btn-card btn-copy" data-cmd="'/weeklyreview'">📋 Kopiuj</button>
                     </div>
                 </div>
                 <div class="card skill">
@@ -774,7 +1204,7 @@
                     </div>
                     <div class="card-desc">Tryb autonomiczny: Claude działa bez pytania o potwierdzenia.</div>
                     <div class="card-actions">
-                        <button class="btn-card btn-launch" onclick="copyCmd(&quot;claude '/yolo'&quot;)">📋 Kopiuj</button>
+                        <button class="btn-card btn-launch" data-cmd="'/yolo'">📋 Kopiuj</button>
                     </div>
                 </div>
                 <div class="card skill">
@@ -787,7 +1217,7 @@
                     </div>
                     <div class="card-desc">Generowanie treści z walidacją: polski, aspect ratio, ton, styl.</div>
                     <div class="card-actions">
-                        <button class="btn-card btn-launch" onclick="copyCmd(&quot;claude '/content'&quot;)">📋 Kopiuj</button>
+                        <button class="btn-card btn-launch" data-cmd="'/content'">📋 Kopiuj</button>
                     </div>
                 </div>
             </div>
@@ -838,6 +1268,81 @@
                 showToast('Skopiowano: ' + cmd);
             });
         }
+
+        // ===== AI MODE SWITCHER (Claude / Codex) =====
+        let mode = localStorage.getItem('ai-mode') || 'claude';
+
+        function applyMode() {
+            document.body.dataset.mode = mode;
+
+            // Tabs
+            document.querySelectorAll('.ai-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.mode === mode);
+            });
+
+            // Launch buttons (anchors): href = mode://target
+            document.querySelectorAll('.btn-launch').forEach(btn => {
+                const targetGeneric = btn.dataset.target;
+                const targetClaude  = btn.dataset.targetClaude;
+                const targetCodex   = btn.dataset.targetCodex;
+                const target = mode === 'codex'
+                    ? (targetCodex || targetGeneric)
+                    : (targetClaude || targetGeneric);
+
+                if (target) {
+                    if (btn.tagName === 'A') {
+                        btn.href = mode + '://' + target;
+                    } else {
+                        btn.onclick = () => copyCmd(mode + ' ' + target);
+                    }
+                } else if (btn.dataset.cmd !== undefined) {
+                    // Launch button without target but with data-cmd = copy-only (YOLO, Content)
+                    const suffix = btn.dataset.cmd;
+                    btn.onclick = () => copyCmd(suffix ? (mode + ' ' + suffix) : mode);
+                }
+            });
+
+            // Copy buttons: data-cmd holds Claude/Codex-agnostic suffix (e.g. "'@cto'")
+            // data-literal kopiuje komendę dosłownie, niezależnie od trybu (np. "herdr")
+            document.querySelectorAll('.btn-copy').forEach(btn => {
+                const literal = btn.dataset.literal;
+                if (literal) {
+                    btn.onclick = () => copyCmd(literal);
+                    return;
+                }
+                const suffix = btn.dataset.cmd || '';
+                btn.onclick = () => copyCmd(suffix ? (mode + ' ' + suffix) : mode);
+            });
+
+            // Dynamic titles/descriptions per mode
+            document.querySelectorAll('[data-title-claude]').forEach(el => {
+                el.textContent = mode === 'codex' ? el.dataset.titleCodex : el.dataset.titleClaude;
+            });
+            document.querySelectorAll('[data-desc-claude]').forEach(el => {
+                el.textContent = mode === 'codex' ? el.dataset.descCodex : el.dataset.descClaude;
+            });
+
+            // Hero tag text
+            const heroTag = document.querySelector('.hero-tag');
+            if (heroTag) heroTag.textContent = mode === 'codex' ? 'Dashboard Codex CLI' : 'Dashboard Claude Code';
+
+            // Setup banner text
+            const banner = document.getElementById('setupBanner');
+            if (banner) {
+                const p1 = banner.querySelector('p:first-of-type');
+                if (p1) p1.innerHTML = mode === 'codex'
+                    ? 'Herdr 0.8.2 zainstalowany, protokół <code>codex://</code> zarejestrowany, wykrywanie stanu asystentów włączone.'
+                    : 'Herdr 0.8.2 zainstalowany, protokół <code>claude://</code> zarejestrowany, wykrywanie stanu asystentów włączone.';
+            }
+        }
+
+        function switchMode(newMode) {
+            mode = newMode;
+            localStorage.setItem('ai-mode', newMode);
+            applyMode();
+        }
+
+        applyMode();
     </script>
 </body>
 </html>

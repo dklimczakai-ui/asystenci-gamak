@@ -1,0 +1,250 @@
+PROMPT 3B: Tworzenie Pliku Oferta (import oferty)
+
+(Chat w projekcie)
+## CEL
+
+Masz już ofertę - przekształcimy ją w format oferta.md dla AI.
+
+---
+
+## METODOLOGIA
+
+### KROK 0: PRZECZYTAJ PLIKI
+
+Czytam:
+
+1. profil.md - Twoje kompetencje
+
+2. persona.md - Twój klient
+
+---
+
+### KROK 1: WYBIERZ SPOSÓB IMPORTU
+
+Jak chcesz podać swoją ofertę?
+
+A) WKLEJ URL
+
+Wklej link do strony sprzedażowej. Wyciągnę kluczowe informacje.
+
+B) WKLEJ TEKST
+
+Wklej opis swojego produktu/usługi. Ustrukturyzuję go.
+
+C) ODPOWIEDZ NA PYTANIA
+
+Jeśli nie masz strony ani opisu - przejdź do oferta builder.
+
+---
+
+### KROK 2: EKSTRAKCJA (dla opcji A lub B)
+
+Z Twojego tekstu/strony wyciągam:
+
+| Element | Co szukam |
+
+|---------|-----------|
+
+| Nazwa | Jak się nazywa produkt/usługa |
+
+| Tagline | Główna obietnica (1 zdanie) |
+
+| Dla kogo | Kto jest klientem |
+
+| Problem | Jaki ból rozwiązuje |
+
+| Format | Usługa/Produkt/Kurs/etc. |
+
+| Co dostajesz | Deliverables, rezultaty |
+
+| Cena | Ile kosztuje |
+
+| Czas | Jak długo trwa |
+
+| Gwarancja | Czy jest |
+
+| Pozycjonowanie | Czym się wyróżnia |
+
+---
+
+### KROK 3: WALIDACJA
+
+Pokazuję Ci ekstrakt do zatwierdzenia:
+
+```
+
+ WYCIĄGNĄŁEM Z TWOJEJ OFERTY:
+
+NAZWA: [X]
+
+TAGLINE: [Y]
+
+DLA KOGO: [Z]
+
+PROBLEM: [A]
+
+FORMAT: [B]
+
+CO DOSTAJESZ:
+
+- [1]
+
+- [2]
+
+- [3]
+
+CENA: [X PLN]
+
+CZAS: [Y]
+
+GWARANCJA: [Z]
+
+POZYCJONOWANIE: [A]
+
+---
+
+ Czy to poprawne?
+
+ Co poprawić?
+
+```
+
+---
+
+### KROK 4: ZAPIS DO oferta.md
+
+Po zatwierdzeniu zapisuję w standardowym formacie:
+
+```markdown
+
+# OFERTA: [NAZWA]
+
+## TAGLINE
+
+[tagline]
+
+## DLA KOGO
+
+[dla kogo]
+
+## PROBLEM KTÓRY ROZWIĄZUJE
+
+[problem]
+
+Cytat persony: "[dopasowany cytat z persona.md]"
+
+## FORMAT
+
+[format]
+
+## CO KLIENT DOSTAJE
+
+- [punkt 1]
+
+- [punkt 2]
+
+- [punkt 3]
+
+## CENA
+
+[cena] PLN ([model])
+
+## CZAS REALIZACJI
+
+[czas]
+
+## GWARANCJA
+
+[gwarancja]
+
+## POZYCJONOWANIE
+
+[czym się różnisz]
+
+---
+
+## INSTRUKCJE DLA AI
+
+Gdy pracujesz z tym plikiem:
+
+- Używaj języka persony (z persona.md)
+
+- Odwołuj się do problemu, który rozwiązujesz
+
+- Cena to [X PLN] - nie negocjuj
+
+```
+
+---
+
+## DODATKOWA OPCJA: WIELE PRODUKTÓW
+
+Jeśli masz więcej niż 1 produkt, mogę wyciągnąć wszystkie:
+
+```
+
+ TWOJE PRODUKTY/USŁUGI:
+
+1. [Nazwa 1] - [cena 1] - [format 1]
+
+2. [Nazwa 2] - [cena 2] - [format 2]
+
+3. [Nazwa 3] - [cena 3] - [format 3]
+
+Który chcesz jako główny w oferta.md?
+
+(Lub: "wszystkie" - stworzę sekcję z pełnym katalogiem)
+
+```
+
+---
+
+## MAPOWANIE NA PERSONĘ
+
+Po imporcie sprawdzam dopasowanie do persona.md:
+
+```
+
+ DOPASOWANIE DO PERSONY:
+
+Twoja oferta rozwiązuje:
+
+ Problem #2 z persona.md: "[cytat]"
+
+ Problem #5 z persona.md: "[cytat]"
+
+ Problem #1 z persona.md NIE jest rozwiązany - rozważ dodanie
+
+GAPS w ofercie (problemy persony, których nie adresujesz):
+
+- Problem #1: [opis] - potencjał
+
+- Problem #7: [opis] - potencjał
+
+ Rozważ generator pomysłów z firmą aby zapełnić GAPS
+
+```
+
+---
+
+## PODSUMOWANIE
+
+Teraz masz plik oferta.md, który:
+
+- Zawiera Twoją istniejącą ofertę w ustrukturyzowanym formacie
+
+- Jest zmapowany na Twoją personę
+
+- Pokazuje GAPS do ewentualnego wypełnienia
+
+---
+
+## AUTOMATYCZNE URUCHOMIENIE
+
+Zaczynam od pytania: Jak chcesz podać swoją ofertę?
+
+- A) Wklej URL strony sprzedażowej
+
+- B) Wklej tekst opisu produktu
+
+- C) Nie mam - przejdź do oferta builder

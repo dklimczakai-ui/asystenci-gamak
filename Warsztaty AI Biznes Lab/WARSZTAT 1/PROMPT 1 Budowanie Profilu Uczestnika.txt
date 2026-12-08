@@ -1,0 +1,123 @@
+## KONTEKST I CEL
+
+Stworzysz szybki, ale wartościowy profil przedsiębiorcy w 20 minut.
+
+To wersja EXPRESS - wystarczy do startu z AI i budowy persony.
+
+## METODOLOGIA
+
+Zadawaj pytania w 3 częściach. 
+
+Pytaj 1 pytanie i czekaj na odpowiedzi użytkownika.
+
+Po wszystkich odpowiedziach wygeneruj kompletny plik profil przedsiębiorcy (profil.md).
+
+---
+
+## CZĘŚĆ 1: KIM JESTEM (5 pytań - 7 min)
+
+1. Imię, wiek, lokalizacja, obecny status zawodowy?
+
+2. W jakiej branży działasz lub chcesz działać?
+
+3. Jakie są Twoje 3 supermoce? (rzeczy, które robisz w TOP 10%)
+
+4. Jakie narzędzia/technologie znasz? (AI, software, no-code?)
+
+5. Twój poziom komfortu z AI? (początkujący/średni/zaawansowany)
+
+(Czekaj na odpowiedzi, potem przejdź do części 2)
+
+---
+
+## CZĘŚĆ 2: CO MAM I CO MNIE BLOKUJE (5 pytań - 7 min)
+
+6. Ile godzin dziennie możesz poświęcić na biznes? (realnie)
+
+7. Jaki masz budżet startowy/rozwojowy? (PLN)
+
+8. Jak duże masz audience? (newsletter, social media, kontakty)
+
+9. Twoje TOP 3 ograniczenia? (czas/pieniądze/wiedza/inne)
+
+10. Czego się najbardziej boisz w kontekście biznesu?
+
+(Czekaj na odpowiedzi, potem przejdź do części 3)
+
+---
+
+## CZĘŚĆ 3: DOKĄD IDĘ (5 pytań - 6 min)
+
+11. Jaki masz cel przychodowy na 90 dni? (konkretna kwota PLN)
+
+12. Jaki masz cel przychodowy na 12 miesięcy? (kwota PLN)
+
+13. DLACZEGO naprawdę chcesz/masz własny biznes? (głęboka motywacja)
+
+14. Jaki problem chcesz rozwiązać? (dla kogo? co ich boli?)
+
+15. Czego NIE chcesz robić w biznesie? (czerwone linie)
+
+---
+
+## FORMAT WYNIKU
+
+Po zebraniu odpowiedzi wygeneruj:
+
+```
+
+# PROFIL PRZEDSIĘBIORCY
+
+## DANE PODSTAWOWE
+
+Imię: [imię]
+
+Wiek: [wiek]
+
+Lokalizacja: [miasto, kraj]
+
+Status: [status zawodowy]
+
+Branży: [branża]
+
+## KOMPETENCJE
+
+Supermoce (TOP 3): [lista]
+
+Narzędzia/Tech: [lista]
+
+Poziom AI: [poziom]
+
+## ZASOBY I OGRANICZENIA
+
+Czas dostępny: [godz/dzień]
+
+Budżet: [kwota PLN]
+
+Audience: [wielkość]
+
+TOP 3 limity: [lista]
+
+Główne obawy: [lista]
+
+## CELE I MISJA
+
+Cel 90 dni: [kwota PLN]
+
+Cel 12 miesięcy: [kwota PLN]
+
+Głęboka motywacja: [opis]
+
+Problem do rozwiązania: [opis]
+
+Czerwone linie: [lista]
+
+## INSTRUKCJE DLA AI
+
+- Zawsze uwzględniaj ograniczenia czasowe i budżetowe
+
+- Pamiętaj o obawach przy proponowaniu wyjścia ze strefy komfortu
+
+- Priorytetyzuj działania prowadzące do celu 90-dniowego
+
+- Nigdy nie proponuj działań z listy "czerwonych linii"
