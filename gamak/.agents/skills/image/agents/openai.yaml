@@ -1,0 +1,7 @@
+interface:
+  display_name: "Image generator"
+  short_description: "OpenAI images for GAMAK materials"
+  default_prompt: "Use $image to create one social-media graphic."
+
+policy:
+  allow_implicit_invocation: true

@@ -251,6 +251,57 @@ main {
 
 .card-note svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px; }
 
+.auth-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-panel.error {
+  border-color: rgba(239, 68, 68, 0.28);
+  background: rgba(239, 68, 68, 0.06);
+}
+
+.auth-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+
+.auth-title svg { width: 18px; height: 18px; color: var(--accent); }
+
+.auth-sub {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.auth-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.auth-row .input { margin: 0; min-width: 0; }
+
+.auth-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  margin-top: 10px;
+  user-select: none;
+}
+
+.auth-check input { accent-color: var(--accent); }
+
 .card-actions {
   display: flex;
   flex-wrap: wrap;
@@ -284,6 +335,8 @@ main {
 .badge-KLIENT { color: #22c55e; background: var(--success-soft); border: 1px solid rgba(34, 197, 94, 0.2); }
 .badge-PERSONAL { color: #c084fc; background: rgba(192, 132, 252, 0.1); border: 1px solid rgba(192, 132, 252, 0.2); }
 .badge-DEFAULT { color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border); }
+.badge-vip { color: #22c55e; background: var(--success-soft); border: 1px solid rgba(34, 197, 94, 0.25); }
+.badge-amount { color: #ef4444; background: var(--danger-soft); border: 1px solid rgba(239, 68, 68, 0.28); font-weight: 600; }
 
 .badge-tone {
   color: var(--text-muted);
@@ -653,11 +706,41 @@ main {
 </header>
 
 <main>
+  <section id="auth-panel" class="auth-panel hidden" aria-live="polite">
+    <div class="auth-title"><svg><use href="#i-alert"/></svg><span>Dostęp wymagany</span></div>
+    <div id="auth-message" class="auth-sub">Wpisz token dostępu do panelu maili.</div>
+    <div class="auth-row">
+      <input id="auth-token" class="input" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Token dostępu">
+      <button class="btn btn-primary" onclick="saveTokenAndRetry()">Połącz</button>
+    </div>
+    <label class="auth-check">
+      <input id="auth-remember" type="checkbox">
+      Zapamiętaj na tym urządzeniu
+    </label>
+  </section>
 
   <!-- TAB: INBOX -->
   <section id="tab-inbox" class="tab-content">
     <div id="inbox-list">
       <div class="loading"><span class="spinner"></span><div>Ładuję drafty…</div></div>
+    </div>
+  </section>
+
+  <!-- TAB: CLOUD CSO -->
+  <section id="tab-cloudcso" class="tab-content hidden">
+    <h2 class="section-h">Cloud CSO</h2>
+    <p class="section-sub">Zdalne decyzje sprzedaĹĽowe: TAK, POPRAW albo NIE. Bez automatycznej wysyĹ‚ki.</p>
+    <div id="cloudcso-list">
+      <div class="loading"><span class="spinner"></span><div>ĹadujÄ™ decyzjeâ€¦</div></div>
+    </div>
+  </section>
+
+  <!-- TAB: ALERTS -->
+  <section id="tab-alerts" class="tab-content hidden">
+    <h2 class="section-h">Alerty kwot</h2>
+    <p class="section-sub">Maile, ktore uruchomily powiadomienie AWS. Moga nie miec draftu, jezeli system uznal je za INFO.</p>
+    <div id="alerts-list">
+      <div class="loading"><span class="spinner"></span><div>Laduje alerty...</div></div>
     </div>
   </section>
 
@@ -732,13 +815,17 @@ main {
     <svg><use href="#i-edit"/></svg>
     Zapisz
   </div>
+  <div class="tab-btn" data-tab="cloudcso" onclick="switchTab('cloudcso')">
+    <svg><use href="#i-alert"/></svg>
+    CSO
+  </div>
   <div class="tab-btn" data-tab="history" onclick="switchTab('history')">
     <svg><use href="#i-history"/></svg>
     Historia
   </div>
-  <div class="tab-btn" data-tab="stats" onclick="switchTab('stats')">
-    <svg><use href="#i-chart"/></svg>
-    Stats
+  <div class="tab-btn" data-tab="alerts" onclick="switchTab('alerts')">
+    <svg><use href="#i-alert"/></svg>
+    Alerty
   </div>
 </nav>
 
@@ -760,9 +847,75 @@ main {
 
 <script>
 const API_BASE = 'https://jb69vusexb.execute-api.eu-central-1.amazonaws.com';
+const TOKEN_KEY = 'gamak-mail-agent-token';
 
 let currentDrafts = [];
 let amendDraftId = null;
+let currentCloudCso = [];
+
+function getAgentToken() {
+  return (sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || '').trim();
+}
+
+function hasAgentToken() {
+  return Boolean(getAgentToken());
+}
+
+function showAuthPanel(message = 'Wpisz token dostępu do panelu maili.', isError = false) {
+  const panel = document.getElementById('auth-panel');
+  panel.classList.remove('hidden');
+  panel.classList.toggle('error', isError);
+  document.getElementById('auth-message').textContent = message;
+  setStatus('Wymagany token');
+  setTimeout(() => document.getElementById('auth-token').focus(), 50);
+}
+
+function hideAuthPanel() {
+  document.getElementById('auth-panel').classList.add('hidden');
+  document.getElementById('auth-panel').classList.remove('error');
+  document.getElementById('auth-token').value = '';
+}
+
+async function saveTokenAndRetry() {
+  const input = document.getElementById('auth-token');
+  const token = input.value.trim();
+  if (!token) {
+    showAuthPanel('Token jest wymagany.', true);
+    return;
+  }
+  sessionStorage.setItem(TOKEN_KEY, token);
+  if (document.getElementById('auth-remember').checked) {
+    localStorage.setItem(TOKEN_KEY, token);
+  } else {
+    localStorage.removeItem(TOKEN_KEY);
+  }
+  hideAuthPanel();
+  await loadInbox(true);
+}
+
+function authHeaders(extra = {}) {
+  const token = getAgentToken();
+  return {
+    ...extra,
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+}
+
+async function authedFetch(url, options = {}) {
+  if (!hasAgentToken()) {
+    showAuthPanel();
+    throw new Error('Brak tokena');
+  }
+  const headers = authHeaders(options.headers || {});
+  const r = await fetch(url, { ...options, headers });
+  if (r.status === 401) {
+    sessionStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(TOKEN_KEY);
+    showAuthPanel('Token jest niepoprawny albo wygasł. Wpisz go ponownie.', true);
+    throw new Error('Brak dostępu');
+  }
+  return r;
+}
 
 function toast(msg, type = 'success') {
   const el = document.createElement('div');
@@ -783,7 +936,9 @@ function switchTab(name) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('tab-' + name).classList.remove('hidden');
   document.querySelector('.tab-btn[data-tab="' + name + '"]').classList.add('active');
+  if (name === 'cloudcso') loadCloudCso();
   if (name === 'history') loadHistory();
+  if (name === 'alerts') loadAlerts();
   if (name === 'stats') loadStats();
 }
 
@@ -791,14 +946,20 @@ async function loadInbox(manual = false) {
   const refreshBtn = document.getElementById('refresh');
   refreshBtn.classList.add('spinning');
   if (manual) setStatus('Pobieram drafty…');
+  if (!hasAgentToken()) {
+    showAuthPanel();
+    refreshBtn.classList.remove('spinning');
+    return;
+  }
   try {
-    const r = await fetch(API_BASE + '/agent/inbox');
+    const r = await authedFetch(API_BASE + '/agent/inbox');
     const data = await r.json();
     currentDrafts = data.drafts || [];
     renderInbox(currentDrafts);
     const n = currentDrafts.length;
     setStatus(n === 0 ? 'Inbox czysty' : `${n} ${n === 1 ? 'draft czeka' : (n < 5 ? 'drafty czekają' : 'draftów czeka')} na decyzję`);
   } catch (e) {
+    if (e.message === 'Brak tokena' || e.message === 'Brak dostępu') return;
     setStatus('Błąd: ' + e.message);
     toast('Błąd ładowania', 'error');
   } finally {
@@ -823,11 +984,14 @@ function renderInbox(drafts) {
     const time = new Date(d.created_at).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
     const issues = d.sanity_issues && d.sanity_issues.length;
     const replyTo = (d.reply_to || '').slice(0, 60);
+    const amountLabel = d.high_amount_value ? `KWOTA >50k · ${formatAmount(d.high_amount_value)}` : 'KWOTA >50k';
     return `
       <div class="card" id="card-${d.draft_id}">
         <div class="card-head">
           <div class="card-head-left">
             <span class="badge ${badgeClass}">${cat}</span>
+            ${d.high_amount_flag ? `<span class="badge badge-amount">${amountLabel}</span>` : ''}
+            ${d.vip_flag ? `<span class="badge badge-vip">VIP</span>` : ''}
             ${d.tone ? `<span class="badge badge-tone">${escapeHtml(d.tone)}</span>` : ''}
             ${issues ? `<span class="badge badge-issues">${issues} issues</span>` : ''}
           </div>
@@ -854,8 +1018,183 @@ function renderInbox(drafts) {
   }).join('');
 }
 
+async function loadCloudCso() {
+  const div = document.getElementById('cloudcso-list');
+  div.innerHTML = `<div class="loading"><span class="spinner"></span><div>ĹadujÄ™ decyzje Cloud CSOâ€¦</div></div>`;
+  try {
+    const r = await authedFetch(API_BASE + '/agent/cloudcso');
+    const data = await r.json();
+    currentCloudCso = data.items || [];
+    renderCloudCso(currentCloudCso);
+    setStatus(currentCloudCso.length ? `${currentCloudCso.length} decyzji Cloud CSO` : 'Cloud CSO bez aktywnych decyzji');
+  } catch (e) {
+    div.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon" style="color:#ef4444"><svg><use href="#i-alert"/></svg></div>
+        <div class="empty-title">BĹ‚Ä…d Ĺ‚adowania Cloud CSO</div>
+        <div class="empty-sub">${escapeHtml(e.message)}</div>
+      </div>`;
+  }
+}
+
+function renderCloudCso(items) {
+  const div = document.getElementById('cloudcso-list');
+  if (!items.length) {
+    div.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon"><svg><use href="#i-check"/></svg></div>
+        <div class="empty-title">Brak decyzji Cloud CSO</div>
+        <div class="empty-sub">Radar dziaĹ‚a w tle. Nowe okazje pojawiÄ… siÄ™ tutaj po analizie.</div>
+      </div>`;
+    return;
+  }
+  div.innerHTML = items.map(it => {
+    const ts = it.created_at ? timeAgo(it.created_at) : 'â€”';
+    const gate = it.harness_status || 'â€”';
+    const topic = it.topic || it.intent_class || 'Cloud CSO';
+    const question = it.owner_question_safe || 'Decyzja wĹ‚aĹ›ciciela wymagana.';
+    const risk = it.contains_customer_data || it.contains_secrets
+      ? `<div class="card-note"><svg><use href="#i-alert"/></svg><span>STOP: rekord oznaczony jako ryzykowny. Eskaluj do CTO.</span></div>`
+      : '';
+    return `
+      <div class="card" id="cloudcso-${it.decision_id}">
+        <div class="card-head">
+          <div class="card-head-left">
+            <span class="badge badge-LEAD">Cloud CSO</span>
+            <span class="badge badge-tone">${escapeHtml(gate)}</span>
+            ${it.temperature ? `<span class="badge badge-tone">${escapeHtml(it.temperature)}</span>` : ''}
+          </div>
+          <span class="card-time">${ts}</span>
+        </div>
+        <div class="card-subject">${escapeHtml(topic)}</div>
+        <div class="card-body">${escapeHtml(question)}</div>
+        ${risk}
+        <div class="card-actions">
+          ${it.draft_available ? `<button class="btn btn-ghost" onclick="cloudCsoShowDraft('${it.decision_id}')">
+            <svg><use href="#i-info"/></svg>Draft
+          </button>` : ''}
+          <button class="btn btn-primary" onclick="cloudCsoDecision('${it.decision_id}','TAK')">
+            <svg><use href="#i-check"/></svg>TAK
+          </button>
+          <button class="btn btn-accent" onclick="cloudCsoDecision('${it.decision_id}','POPRAW')">
+            <svg><use href="#i-edit"/></svg>Popraw
+          </button>
+          <button class="btn btn-danger" onclick="cloudCsoDecision('${it.decision_id}','NIE')">
+            <svg><use href="#i-x"/></svg>NIE
+          </button>
+        </div>
+        <div class="card-meta">${escapeHtml(it.status || '')} Â· ${escapeHtml(it.decision_id || '').slice(0, 18)} Â· draft len ${it.draft_reply_length || 0}</div>
+      </div>`;
+  }).join('');
+}
+
+async function loadAlerts() {
+  const div = document.getElementById('alerts-list');
+  div.innerHTML = `<div class="loading"><span class="spinner"></span><div>Laduje alerty kwot...</div></div>`;
+  try {
+    const r = await authedFetch(API_BASE + '/agent/alerts');
+    const data = await r.json();
+    const items = data.items || [];
+    renderAlerts(items);
+    setStatus(items.length ? `${items.length} alertow kwotowych` : 'Brak alertow kwotowych');
+  } catch (e) {
+    div.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon" style="color:#ef4444"><svg><use href="#i-alert"/></svg></div>
+        <div class="empty-title">Blad ladowania alertow</div>
+        <div class="empty-sub">${escapeHtml(e.message)}</div>
+      </div>`;
+  }
+}
+
+function renderAlerts(items) {
+  const div = document.getElementById('alerts-list');
+  if (!items.length) {
+    div.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon"><svg><use href="#i-check"/></svg></div>
+        <div class="empty-title">Brak alertow</div>
+        <div class="empty-sub">Tu pojawia sie maile oznaczone jako KWOTA &gt;50k.</div>
+      </div>`;
+    return;
+  }
+  div.innerHTML = items.map(it => {
+    const cat = it.category || 'MAIL';
+    const catClass = ['LEAD', 'KLIENT', 'PERSONAL'].includes(cat) ? 'badge-' + cat : 'badge-DEFAULT';
+    const amountLabel = it.high_amount_value ? `KWOTA >50k · ${formatAmount(it.high_amount_value)}` : 'KWOTA >50k';
+    const from = (it.from || '').slice(0, 90);
+    const mailbox = (it.mailbox_email || '').slice(0, 80);
+    const ref = (it.message_id || '').slice(0, 18);
+    return `
+      <div class="card">
+        <div class="card-head">
+          <div class="card-head-left">
+            <span class="badge badge-amount">${escapeHtml(amountLabel)}</span>
+            <span class="badge ${catClass}">${escapeHtml(cat)}</span>
+            ${it.status ? `<span class="badge badge-tone">${escapeHtml(it.status)}</span>` : ''}
+          </div>
+          <span class="card-time">${timeAgo(it.received_at)}</span>
+        </div>
+        ${from ? `<div class="card-to"><svg><use href="#i-user"/></svg>${escapeHtml(from)}</div>` : ''}
+        <div class="card-subject">${escapeHtml(it.subject || '(bez tematu)')}</div>
+        <div class="card-body">${escapeHtml(it.snippet || 'Brak podgladu tresci.')}</div>
+        <div class="card-note"><svg><use href="#i-info"/></svg><span>To jest mail, ktory wywolal powiadomienie AWS. Jezeli kategoria to INFO, mogl nie trafic do Inbox jako draft.</span></div>
+        <div class="card-actions">
+          ${it.gmail_url ? `<a class="btn btn-info" href="${escapeHtml(it.gmail_url)}" target="_blank" rel="noopener"><svg><use href="#i-external"/></svg>Gmail</a>` : ''}
+        </div>
+        <div class="card-meta">Message ref: ${escapeHtml(ref)} · ${escapeHtml(mailbox)}</div>
+      </div>`;
+  }).join('');
+}
+
+async function cloudCsoShowDraft(decisionId) {
+  try {
+    const r = await authedFetch(API_BASE + '/agent/cloudcso/draft?decision_id=' + encodeURIComponent(decisionId));
+    const data = await r.json();
+    if (!data.ok) {
+      toast('Draft niedostepny: ' + (data.error || 'unknown'), 'error');
+      return;
+    }
+    alert(`Cloud CSO draft v${data.draft_version || 0}\nHarness: ${data.harness_status || '-'}\n\n${data.draft || ''}`);
+  } catch (e) {
+    toast('Blad pobierania draftu: ' + e.message, 'error');
+  }
+}
+
+async function cloudCsoDecision(decisionId, decision) {
+  let comment = '';
+  if (decision === 'POPRAW') {
+    comment = prompt('Co dokĹ‚adnie poprawiÄ‡?') || '';
+    if (comment.trim().length < 3) { toast('Wpisz krĂłtkÄ… instrukcjÄ™ poprawki', 'error'); return; }
+  }
+  if (decision === 'TAK' && !confirm('ZapisaÄ‡ TAK dla Cloud CSO? To NIE wysyĹ‚a maila.')) return;
+  if (decision === 'NIE' && !confirm('OdrzuciÄ‡ decyzjÄ™ Cloud CSO bez wysyĹ‚ki?')) return;
+  try {
+    const r = await authedFetch(API_BASE + '/agent/cloudcso/action', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ decision_id: decisionId, decision, comment }),
+    });
+    const data = await r.json();
+    if (data.ok) {
+      toast(`Cloud CSO: ${decision} zapisane`, 'success');
+      await loadCloudCso();
+    } else {
+      toast('BĹ‚Ä…d: ' + (data.error || 'unknown'), 'error');
+    }
+  } catch (e) {
+    toast('BĹ‚Ä…d sieci: ' + e.message, 'error');
+  }
+}
+
 function escapeHtml(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function formatAmount(value) {
+  const n = Number(value || 0);
+  if (!Number.isFinite(n) || n <= 0) return '';
+  return new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 0 }).format(n) + ' PLN';
 }
 
 async function actionSend(draftId) {
@@ -891,22 +1230,47 @@ async function amendSubmit() {
 async function callAction(payload, successMsg) {
   setStatus('Wysyłam…');
   try {
-    const r = await fetch(API_BASE + '/agent/action', {
+    const r = await authedFetch(API_BASE + '/agent/action', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
-    const data = await r.json();
-    if (data.ok || data.statusCode === 200) {
+    const raw = await r.text();
+    let data = {};
+    try {
+      data = raw ? JSON.parse(raw) : {};
+    } catch (_) {
+      data = { error: raw ? raw.slice(0, 160) : 'unknown' };
+    }
+    if (r.ok && (data.ok || data.statusCode === 200)) {
       toast(successMsg, 'success');
       await loadInbox();
     } else {
-      toast('Błąd: ' + (data.error || 'unknown'), 'error');
-      setStatus(data.error || 'błąd');
+      const msg = friendlyActionError(data.error, r.status);
+      toast(msg, 'error');
+      setStatus(msg);
+      if (r.status === 404 || r.status === 409) await loadInbox();
     }
   } catch (e) {
     toast('Błąd sieci: ' + e.message, 'error');
   }
+}
+
+function friendlyActionError(error, status) {
+  const text = String(error || '').toLowerCase();
+  if (status === 401 || text.includes('unauthorized')) {
+    return 'Brak dostępu. Wpisz token ponownie.';
+  }
+  if (status === 409 || text.includes('draft status=')) {
+    return 'Ten draft nie jest już aktualny. Odświeżam listę.';
+  }
+  if (status === 404 || text.includes('not found') || text.includes('original mail')) {
+    return 'Nie znalazłem tego draftu albo oryginalnego maila. Odświeżam listę.';
+  }
+  if (text.includes('gmail') || text.includes('wysylki') || text.includes('wysyłki')) {
+    return 'Gmail nie przyjął wysyłki. Mail nie został wysłany.';
+  }
+  return 'Błąd akcji' + (status ? ` (${status})` : '') + ': ' + (error || 'nieznany błąd');
 }
 
 async function proposeSubmit(e) {
@@ -921,7 +1285,7 @@ async function proposeSubmit(e) {
   };
   if (!payload.content || payload.content.length < 3) { toast('Wpisz treść', 'error'); return; }
   try {
-    const r = await fetch(API_BASE + '/agent/action', {
+    const r = await authedFetch(API_BASE + '/agent/action', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -963,7 +1327,7 @@ async function loadHistory() {
   const div = document.getElementById('history-list');
   div.innerHTML = `<div class="loading"><span class="spinner"></span><div>Ładuję historię…</div></div>`;
   try {
-    const r = await fetch(API_BASE + '/agent/history');
+    const r = await authedFetch(API_BASE + '/agent/history');
     const data = await r.json();
     const items = data.items || [];
     if (!items.length) {
@@ -981,12 +1345,15 @@ async function loadHistory() {
       const replyTo = (it.reply_to || '').slice(0, 60);
       const cat = it.category_source || '';
       const catBadge = ['LEAD', 'KLIENT', 'PERSONAL'].includes(cat) ? `<span class="badge badge-${cat}">${cat}</span>` : '';
+      const amountLabel = it.high_amount_value ? `KWOTA >50k · ${formatAmount(it.high_amount_value)}` : 'KWOTA >50k';
       return `
         <div class="card">
           <div class="card-head">
             <div class="card-head-left">
               <span class="badge" style="color:${meta.color};background:${meta.bg};border:1px solid ${meta.border}">${meta.label}</span>
               ${catBadge}
+              ${it.high_amount_flag ? `<span class="badge badge-amount">${amountLabel}</span>` : ''}
+              ${it.vip_flag ? `<span class="badge badge-vip">VIP</span>` : ''}
             </div>
             <span class="card-time">${timeAgo(ts)}</span>
           </div>
@@ -1056,6 +1423,10 @@ if ('serviceWorker' in navigator) {
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeAmend();
+});
+
+document.getElementById('auth-token').addEventListener('keydown', e => {
+  if (e.key === 'Enter') saveTokenAndRetry();
 });
 
 loadInbox();

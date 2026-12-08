@@ -1,0 +1,13 @@
+{
+  "source": ["aws.cloudwatch"],
+  "detail-type": ["CloudWatch Alarm State Change"],
+  "detail": {
+    "alarmName": [
+      "notification-ingest-signal-errors",
+      "notification-ingest-signal-high-invocations",
+      "deep-research-runner-errors",
+      "notification-dynamodb-throttles",
+      "notification-eventbridge-failed-invocations"
+    ]
+  }
+}

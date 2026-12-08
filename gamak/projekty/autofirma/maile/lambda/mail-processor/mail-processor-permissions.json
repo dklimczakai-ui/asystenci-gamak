@@ -62,6 +62,18 @@
             "Effect": "Allow",
             "Action": "lambda:InvokeFunction",
             "Resource": "arn:aws:lambda:eu-central-1:098456445101:function:mail-drafter"
+        },
+        {
+            "Sid": "PublishHighAmountAlert",
+            "Effect": "Allow",
+            "Action": "sns:Publish",
+            "Resource": "arn:aws:sns:eu-central-1:098456445101:gamak-mail-alerts"
+        },
+        {
+            "Sid": "PublishNotificationHubSignals",
+            "Effect": "Allow",
+            "Action": "events:PutEvents",
+            "Resource": "arn:aws:events:eu-central-1:098456445101:event-bus/autofirma-notification-hub-prod"
         }
     ]
 }

@@ -1,0 +1,6 @@
+[
+  {
+    "Id": "notification-ingest-signal",
+    "Arn": "arn:aws:lambda:eu-central-1:098456445101:function:notification-ingest-signal"
+  }
+]

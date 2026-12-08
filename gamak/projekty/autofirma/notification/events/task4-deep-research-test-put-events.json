@@ -1,0 +1,26 @@
+[
+  {
+    "EventBusName": "autofirma-notification-hub-prod",
+    "Source": "autofirma.deep_research",
+    "DetailType": "notification.signal.received",
+    "Detail": "{\"source_system\":\"DEEP_RESEARCH\",\"source_type\":\"sales_opportunity_test\",\"title\":\"Deep Research test: monitoring BZP/UZP pod Padel Raze\",\"summary\":\"Testowy sygnal bez realnego wywolania Gemini/Grok. Research powinien raz dziennie szukac nowych szans sprzedazowych dla kortow padel, nawierzchni i infrastruktury sportowej JST.\",\"raw_payload_ref\":\"plan://deep-research/gamak-sales-opportunities\",\"priority\":78,\"category\":\"ACTION\",\"suggested_action\":\"Po dostarczeniu sekretu Gemini albo Grok uruchomic realny research dla zapytan: nowe przetargi, JST, padel, nawierzchnie sportowe, lodowiska.\",\"owner\":\"CSO/PM\",\"status\":\"NEW\",\"created_at\":\"2026-05-18T12:10:00Z\",\"dedup_key\":\"DEEP_RESEARCH#sales_opportunity_test#2026-05-18\",\"test\":true}"
+  },
+  {
+    "EventBusName": "autofirma-notification-hub-prod",
+    "Source": "autofirma.deep_research",
+    "DetailType": "notification.signal.received",
+    "Detail": "{\"source_system\":\"DEEP_RESEARCH\",\"source_type\":\"content_idea_test\",\"title\":\"Deep Research test: tematy LinkedIn dla infrastruktury sportowej\",\"summary\":\"Testowy sygnal bez realnego wywolania Gemini/Grok. Research moze codziennie proponowac tematy contentu dla GAMAK, Padel Raze, NS Pro i Sport Ice na bazie zmian w branzy i pytan JST.\",\"raw_payload_ref\":\"plan://deep-research/content-linkedin-jst\",\"priority\":45,\"category\":\"INFO\",\"suggested_action\":\"CMO ma wybrac 1 temat tygodniowo do publikacji, po wlaczeniu realnego API.\",\"owner\":\"CMO\",\"status\":\"NEW\",\"created_at\":\"2026-05-18T12:11:00Z\",\"dedup_key\":\"DEEP_RESEARCH#content_idea_test#2026-05-18\",\"test\":true}"
+  },
+  {
+    "EventBusName": "autofirma-notification-hub-prod",
+    "Source": "autofirma.deep_research",
+    "DetailType": "notification.signal.received",
+    "Detail": "{\"source_system\":\"DEEP_RESEARCH\",\"source_type\":\"owner_decision_test\",\"title\":\"Deep Research test: brak sekretu Gemini/Grok blokuje realny research\",\"summary\":\"Testowy sygnal techniczny. W AWS Secrets Manager nie znaleziono sekretu dla Gemini ani Grok, wiec realny cloud research nie zostal uruchomiony.\",\"raw_payload_ref\":\"aws://secretsmanager/eu-central-1/missing/autofirma-deep-research-gemini-api-key\",\"priority\":82,\"category\":\"ACTION\",\"suggested_action\":\"Wlasciciel musi wybrac Gemini albo Grok i zatwierdzic utworzenie sekretu w AWS Secrets Manager bez ujawniania wartosci w repo.\",\"owner\":\"CTO/Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-18T12:12:00Z\",\"dedup_key\":\"DEEP_RESEARCH#missing_secret#2026-05-18\",\"test\":true}"
+  },
+  {
+    "EventBusName": "autofirma-notification-hub-prod",
+    "Source": "autofirma.deep_research",
+    "DetailType": "notification.signal.received",
+    "Detail": "{\"source_system\":\"DEEP_RESEARCH\",\"source_type\":\"lead_magnet_test\",\"title\":\"Deep Research test: lead magnet dla JST\",\"summary\":\"Testowy sygnal bez realnego wywolania Gemini/Grok. Research moze szukac pomyslow na lead magnety dla koordynatorow sportu i JST, np. checklisty kosztow, dotacji i ryzyk realizacji obiektow.\",\"raw_payload_ref\":\"plan://deep-research/lead-magnet-jst\",\"priority\":58,\"category\":\"INFO\",\"suggested_action\":\"Po wlaczeniu realnego API wybrac 1 lead magnet i przekazac do CMO/CSO do walidacji.\",\"owner\":\"CMO/CSO\",\"status\":\"NEW\",\"created_at\":\"2026-05-18T12:13:00Z\",\"dedup_key\":\"DEEP_RESEARCH#lead_magnet_test#2026-05-18\",\"test\":true}"
+  }
+]

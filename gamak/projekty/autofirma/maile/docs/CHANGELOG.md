@@ -1,6 +1,208 @@
 # CHANGELOG: autofirma-maile
 
+## [2026-05-20] - Notification Hub: MAIL system notifications safe sample
+
+- Wykonano bezpieczny test 20 syntetycznych maili-systemowych dla Notification Hub.
+- Test nie czytal Gmail, nie uzywal sekretow, nie zmienial labeli i nie archiwizowal zadnych wiadomosci.
+- Do EventBridge `autofirma-notification-hub-prod` trafilo 20 eventow `MAIL/*` z `test=true`; obie paczki mialy `FailedEntryCount=0`.
+- DynamoDB `notification-signals` potwierdzilo 20 rekordow `MAIL safe sample:*`.
+- Wynik klasyfikacji: `NOTIFICATION=10`, `TRANSACTIONAL=3`, `NOISE=2`, `UNKNOWN=2`, `HUMAN_MESSAGE=3`.
+- Nastepny krok: dry-run na realnych metadanych MAIL bez body, labeli i archive.
+
+## [2026-05-19] - Local hardening: Pub/Sub JWT gate for mail-notify-receiver
+
+- Przygotowano lokalny security upgrade dla `mail-notify-receiver`: opcjonalna walidacja Google Pub/Sub OIDC JWT przed przyjęciem `POST /email/notify`.
+- Dodano tryby `JWT_VALIDATION_MODE`: `off` (domyślnie), `warn`, `required`.
+- Dodano konfigurację `JWT_EXPECTED_AUDIENCE` i opcjonalnie `JWT_EXPECTED_EMAIL`.
+- Dodano `lambda/mail-notify-receiver/requirements.txt` z `google-auth>=2.0,<3.0`, wymagane do trybów `warn/required`.
+- Dodano lokalny mock-test `lambda/mail-notify-receiver/test_jwt_gate.py`.
+- Przy okazji usunięto PII z success loga receivera: nie logujemy już `emailAddress`, tylko `gmail_event=yes`.
+- Testy lokalne: `py_compile` OK, `test_jwt_gate.py` OK:
+  - `off` przepuszcza brak Authorization,
+  - `required` odrzuca brak Bearer tokena (`401`),
+  - `required` przepuszcza poprawny mock,
+  - `warn` loguje problem, ale nie zrywa requestu.
+- Status: lokalny patch, bez deployu produkcyjnego. Deploy wymaga osobnego TAK Daniela, package z `google-auth`, ustawienia env i post-deploy check.
+
+## [2026-05-14] - Local fix: HIGH_AMOUNT never auto-archive guard
+
+- Kontrola metadanych MAILE wykryla 1 rekord `HIGH_AMOUNT` ze statusem `AUTO_ARCHIVED`.
+- Lokalnie poprawiono `mail-processor` do wersji `hybrid_v0.14`: auto-archive wymaga teraz `not vip_flag` oraz `not ha_flag`.
+- Efekt oczekiwany: mail z flaga `KWOTA >50k` nigdy nie znika automatycznie z INBOX/PWA tylko dlatego, ze kategoria wyszla jako `INFO`.
+- Status: lokalny patch, bez deployu produkcyjnego.
+
+## [2026-05-13] - Fix petli alertow AWS KWOTA >50k
+
+- Diagnoza po screenie z telefonu: zakladka `Alerty` pokazywala techniczne maile `AWS Notifications`, bo same powiadomienia SNS zawieraly tekst `200 000 PLN` i byly ponownie flagowane jako `KWOTA >50k`.
+- `mail-agent-api` filtruje z `/agent/alerts` systemowe maile AWS/SNS (`sns.amazonaws.com`, `AWS Notifications`, temat `MAILE: KWOTA`).
+- `mail-processor` nie nadaje juz `high_amount_flag` wlasnym alertom AWS/SNS, zeby nie powstawala petla alert -> mail -> alert.
+- Deploy produkcyjny wykonany:
+  - `mail-agent-api` CodeSha256 `3DFrLocdhqwHgrDmJi4yy25E6dmEUNlJiqM86pUF134=`,
+  - `mail-processor` CodeSha256 `8vz3gcpDUUU1HuqWGjn1eDHVFISvE1d966eH4S1P8JY=`.
+- Test produkcyjny: `/agent/alerts?limit=10` z tokenem zwraca `200` i `visible_alerts=0`, czyli AWS Notifications nie sa juz pokazywane jako maile zrodlowe.
+
+## [2026-05-13] - Zakladka Alerty kwot w PWA
+
+- Dodano `GET /agent/alerts` w `mail-agent-api`: pokazuje maile z `high_amount_flag`, takze te bez draftu odpowiedzi.
+- PWA ma nowa zakladke `Alerty`, gdzie widac mail, ktory uruchomil powiadomienie AWS: kwote, kategorie, status, nadawce, temat, podglad i `Message ref`.
+- Zakladka tlumaczy roznice: alert moze byc z maila `INFO`, ktory nie trafia do Inbox jako draft.
+- Service Worker podbity do `maile-2026-v9`.
+- API Gateway route `GET /agent/alerts`: RouteId `dhyo2fa`.
+- IAM: rola `mail-agent-api-role`, policy `agent-api-permissions`, dodano tylko `dynamodb:Scan` na tabeli `mail-emails`.
+- Deploy produkcyjny wykonany:
+  - `mail-agent-api` CodeSha256 `Rfzp0yIw9vqVhm6sELxBtoJdFAJMwNiVLeLnfsr0lNs=`,
+  - PWA upload do S3 + CloudFront invalidation `IBUZG8SK4P6BOU5XUM0SJYQAK2`.
+- Test produkcyjny: `/agent/alerts` bez tokenu `401`, z tokenem `200`, zwrocone alerty `INFO/AUTO_ARCHIVED` z kwota 200 000 PLN.
+
+## [2026-05-12] - Fix bledu wysylki z PWA i lookup flag maila
+
+- Naprawiono `mail-agent-api`: odczyt flag `vip/high_amount` dla maili uzywa teraz `query` po `message_id`, zgodnie ze schema tabeli `mail-emails`.
+- Usunieto spamujacy blad CloudWatch `email flags lookup failed ... provided key element does not match the schema`.
+- Dodano bezpieczne logi start/success dla `action_send` bez tresci maila, adresow i sekretow.
+- Backend nie zwraca juz surowego bledu Gmail API do PWA; draft zostaje w `PENDING`, jezeli Gmail odrzuci wysylke.
+- PWA pokazuje czytelne komunikaty dla bledow `401`, `404`, `409` i bledu Gmail oraz odswieza liste po nieaktualnym drafcie.
+- Service Worker podbity do `maile-2026-v8`.
+- Deploy produkcyjny wykonany:
+  - `mail-agent-api` CodeSha256 `gVjRyDkiwvp2dJrYNtmB8/v113tnxkbeUcywut4C1j8=`,
+  - PWA upload do S3 + CloudFront invalidation `I84IUHOQWV5F4ERW0ZTDWKVLV`.
+
+## [2026-05-12] - Cloud CSO POPRAW loop przygotowany
+
+- Rozszerzono `mail-agent-api` o planowany endpoint `GET /agent/cloudcso/draft`.
+- Rozszerzono `POST /agent/cloudcso/action`: decyzja `POPRAW` ma przepisywac aktualny draft, uruchamiac Agent Harness Quality Gate i zwracac nowa wersje do kolejki wlasciciela.
+- MAILE PWA w zakladce `CSO` pokazuje przycisk `Draft` dla rekordow Cloud CSO z prywatnym artefaktem S3.
+- Granica bez zmian: brak automatycznej wysylki, brak archiwizacji, brak zmian w CRM.
+- Deploy produkcyjny wykonany:
+  - `mail-agent-api` CodeSha256 `66iYXbGrB8D1R3f+XWkm5E2ISmW/3QpYwfUlFbo7yaY=`,
+  - route API Gateway `GET /agent/cloudcso/draft`, RouteId `x00fm2h`,
+  - PWA upload do S3 + CloudFront invalidation `I9OGOP6SBBZ46IP4KJQWAQ42C5`.
+
+## [2026-05-11] - Cloud CSO remote decision channel
+
+- Rozszerzono istniejące MAILE PWA o zakładkę `CSO` dla zdalnych decyzji Cloud CSO.
+- Dodano routes API Gateway do istniejącego `mail-agent-api`: `GET /agent/cloudcso`, `POST /agent/cloudcso/action`.
+- `mail-agent-api` czyta i aktualizuje tylko DDB `cloudcso-decisions`, przez scoped IAM policy `cloudcso-decisions-access`.
+- PWA zapisuje decyzje `TAK`, `POPRAW`, `NIE`; `TAK` nie wykonuje wysyłki.
+- API zwraca tylko bezpieczne metadane decyzji, bez pełnych maili, bez pełnych draftów i bez sekretów.
+- Deploy Lambda `mail-agent-api`: CodeSha256 `IzVfjz3ZLFE7yTzYrq0Fxp+Ayc6w6ZbWV01bpUdjRqk=`.
+- Deploy PWA S3 + CloudFront invalidation `I6HPTH47Z4N8PIGEQT7LJ7J9KX`.
+- Testy produkcji: `/agent/cloudcso` bez tokenu `401`, z tokenem `200`; PWA publiczne zwraca `200` i `text/html; charset=utf-8`.
+
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) lite.
+
+---
+
+## [2026-05-12] — PWA auth UX fix po błędzie na telefonie (CTO YOLO)
+
+Daniel zgłosił screeny z telefonu: PWA pokazywała systemowy prompt `Token dostępu do panelu maili`, a potem toast `Brak dostępu. Wpisz token ponownie.`.
+
+**Diagnoza:**
+- API działa poprawnie: `/agent/inbox` bez tokenu zwraca `401`.
+- API z poprawnym tokenem z Secrets Manager zwraca `200` i listę draftów.
+- Problem nie był awarią backendu, tylko UX PWA: brak/pusty/błędny token wyglądał jak błąd aplikacji, a po `401` ekran mógł sugerować „Inbox czysty”.
+
+**Fix:**
+- Usunięty natywny `prompt()` dla tokena.
+- Dodany normalny panel `Dostęp wymagany` w UI.
+- Dodane pole tokena, przycisk `Połącz`, obsługa Enter i opcja `Zapamiętaj na tym urządzeniu`.
+- Po `401` PWA czyści token i pokazuje panel z komunikatem `Token jest niepoprawny albo wygasł`.
+- PWA nie renderuje już fałszywego pustego inboxa po błędzie autoryzacji.
+- Service Worker podbity do `maile-2026-v7`.
+
+**Deploy:**
+- Upload `pwa/index.html` i `pwa/sw.js` do S3.
+- CloudFront invalidation `IA2YX21RO7WBTCF0DYS1VG83FO`, status `Completed`.
+- Publiczny test: `/` zwraca `200`, `Content-Type: text/html; charset=utf-8`; publiczny `index.html` zawiera `auth-panel`, a publiczny `sw.js` zawiera `maile-2026-v7`.
+
+---
+
+## [2026-05-11] — PWA auth deploy + raport po transkrypcie szkolenia (CTO YOLO)
+
+Daniel: "zapamiętaj tymczasem tu transkrypt ze szkolenia, sprawdź czy mamy wszystko zgodnie z planem" + "lec po kolei /yolo".
+
+### Zgodność z planem szkolenia
+
+Sprawdzony transkrypt: `C:\Users\klimc\Desktop\2026-04-27 Sesja #2 AI Email Operations Center (Voice).md`.
+
+Wniosek: system mailingowy jest zgodny z kierunkiem szkolenia w ok. 80-85%. Mamy cloud pipeline, klasyfikację, drafty, feedback, PWA, DynamoDB i kontrolę bezpieczeństwa. Największe odchylenie: lokalne @mail v0.1 zostało świadomie pominięte, bo system poszedł szybciej w cloud/PWA.
+
+### Deploy PWA auth
+
+- Upload `pwa/index.html` do S3 `gamak-mail-pwa-098456445101-eu-central-1`.
+- Upload `pwa/sw.js` z cache `maile-2026-v4`.
+- CloudFront invalidation: `IAG33OWQ84DT7G747M7C6YEXFP`, status `Completed`.
+- Publiczny PWA potwierdzony na `https://d1bdg0m4gbjeu1.cloudfront.net/`.
+- Publiczny `index.html` zawiera token flow (`TOKEN_KEY`, ekran tokenu, `authedFetch` dla `/agent/inbox`, `/agent/action`, `/agent/history`).
+- Test API bez tokenu: `/agent/inbox` zwraca `401`, czyli `/agent/*` jest zamknięte.
+
+### SYSTEM_MAP
+
+Zaktualizowany `docs/SYSTEM_MAP.md`:
+- data dokumentu: 2026-05-11,
+- PWA CloudFront jako realny panel,
+- `/agent/inbox` + `/agent/history` z Bearer auth,
+- `mail-draft-janitor` i 9 Lambd,
+- curl recipes dla PowerShell z lokalnym `$env:MAIL_AGENT_TOKEN`,
+- opis, że token jest w Secrets Manager i nie trafia do docs/chatu,
+- manual touchpoint dla `scripts/apply_proposed_actions.py`.
+
+### Raport post-hoc DynamoDB bez PII
+
+Odczytane tylko pola statusowe, bez tematów, treści i nadawców.
+
+**`mail-emails`:**
+- 930 maili łącznie, 316 w ostatnich 7 dniach.
+- Kategorie łącznie: KLIENT 385, INFO 294, NEWSLETTER 159, TRANSACTIONAL 49, LEAD 34, PERSONAL 9.
+- Statusy łącznie: CLASSIFIED 466, AUTO_ARCHIVED 455, REPLIED 9.
+- Ostatnie 7 dni: KLIENT 149, INFO 102, NEWSLETTER 42, TRANSACTIONAL 15, LEAD 6, PERSONAL 2.
+- Auto-archive: 455 łącznie, 154 w ostatnich 7 dniach.
+- VIP flag: 20. HIGH_AMOUNT flag: 3.
+
+**`mail-drafts`:**
+- 42 drafty łącznie, 42 w ostatnich 7 dniach.
+- Statusy: AMENDED 15, PENDING 12, REJECTED 10, CANCELLED_USER_REPLIED 3, SENT 2.
+- Tokeny: 1 205 068 input, 11 427 output, średnio 28 692 input i 272 output na draft z metryką.
+
+**`mail-feedback`:**
+- 76 decyzji łącznie, 28 w ostatnich 7 dniach.
+- Typy: DRAFT_REJECTED 39, DRAFT_REWRITE 27, DRAFT_ACCEPTED 10.
+- Ostatnie 7 dni: DRAFT_REWRITE 15, DRAFT_REJECTED 11, DRAFT_ACCEPTED 2.
+
+Pending proposed-actions w S3: 0 widocznych pod `proposed-actions/`.
+
+### Otwarte po tej sesji
+
+- 4. skrzynka `d.klimczak.ai` opcjonalna, nadal niepodpięta.
+- HIGH_AMOUNT ma flagę w DDB i badge w PWA. Alert SNS domknięty w follow-up poniżej.
+- CLOUDCSO jest opisany w mapie, ale workflow sprzedażowy z leadów mailowych nie jest jeszcze domknięty.
+
+### Follow-up YOLO: skrypt metryk + badge VIP/KWOTA
+
+Dodane po decyzji "ok to jedziemy /yolo":
+
+- Nowy skrypt `scripts/mail_metrics_report.py`.
+- Komenda: `python projekty/autofirma/maile/scripts/mail_metrics_report.py --days 7`.
+- Skrypt czyta tylko pola statusowe z DynamoDB. Nie pobiera tematów, treści, nadawców ani odbiorców.
+- Weryfikacja 2026-05-11: raport zwrócił 930 maili, 42 drafty, 76 decyzji feedbacku, accepted rate 13.2%.
+- `mail-agent-api` dociąga z `mail-emails` tylko flagi `vip_flag`, `high_amount_flag`, `high_amount_value` dla `/agent/inbox` i `/agent/history`.
+- PWA pokazuje badge `VIP` i `KWOTA >50k` na draftach i w historii.
+- Service Worker podbity do `maile-2026-v5`.
+- Deploy Lambda `mail-agent-api`: CodeSha256 `6Qoqs4EMGHJWvzZtDhCsxz8f27LKhqBLslnvep3s214=`, LastModified `2026-05-11T18:55:42.000+0000`.
+- Deploy PWA S3 + CloudFront invalidation `IBPEVFNVU4SVU9DXYQIV7SGLHG`, status `Completed`.
+- Testy produkcji: `/agent/inbox` bez tokenu `401`, z tokenem `200`, count `12`, pola flag obecne w response.
+
+### Follow-up YOLO: SNS alert dla HIGH_AMOUNT
+
+Domknięta ostatnia luka techniczna z listy mailowej:
+
+- `mail-processor` podbity do `hybrid_v0.13`.
+- Dodany `publish_high_amount_alert()` — publikuje SNS tylko dla nowych wykryć `HIGH_AMOUNT`.
+- Alert idzie na istniejący topic `gamak-mail-alerts`.
+- Alert nie zawiera tematu, nadawcy, odbiorcy ani treści maila. Zawiera tylko przybliżoną kwotę, kategorię, bezpieczny typ skrzynki i krótki `message_id` ref.
+- Rola `mail-processor-role` dostała minimalne uprawnienie `sns:Publish` tylko do `arn:aws:sns:eu-central-1:098456445101:gamak-mail-alerts`.
+- Deploy Lambda `mail-processor`: CodeSha256 `vG6M9AFJ9YNOP9vqZd1S3m45YAfil1c4QloijoafbWY=`, LastModified `2026-05-11T19:30:50.000+0000`.
+- Weryfikacja runtime: `aws lambda invoke` z `{"count":1}` zwrócił `StatusCode=200`, `FunctionError=null`, `classifier_version=hybrid_v0.13`.
+- Stare 3 historyczne flagi HIGH_AMOUNT nie są wysyłane ponownie, żeby nie spamować alertami post factum.
 
 ---
 

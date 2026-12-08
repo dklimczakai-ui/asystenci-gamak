@@ -1,0 +1,8 @@
+{
+    ":s":  {
+               "S":  "NOTIFICATION"
+           },
+    ":t":  {
+               "S":  "review_missed"
+           }
+}

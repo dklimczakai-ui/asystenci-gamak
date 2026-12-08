@@ -1,0 +1,6 @@
+[
+  {
+    "Id": "cloudwatch-notification-adapter",
+    "Arn": "arn:aws:lambda:eu-central-1:098456445101:function:cloudwatch-notification-adapter"
+  }
+]

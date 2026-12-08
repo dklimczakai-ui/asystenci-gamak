@@ -47,7 +47,14 @@ AUTO_DRAFT_CATEGORIES = set(os.environ.get("AUTO_DRAFT_CATEGORIES", "LEAD,KLIENT
 DRAFTER_FUNCTION = os.environ.get("DRAFTER_FUNCTION", "mail-drafter")
 # v0.11: read-only mailboxes — skipuj SQS push z tych skrzynek (defensywne; biuro.gamak)
 READONLY_MAILBOXES = set(s.strip() for s in os.environ.get("READONLY_MAILBOXES", "").split(",") if s.strip())
-CLASSIFIER_VERSION = "hybrid_v0.12"  # +VIP whitelist (R-1) + HIGH_AMOUNT regex (2026-05-05)
+CLASSIFIER_VERSION = "hybrid_v0.14"  # +HIGH_AMOUNT never auto-archive guard (2026-05-14)
+SNS_ALERT_TOPIC_ARN = os.environ.get(
+    "SNS_ALERT_TOPIC_ARN",
+    "arn:aws:sns:eu-central-1:098456445101:gamak-mail-alerts",
+)
+HIGH_AMOUNT_ALERTS = os.environ.get("HIGH_AMOUNT_ALERTS", "on").lower() == "on"
+NOTIFICATION_EVENTS_ENABLED = os.environ.get("NOTIFICATION_EVENTS_ENABLED", "on").lower() == "on"
+NOTIFICATION_EVENT_BUS = os.environ.get("NOTIFICATION_EVENT_BUS", "autofirma-notification-hub-prod")
 
 # v0.12: VIP whitelist — kontakty których maile NIGDY nie idą do auto-archive.
 # Format env var: comma-separated lowercase emails. Patrz `gamak/dane/mail_routing.md`.
@@ -57,6 +64,7 @@ VIP_WHITELIST = set(
     if s.strip()
 )
 HIGH_AMOUNT_THRESHOLD = int(os.environ.get("HIGH_AMOUNT_THRESHOLD", "50000"))
+_events_client = None
 
 # Multi-mailbox: env var MAILBOXES = JSON list [{"email":"...","secret":"..."}, ...]
 # Resolve email -> secret_name dla SQS-triggered invoke (push z konkretnej skrzynki)
@@ -158,6 +166,16 @@ def is_vip(from_email: str) -> bool:
     return (from_email or "").lower() in VIP_WHITELIST
 
 
+def is_system_alert_email(from_raw: str, from_email: str, subject: str) -> bool:
+    from_text = f"{from_raw or ''} {from_email or ''}".lower()
+    subject_lower = (subject or "").lower()
+    return (
+        "sns.amazonaws.com" in from_text
+        or "aws notifications" in from_text
+        or subject_lower.startswith("maile: kwota")
+    )
+
+
 # v0.12: HIGH_AMOUNT regex — kwoty PLN/EUR/USD w body
 # Łapie: "50 000 zł", "150.000 PLN", "75 tys", "120k EUR", "85000 brutto", "8000 zł"
 # Pattern: liczba (z opt. separatorami tysięcy) + unit (zł/PLN/EUR/USD/tys/k/etc)
@@ -188,6 +206,86 @@ def extract_high_amount(text: str) -> tuple[bool, int]:
         if value > max_amount:
             max_amount = value
     return (max_amount >= HIGH_AMOUNT_THRESHOLD, max_amount)
+
+
+def publish_high_amount_alert(message_id: str, mailbox: str, category: str, amount_pln: int) -> bool:
+    """Publikuje alert bez PII: zero tematu, nadawcy, odbiorcy i treści maila."""
+    if not HIGH_AMOUNT_ALERTS or not SNS_ALERT_TOPIC_ARN:
+        return False
+    safe_mid = (message_id or "")[:12]
+    safe_mailbox = "biuro/gamak" if "biuro" in (mailbox or "").lower() else "operacyjna"
+    body = (
+        "MAILE: wykryto mail z kwotą powyżej progu.\n\n"
+        f"Kwota wykryta: ok. {amount_pln:,} PLN\n".replace(",", " ")
+        + f"Kategoria: {category}\n"
+        + f"Skrzynka: {safe_mailbox}\n"
+        + f"Message ref: {safe_mid}\n\n"
+        + "Wejdź do PWA MAILE i sprawdź draft oznaczony badge `KWOTA >50k`.\n"
+        + "Ten alert celowo nie zawiera tematu, nadawcy ani treści maila."
+    )
+    try:
+        boto3.client("sns", region_name=REGION).publish(
+            TopicArn=SNS_ALERT_TOPIC_ARN,
+            Subject="MAILE: KWOTA >50k",
+            Message=body,
+        )
+        return True
+    except Exception as e:
+        logger.warning(f"HIGH_AMOUNT SNS publish failed message_id={safe_mid}: {e}")
+        return False
+
+
+def events_client():
+    global _events_client
+    if _events_client is None:
+        _events_client = boto3.client("events", region_name=REGION)
+    return _events_client
+
+
+def publish_notification_signal(
+    message_id: str,
+    source_type: str,
+    title: str,
+    summary: str,
+    priority: int,
+    category: str,
+    suggested_action: str,
+) -> bool:
+    """Publikuje do Notification Hub tylko bezpieczne metadane, bez tematu i tresci maila."""
+    if not NOTIFICATION_EVENTS_ENABLED or not NOTIFICATION_EVENT_BUS:
+        return False
+    safe_mid = (message_id or "")[:32]
+    now = datetime.now(timezone.utc).isoformat()
+    detail = {
+        "source_system": "MAIL",
+        "source_type": source_type,
+        "title": title,
+        "summary": summary,
+        "raw_payload_ref": f"ddb://mail-emails/{safe_mid}",
+        "priority": priority,
+        "category": category,
+        "suggested_action": suggested_action,
+        "owner": "Daniel",
+        "status": "NEW",
+        "created_at": now,
+        "dedup_key": f"MAIL#{source_type}#{safe_mid}",
+        "test": False,
+    }
+    try:
+        response = events_client().put_events(Entries=[{
+            "EventBusName": NOTIFICATION_EVENT_BUS,
+            "Source": "autofirma.mail",
+            "DetailType": "notification.signal.received",
+            "Detail": json.dumps(detail, ensure_ascii=False),
+        }])
+        failed = response.get("FailedEntryCount", 0)
+        if failed:
+            logger.warning(f"Notification signal failed source_type={source_type} failed={failed}")
+            return False
+        return True
+    except Exception as e:
+        logger.warning(f"Notification signal publish failed source_type={source_type}: {e}")
+        return False
 
 
 def classify_rules(from_email: str, subject: str, contacts_table) -> tuple[str, float, str]:
@@ -529,7 +627,10 @@ def lambda_handler(event, context):
                 item["vip_flag"] = vip_flag
 
                 # v0.12: HIGH_AMOUNT detection (kwota >= threshold w snippet/subject)
-                ha_flag, ha_value = extract_high_amount(f"{subject} {snippet}")
+                # Wlasne alerty AWS/SNS zawieraja kwote w tresci i nie moga tworzyc petli.
+                ha_flag, ha_value = (False, 0)
+                if not is_system_alert_email(from_raw, from_email, subject):
+                    ha_flag, ha_value = extract_high_amount(f"{subject} {snippet}")
                 if ha_flag:
                     item["high_amount_flag"] = True
                     item["high_amount_value"] = ha_value
@@ -541,7 +642,8 @@ def lambda_handler(event, context):
                 if (AUTONOMOUS_MODE
                         and category in AUTO_ARCHIVE_CATEGORIES
                         and confidence >= AUTO_ARCHIVE_THRESHOLD
-                        and not vip_flag):
+                        and not vip_flag
+                        and not ha_flag):
                     try:
                         service.users().messages().modify(
                             userId="me", id=msg_id, body={"removeLabelIds": ["INBOX"]}
@@ -553,6 +655,38 @@ def lambda_handler(event, context):
                         logger.warning(f"Auto-archive failed for {msg_id}: {e}")
 
                 emails_table.put_item(Item=item)
+
+                high_amount_alert_sent = False
+                notification_events_sent = 0
+                if ha_flag:
+                    high_amount_alert_sent = publish_high_amount_alert(
+                        msg_id,
+                        mailbox,
+                        category,
+                        ha_value,
+                    )
+                    if publish_notification_signal(
+                        msg_id,
+                        "high_amount_guard",
+                        "MAIL: wysoka kwota wymaga review",
+                        "Mail zawiera kwote powyzej progu bezpieczenstwa. Hub nie zapisuje tematu, nadawcy ani tresci.",
+                        95,
+                        "URGENT",
+                        "Otworz MAILE PWA i sprawdz wiadomosc oznaczona badge KWOTA >50k.",
+                    ):
+                        notification_events_sent += 1
+
+                if vip_flag:
+                    if publish_notification_signal(
+                        msg_id,
+                        "vip_message",
+                        "MAIL: wiadomosc od kontaktu VIP",
+                        "Nowa wiadomosc pochodzi z listy VIP. Hub zapisuje tylko referencje do rekordu maila.",
+                        85,
+                        "ACTION",
+                        "Otworz MAILE PWA i zdecyduj, czy potrzebna jest szybka odpowiedz.",
+                    ):
+                        notification_events_sent += 1
 
                 # v0.9: AUTO-INVOKE DRAFTER dla LEAD/KLIENT/PERSONAL
                 # Asynchronous (Event invocation), fire-and-forget — Drafter generuje
@@ -570,6 +704,17 @@ def lambda_handler(event, context):
                         drafter_invoked = True
                     except Exception as e:
                         logger.warning(f"Drafter async invoke failed for {msg_id}: {e}")
+                if drafter_invoked:
+                    if publish_notification_signal(
+                        msg_id,
+                        "draft_candidate",
+                        "MAIL: draft odpowiedzi gotowy do review",
+                        "Mail zostal zakwalifikowany do odpowiedzi. Hub nie zapisuje tresci ani danych prywatnych.",
+                        75 if category in ("LEAD", "KLIENT") else 65,
+                        "ACTION",
+                        "Sprawdz draft w MAILE PWA i wyslij dopiero po jawnej zgodzie wlasciciela.",
+                    ):
+                        notification_events_sent += 1
 
                 saved.append({
                     "message_id": msg_id,
@@ -582,6 +727,8 @@ def lambda_handler(event, context):
                     "ai_used": ai_used,
                     "auto_archived": auto_archived,
                     "drafter_invoked": drafter_invoked,
+                    "high_amount_alert_sent": high_amount_alert_sent,
+                    "notification_events_sent": notification_events_sent,
                 })
             except ClientError as e:
                 logger.error(f"DDB error for {msg_id}: {e}")

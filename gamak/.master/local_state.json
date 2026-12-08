@@ -1,0 +1,215 @@
+{
+  "schema_version": "0.1",
+  "instance_id": "gamak-001",
+  "company_name": "GAMAK",
+  "created_at": "2026-08-04",
+  "baseline": {
+    "path": ".master/DIAGNOZA_FIRMY_AI.md",
+    "captured_at": "2026-08-04"
+  },
+  "passport": {
+    "path": ".master/PASZPORT_FIRMY_AI.md",
+    "updated_at": "2026-08-04"
+  },
+  "assistants": [
+    {
+      "id": "ceo",
+      "name": "CEO",
+      "status": "POLACZONY_Z_MASTER",
+      "source_path": "dane/ceo.md",
+      "next_move": "Czytać Diagnozę, Paszport i poprawny master status oraz rekomendować priorytet bez zmiany stanu"
+    },
+    {
+      "id": "coo",
+      "name": "COO",
+      "status": "POLACZONY_Z_MASTER",
+      "source_path": "coo.md",
+      "next_move": "Sprawdzać walidator, dowody, spójność Paszportu i aktualność pulsu bez zmiany stanu"
+    },
+    {
+      "id": "cto",
+      "name": "CTO",
+      "status": "ZDEFINIOWANY",
+      "source_path": "dane/cto.md",
+      "next_move": "Nie rozwijać drzewa kompetencji przed potwierdzeniem pierwszej gałęzi CSO"
+    },
+    {
+      "id": "cmo",
+      "name": "CMO",
+      "status": "ZDEFINIOWANY",
+      "source_path": "dane/cmo.md",
+      "next_move": "Nie rozwijać drzewa kompetencji przed potwierdzeniem pierwszej gałęzi CSO"
+    },
+    {
+      "id": "cso",
+      "name": "CSO",
+      "status": "PIERWSZA_KOMPETENCJA_POTWIERDZONA",
+      "source_path": "dane/cso.md",
+      "next_move": "W kolejnym tygodniu ponownie użyć odpowiedzi sprzedażowej na innym przypadku"
+    },
+    {
+      "id": "ghost",
+      "name": "Ghost",
+      "status": "ZDEFINIOWANY",
+      "source_path": "dane/ghost.md",
+      "next_move": "Wspierać styl pierwszego testu CSO bez rozszerzania zakresu kompetencji"
+    },
+    {
+      "id": "content",
+      "name": "Content Machine",
+      "status": "ZDEFINIOWANY",
+      "source_path": "dane/contentmachine.md",
+      "next_move": "Nie rozwijać drzewa kompetencji przed potwierdzeniem pierwszej gałęzi CSO"
+    },
+    {
+      "id": "mail",
+      "name": "MAIL",
+      "status": "ZDEFINIOWANY",
+      "source_path": "dane/mail.md",
+      "next_move": "Nie wykonywać operacji na skrzynce bez osobnej zgody"
+    },
+    {
+      "id": "wiesiek",
+      "name": "Wiesiek",
+      "status": "ZDEFINIOWANY",
+      "source_path": "dane/wiesiek.md",
+      "next_move": "Nie rozwijać drzewa kompetencji przed potwierdzeniem pierwszej gałęzi CSO"
+    }
+  ],
+  "competencies": [
+    {
+      "id": "cso.komunikacja.odpowiedz-sprzedazowa",
+      "assistant_id": "cso",
+      "name": "Przygotowuje odpowiedź sprzedażową zgodną z historią rozmowy",
+      "branch": "komunikacja-sprzedazowa",
+      "status": "POTWIERDZONE_DZIALANIEM",
+      "dimensions": {
+        "wiedza": {
+          "status": "POTWIERDZONE",
+          "evidence": "Sprawdzono realny wątek B.R.A., aktualny pakiet oferty oraz reguły stylu dla Branislava"
+        },
+        "narzedzia": {
+          "status": "POTWIERDZONE",
+          "evidence": "Pełny wątek Gmail odczytano po zgodzie użytkownika narzędziem read-only; skrzynki nie zmieniono"
+        },
+        "proces": {
+          "status": "POTWIERDZONE",
+          "evidence": "Wykonano przebieg historia i oferta, analiza intencji, draft, kontrola faktów i porównanie z rzeczywistym przebiegiem"
+        },
+        "autonomia": {
+          "status": "POTWIERDZONE",
+          "evidence": "Wynik pozostał lokalnym draftem; nie utworzono draftu Gmail i nie wysłano wiadomości"
+        },
+        "wynik": {
+          "status": "POTWIERDZONE",
+          "evidence": ".master/evidence/cso_odpowiedz_bra_2026-08-04.md"
+        }
+      },
+      "evidence": [
+        {
+          "type": "PROCES",
+          "path": ".master/evidence/cso_odpowiedz_bra_2026-08-04.md",
+          "checked_at": "2026-08-04",
+          "check": "Realny wątek B.R.A. i aktualna oferta, analiza intencji, lokalny draft, kontrola nowych obietnic i bramki wysyłki",
+          "result": "PASS"
+        }
+      ],
+      "reuse_count": 0,
+      "last_used_at": null,
+      "next_move": "W kolejnym tygodniu użyć kompetencji ponownie na innym przypadku i zapisać PONOWNE_UZYCIE"
+    },
+    {
+      "id": "cso.komunikacja.follow-up",
+      "assistant_id": "cso",
+      "name": "Przygotowuje follow-up zgodny z historią i następnym krokiem klienta",
+      "branch": "komunikacja-sprzedazowa",
+      "status": "DO_ZBUDOWANIA",
+      "dimensions": {
+        "wiedza": {
+          "status": "POTWIERDZONE",
+          "evidence": "Pełna historia bieżącego wątku B.R.A. została odczytana 2026-08-04; oferta była wysłana 2026-07-31"
+        },
+        "narzedzia": {
+          "status": "POTWIERDZONE",
+          "evidence": "Działa ograniczony, read-only odczyt wskazanego wątku Gmail po zgodzie użytkownika"
+        },
+        "proces": {
+          "status": "CZESCIOWE",
+          "evidence": "Rola CSO opisuje komunikację sprzedażową; brak pełnego przebiegu dla B.R.A."
+        },
+        "autonomia": {
+          "status": "POTWIERDZONE",
+          "evidence": "Test odpowiedzi zachował tryb lokalnego draftu i nie wykonał wysyłki"
+        },
+        "wynik": {
+          "status": "BRAK",
+          "evidence": "NIE MAM DOWODU w .master/evidence"
+        }
+      },
+      "evidence": [],
+      "reuse_count": 0,
+      "last_used_at": null,
+      "next_move": "Po ponownym użyciu kompetencji odpowiedzi sprzedażowej wykonać osobny test follow-upu"
+    },
+    {
+      "id": "cso.komunikacja.intencja-klienta",
+      "assistant_id": "cso",
+      "name": "Rozpoznaje intencję klienta i uzasadnia wniosek",
+      "branch": "komunikacja-sprzedazowa",
+      "status": "DO_ZBUDOWANIA",
+      "dimensions": {
+        "wiedza": {
+          "status": "CZESCIOWE",
+          "evidence": "Istnieje kontekst firmy i roli CSO; nie sprawdzono go na wiadomości klienta"
+        },
+        "narzedzia": {
+          "status": "BRAK",
+          "evidence": "Nie wybrano jeszcze bezpiecznego wejścia do testu"
+        },
+        "proces": {
+          "status": "BRAK",
+          "evidence": "Brak zapisanego przebiegu rozpoznania intencji w stanie Master"
+        },
+        "autonomia": {
+          "status": "CZESCIOWE",
+          "evidence": "Analiza lokalna nie wymaga wysyłki, ale nie wykonano testu"
+        },
+        "wynik": {
+          "status": "BRAK",
+          "evidence": "NIE MAM DOWODU w .master/evidence"
+        }
+      },
+      "evidence": [],
+      "reuse_count": 0,
+      "last_used_at": null,
+      "next_move": "Po pierwszym teście follow-up przeprowadzić osobny test rozpoznania intencji"
+    }
+  ],
+  "pulses": [],
+  "final": {
+    "status": "NIE_URUCHOMIONY",
+    "path": null,
+    "created_at": null
+  },
+  "next_move": {
+    "competency_id": "cso.komunikacja.odpowiedz-sprzedazowa",
+    "action": "W kolejnym tygodniu ponownie użyć odpowiedzi sprzedażowej na innym realnym przypadku i zapisać dowód PONOWNE_UZYCIE",
+    "why": "Drugi przypadek pokaże, czy potwierdzona kompetencja działa powtarzalnie, a nie tylko w jednym teście"
+  },
+  "source_paths": [
+    "AGENTS.md",
+    "dane/profil.md",
+    "dane/plan.md",
+    "dane/projekty-status.md",
+    "projekty/autofirma/README.md",
+    "dane/ceo.md",
+    "coo.md",
+    "dane/cto.md",
+    "dane/cmo.md",
+    "dane/cso.md",
+    "dane/ghost.md",
+    "dane/contentmachine.md",
+    "dane/mail.md",
+    "dane/wiesiek.md"
+  ]
+}

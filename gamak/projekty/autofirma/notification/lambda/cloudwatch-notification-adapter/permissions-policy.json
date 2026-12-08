@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "WriteOwnLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:eu-central-1:098456445101:log-group:/aws/lambda/cloudwatch-notification-adapter:*"
+    },
+    {
+      "Sid": "PutNotificationEventsOnly",
+      "Effect": "Allow",
+      "Action": "events:PutEvents",
+      "Resource": "arn:aws:events:eu-central-1:098456445101:event-bus/autofirma-notification-hub-prod"
+    }
+  ]
+}

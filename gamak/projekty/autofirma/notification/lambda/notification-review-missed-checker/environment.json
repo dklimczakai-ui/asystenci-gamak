@@ -1,0 +1,8 @@
+{
+  "Variables": {
+    "TABLE_NAME": "notification-signals",
+    "EVENT_BUS_NAME": "autofirma-notification-hub-prod",
+    "REVIEW_MISSED_AFTER_HOURS": "24",
+    "URGENT_AFTER_HOURS": "72"
+  }
+}

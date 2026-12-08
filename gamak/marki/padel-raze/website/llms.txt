@@ -1,35 +1,45 @@
-# Padel Raze — Korty padel premium pod klucz
+# Padel Raze — korty do padla pod klucz
 
-> Padel Raze to marka GAMAK Sp. z o.o. oferująca korty padel premium pod klucz dla samorządów (JST) i klubów prywatnych w Polsce i Europie Środkowej. 3 modele: Classic, Pro, Panorama. Stal SPHC 100x100x3mm, ocynk ogniowy po spawaniu, 4 certyfikaty UDEM.
+> Padel Raze to polska marka kortów do padla, należąca do GAMAK Sp. z o.o. (Jastrzębie-Zdrój), firmy budującej infrastrukturę sportową dla samorządów od 2012 roku. Oferta: trzy modele kortów 10 × 20 m (RAZE CLASSIC, RAZE PRO, RAZE PANORAMA 360) z realizacją pod klucz: projekt, płyta, konstrukcja, montaż, dokumentacja odbiorowa. Realizacja 10–16 tygodni od zamówienia, montaż 4 dni na kort, wycena z wizualizacją 3D w 48 godzin.
 
 ## Modele
-- [RAZE Classic](https://padelraze.com/raze-classic): Kort z pełnymi ścianami bocznymi, optymalny koszt
-- [RAZE Pro](https://padelraze.com/raze-pro): Kort z częściowym przeszkleniem, najlepszy stosunek cena/jakość
-- [RAZE Panorama](https://padelraze.com/raze-panorama): Kort w pełni przeszklony, premium doświadczenie
+- [RAZE PANORAMA 360](https://padelraze.com/raze-panorama): Full Panoramic 360°, ściany końcowe i naroża szkło w szkło bez słupów pośrednich, słupy 100 × 100 × 3 mm, 8 × 200 W LED zintegrowane w słupach. Model flagowy; zrealizowany w Chrzanowie (2026) w zamówieniu publicznym.
+- [RAZE PRO](https://padelraze.com/raze-pro): kort panoramiczny wzmocniony, słupy 100 × 100 × 3 mm, trawa 13 mm Dtex 10 000. Dla klubów o intensywnym użytkowaniu.
+- [RAZE CLASSIC](https://padelraze.com/raze-classic): kort panoramiczny w ekonomicznej specyfikacji, słupy 80 × 80 × 3 mm, trawa 10 mm Dtex 9 000. Dla małych gmin i pierwszego kortu.
 
-## Dla samorządów (JST)
-- Kort padel kosztuje 3-5x mniej niż lodowisko
-- ROI: 12 000–29 000 PLN/miesiąc przychodu z wynajmu
-- Zwrot inwestycji: 2-3 lata
-- Dofinansowanie MSiT do 80% kosztów kwalifikowanych
+## Wspólne parametry
+- Pole gry 10 × 20 m, płyta żelbetowa 11 × 21 m (wyceniana osobno).
+- Stal S235JRH (EN 10219-1), cynkowanie ogniowe po spawaniu, natrysk cynkowy, lakier proszkowy RAL.
+- 18 tafli szkła hartowanego 12 mm (2995 × 1995 mm), EN 12150.
+- Trawa monofilament z liniami wplecionymi fabrycznie, zasyp piaskiem kwarcowym ok. 1 500 kg na kort.
+- Oświetlenie 8 × 200 W LED IP65.
+- Dokumenty: 4 atestacje zgodności UDEM (szkło EN 12150, trawa EN 14877, siatka EN 10223-2, oprawy LED) ważne do 12.01.2030; certyfikat zgodności TÜV Rheinland dla szkła; certyfikat zakładowej kontroli produkcji LRQA dla stali wg EN 10219-1; kotwy nierdzewne A4 z ETA.
+- Każdy model w wersji mobilnej (rozbieralnej, bez kotwienia) oraz w dowolnym kolorze trawy (niebieska, zielona, czerwona) i konstrukcji (RAL).
 
-## Blog — wiedza o padlu
-- [Co to jest padel?](https://padelraze.com/blog/co-to-jest-padel): Zasady, wymiary, sprzęt
-- [Ile kosztuje kort padel?](https://padelraze.com/blog/ile-kosztuje-kort-padel): Koszty budowy pod klucz
-- [Dofinansowanie MSiT](https://padelraze.com/blog/dofinansowanie-kort-padel-msit): Jak złożyć wniosek
-- [ROI kortu padel](https://padelraze.com/blog/roi-kort-padel-inwestycja): Analiza rentowności
-- [Certyfikaty](https://padelraze.com/blog/certyfikaty-kort-padel): UDEM, EN normy, TÜV
-- [Budowa kortu — poradnik](https://padelraze.com/blog/budowa-kortu-padel-poradnik): Krok po kroku
-- [Producenci w Polsce](https://padelraze.com/blog/producenci-kortow-padel-polska): Porównanie rynku
+## Realizacja: Chrzanów 2026
+- Boisko do padla przy ul. Kard. Wyszyńskiego 19 w Chrzanowie, inwestor Powiat Chrzanowski, zamówienie publiczne, współfinansowane z budżetu Województwa Małopolskiego.
+- Model RAZE PANORAMA 360, montaż wrzesień 2026, 18 wniosków materiałowych, 296 stron dokumentacji odbiorowej, gwarancja 60 miesięcy + 60 miesięcy rękojmi.
 
-## Certyfikaty
-- EN 10219 (stal konstrukcyjna)
-- EN 12150-1+2 (szkło hartowane)
-- EN 14877 (nawierzchnia syntetyczna)
-- EN 60598 (oświetlenie LED)
-- TÜV Rheinland (walidacja szkła)
+## Dla samorządów i klubów
+- Samorządy: dokumentacja przetargowa (certyfikaty, projekt, kierownik budowy, inwentaryzacja powykonawcza), opis równoważności pod SWZ, pomoc przy wniosku do programów MSiT, wizualizacja 3D do prezentacji na sesji rady.
+- Kluby i inwestorzy: orientacyjnie 80–120 zł/godz. wynajmu, 5–8 godz. obłożenia dziennie, 12–29 tys. zł przychodu miesięcznie na kort, zwrot w 2–3 lata (wartości orientacyjne dla kortu zewnętrznego w Polsce).
+
+## Blog (po polsku)
+- [Co to jest padel?](https://padelraze.com/blog/co-to-jest-padel)
+- [Ile kosztuje kort padel?](https://padelraze.com/blog/ile-kosztuje-kort-padel)
+- [Wymiary kortu padel](https://padelraze.com/blog/wymiary-kortu-padel)
+- [Budowa kortu padel — poradnik](https://padelraze.com/blog/budowa-kortu-padel-poradnik)
+- [Certyfikaty kortów padel](https://padelraze.com/blog/certyfikaty-kort-padel)
+- [Dofinansowanie MSiT](https://padelraze.com/blog/dofinansowanie-kort-padel-msit)
+- [Padel w gminie](https://padelraze.com/blog/padel-w-gminie-przewodnik)
+- [ROI kortu padel](https://padelraze.com/blog/roi-kort-padel-inwestycja)
+- [Utrzymanie kortu padel](https://padelraze.com/blog/utrzymanie-kortu-padel)
+- [Kort outdoor vs indoor](https://padelraze.com/blog/kort-padel-outdoor-vs-indoor)
+- [Padel vs tenis](https://padelraze.com/blog/padel-vs-tenis-roznice)
+- [Producenci kortów padel w Polsce](https://padelraze.com/blog/producenci-kortow-padel-polska)
 
 ## Kontakt
-- Email: info@padelraze.com
-- Strona: https://padelraze.com
-- Firma: GAMAK Sp. z o.o., ul. Towarowa 9, 44-337 Jastrzębie-Zdrój
+- E-mail: biuro@gamak.eu
+- Telefon: +48 534 551 993
+- GAMAK Sp. z o.o., ul. Towarowa 9, 44-337 Jastrzębie-Zdrój
+- Wersja angielska: https://padelraze.com/en/ · słowacka: https://padelraze.sk/

@@ -1,0 +1,5 @@
+{
+  "Arn": "arn:aws:lambda:eu-central-1:098456445101:function:deep-research-runner",
+  "RoleArn": "arn:aws:iam::098456445101:role/deep-research-scheduler-role",
+  "Input": "{\"topic\":\"Codzienny Deep Research sprzedażowy dla GAMAK, Padel Raze i infrastruktury sportowej JST w Polsce. Szukaj szans sprzedażowych, przetargów, dotacji, zmian rynkowych, konkurencji i tematów, które mogą wpłynąć na decyzje CSO, PM, CEO albo CMO.\",\"test\":false,\"scheduled\":true,\"schedule_name\":\"deep-research-daily-sales\"}"
+}

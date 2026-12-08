@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#05080D">
     <title>Contact — Gamak Sp. z o.o. | Request a Quote</title>
     <meta name="description" content="Contact Gamak Sp. z o.o. — sports infrastructure quotes, consulting, funding assistance. Phone: +48 534 550 590, biuro@gamak.eu.">
     <meta name="keywords" content="contact Gamak, sports infrastructure quote, request for proposal, ice rinks quote, padel courts quote, Jastrzebie-Zdroj">
@@ -12,6 +13,7 @@
     <link rel="canonical" href="https://gamak.eu/en/contact">
     <link rel="alternate" hreflang="pl" href="https://gamak.eu/kontakt">
     <link rel="alternate" hreflang="en" href="https://gamak.eu/en/contact">
+    <link rel="alternate" hreflang="x-default" href="https://gamak.eu/kontakt">
 
     <!-- Open Graph -->
     <meta property="og:title" content="Contact — Gamak Sp. z o.o. | Request a Quote">
@@ -19,6 +21,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://gamak.eu/en/contact">
     <meta property="og:image" content="https://gamak.eu/images/og-home.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="GAMAK">
 
@@ -26,12 +29,8 @@
     <link rel="icon" href="https://gamak.eu/wp-content/uploads/2023/02/Untitled-design-3-e1675857103604.png" type="image/png">
 
     <!-- Styles -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link href="../style.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
-
+    <link rel="preload" href="../fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="../style.css?v=20261006" rel="stylesheet">
     <!-- Schema.org ContactPage -->
     <script type="application/ld+json">
     {
@@ -91,7 +90,7 @@
     <nav class="navbar" id="navbar">
         <div class="navbar-container">
             <a href="/en/" class="navbar-logo">
-                <img src="https://gamak.eu/wp-content/uploads/2023/01/g.png" alt="GAMAK — Sports Infrastructure">
+                <img src="https://gamak.eu/wp-content/uploads/2023/01/g.png" alt="GAMAK — Sports Infrastructure" width="100" height="60">
             </a>
 
             <ul class="navbar-menu">
@@ -105,6 +104,7 @@
                         <a href="/en/hockey-rinks">Hockey Rinks</a>
                         <a href="/en/field-rink-2in1">Field + Rink 2in1</a>
                         <a href="/en/ice-resurfacers">Engo Resurfacers</a>
+                        <a href="/en/ice-resurfacers-sport-ice">Sport Ice Resurfacers</a>
                         <a href="/en/sport-surfaces">Sport Surfaces</a>
                         <a href="/en/inline-hockey">Inline Hockey Surface</a>
                         <a href="/en/pool-heating">Pool Water Heating</a>
@@ -138,6 +138,7 @@
                 <a href="/en/hockey-rinks">Hockey Rinks</a>
                 <a href="/en/field-rink-2in1">Field + Rink 2in1</a>
                 <a href="/en/ice-resurfacers">Engo Resurfacers</a>
+                <a href="/en/ice-resurfacers-sport-ice">Sport Ice Resurfacers</a>
                 <a href="/en/sport-surfaces">Sport Surfaces</a>
                 <a href="/en/inline-hockey">Inline Hockey Surface</a>
                 <a href="/en/pool-heating">Pool Water Heating</a>
@@ -182,7 +183,7 @@
                     <p class="section-label">Contact Form</p>
                     <h2 class="section-title mb-4">Send an Inquiry</h2>
 
-                    <form id="contactForm" class="contact-form">
+                    <form id="contactForm" class="contact-form" action="/kontakt-send.php" method="post" data-endpoint="/kontakt-send.php" data-lang="en" novalidate>
                         <div class="form-group">
                             <label for="name">Name *</label>
                             <input type="text" id="name" name="name" placeholder="John Smith" required>
@@ -213,6 +214,55 @@
                             </select>
                         </div>
 
+                        <p class="form-hint">A few quick questions — optional, but they help us prepare an accurate quote right away.</p>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="org">Who do you represent?</label>
+                                <select id="org" name="org">
+                                    <option value="">— Select —</option>
+                                    <option value="Local government / municipality">Local government / municipality</option>
+                                    <option value="Sports and recreation centre">Sports and recreation centre</option>
+                                    <option value="Sports club">Sports club</option>
+                                    <option value="Private investor">Private investor</option>
+                                    <option value="Contractor / design office">Contractor / design office</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="city">City / country</label>
+                                <input type="text" id="city" name="city" placeholder="e.g. Ostrava, Czechia" autocomplete="address-level2">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="timeline">Planned timeline</label>
+                                <select id="timeline" name="timeline">
+                                    <option value="">— Select —</option>
+                                    <option value="Within 3 months">Within 3 months</option>
+                                    <option value="In 3–12 months">In 3–12 months</option>
+                                    <option value="In more than a year">In more than a year</option>
+                                    <option value="Not sure yet">Not sure yet</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="funding">Funding</label>
+                                <select id="funding" name="funding">
+                                    <option value="">— Select —</option>
+                                    <option value="We plan to apply for a grant">We plan to apply for a grant</option>
+                                    <option value="Funding already granted">Funding already granted</option>
+                                    <option value="No external funding">No external funding</option>
+                                    <option value="I need help with the application">I need help with the application</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-hp" aria-hidden="true">
+                            <label for="website">Website (leave empty)</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
                         <div class="form-group">
                             <label for="message">Message *</label>
                             <textarea id="message" name="message" placeholder="Describe your project or ask a question..." required></textarea>
@@ -221,7 +271,7 @@
                         <div class="form-group" style="margin-bottom: 1.5rem;">
                             <label style="display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--color-gray-light); font-size: 0.8rem; line-height: 1.5;">
                                 <input type="checkbox" name="gdpr" required style="margin-top: 3px; flex-shrink: 0; width: 16px; height: 16px; accent-color: var(--color-primary);">
-                                I consent to the processing of my personal data by Gamak Sp. z o.o. for the purpose of responding to my inquiry, in accordance with the <a href="/en/privacy-policy" style="color: var(--color-primary); text-decoration: underline;">Privacy Policy</a>. *
+                                <span>I consent to the processing of my personal data by Gamak Sp. z o.o. for the purpose of responding to my inquiry, in accordance with the <a href="/en/privacy-policy" style="color: var(--color-primary); text-decoration: underline;">Privacy Policy</a>. *</span>
                             </label>
                         </div>
 
@@ -307,7 +357,7 @@
     <footer class="footer">
         <div class="footer-grid">
             <div class="footer-brand">
-                <img src="https://gamak.eu/wp-content/uploads/2023/01/g.png" alt="GAMAK" loading="lazy">
+                <img src="https://gamak.eu/wp-content/uploads/2023/01/g.png" alt="GAMAK" loading="lazy" width="100" height="60" decoding="async">
                 <p>Turnkey sports infrastructure for municipalities and clubs. Ice rinks, padel courts, sport surfaces, resurfacers — 15+ years of experience across Poland.</p>
             </div>
             <div class="footer-col">
@@ -320,6 +370,7 @@
                     <li><a href="/en/pool-heating">Pool Water Heating</a></li>
                     <li><a href="/en/padel">Padel Courts</a></li>
                     <li><a href="/en/ice-resurfacers">Engo Resurfacers</a></li>
+                    <li><a href="/en/ice-resurfacers-sport-ice">Sport Ice Resurfacers</a></li>
                     <li><a href="/en/line-painting">Line Painting</a></li>
                     <li><a href="/en/new-era-ice-rinks">New Era of Ice Rinks</a></li>
                 </ul>
@@ -344,7 +395,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Gamak Sp. z o.o. All rights reserved.</p>
+            <p>&copy; 2026 Gamak Sp. z o.o. All rights reserved. <span class="footer-legal">NIP: 6332230986 · KRS: 0000420997 · REGON: 242926543</span></p>
             <div>
                 <a href="/en/privacy-policy">Privacy Policy</a>
             </div>
@@ -363,7 +414,6 @@
     </div>
 
     <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
-    <script src="../js/main.js" defer></script>
+    <script src="../js/main.js?v=20261006" defer></script>
 </body>
 </html>

@@ -1,0 +1,8 @@
+[
+  {
+    "EventBusName": "autofirma-notification-hub-prod",
+    "Source": "autofirma.deep_research",
+    "DetailType": "notification.signal.received",
+    "Detail": "{\"source_system\":\"DEEP_RESEARCH\",\"source_type\":\"provider_selected\",\"title\":\"Deep Research: wybrano Gemini jako dostawce\",\"summary\":\"Daniel wybral Gemini dla Deep Research. Realne uruchomienie jest nadal zablokowane, bo w AWS Secrets Manager nie ma sekretu autofirma-deep-research-gemini-api-key.\",\"raw_payload_ref\":\"aws://secretsmanager/eu-central-1/planned/autofirma-deep-research-gemini-api-key\",\"priority\":84,\"category\":\"ACTION\",\"suggested_action\":\"Dostarcz klucz Gemini i zatwierdz utworzenie sekretu w AWS Secrets Manager. Nie wklejac wartosci klucza do plikow projektu ani logow.\",\"owner\":\"CTO/Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-18T12:25:00Z\",\"dedup_key\":\"DEEP_RESEARCH#gemini_provider_selected#2026-05-18\",\"test\":true}"
+  }
+]

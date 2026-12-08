@@ -80,6 +80,18 @@ tailwind.config = {
     <!-- Group: Praca -->
     <div class="nav-group">
       <div class="nav-label">Praca</div>
+      <button class="nav-item" :class="view==='realizations' && ['overview','projects','project'].includes(centreView) && 'active'" @click="openCentre('overview')" data-centre-nav="overview">
+        <span aria-hidden="true">▤</span><span>Projekty i realizacje</span>
+      </button>
+      <button class="nav-item" :class="view==='realizations' && centreView==='mine' && 'active'" @click="openCentre('mine')" data-centre-nav="mine">
+        <span aria-hidden="true">✓</span><span>Moje zadania</span>
+      </button>
+      <button class="nav-item" :class="view==='realizations' && centreView==='done' && 'active'" @click="openCentre('done')" data-centre-nav="done">
+        <span aria-hidden="true">☑</span><span>Zrobione dzisiaj</span>
+      </button>
+      <button class="nav-item" :class="view==='realizations' && centreView==='proposals' && 'active'" @click="openCentre('proposals')" data-centre-nav="proposals">
+        <span aria-hidden="true">↙</span><span>Do weryfikacji</span>
+      </button>
       <button class="nav-item" :class="view==='today' && 'active'" @click="view='today'">
         <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
         <span>Dzisiaj</span>
@@ -89,10 +101,10 @@ tailwind.config = {
         <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
         <span>Dashboard</span>
       </button>
-      <button class="nav-item" :class="view==='tasks' && 'active'" @click="view='tasks'">
+      <button class="nav-item" :class="view==='realizations' && centreView==='team' && 'active'" @click="openTasks()" data-centre-nav="team">
         <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
         <span>Zadania</span>
-        <span class="nav-badge" x-text="tasks.filter(t=>t.status!=='done').length" x-show="tasks.filter(t=>t.status!=='done').length > 0"></span>
+        <span class="nav-badge" x-text="centreTaskCount ?? tasks.filter(t=>t.status!=='done').length" x-show="(centreTaskCount ?? tasks.filter(t=>t.status!=='done').length) > 0"></span>
       </button>
       <button class="nav-item" :class="view==='pipeline' && 'active'" @click="view='pipeline'">
         <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17L17 7"/></svg>
@@ -176,7 +188,7 @@ tailwind.config = {
         <span class="icon-btn-count" x-show="pendingSignals.length > 0" x-text="pendingSignals.length"></span>
       </button>
 
-      <button class="icon-btn" @click="newTask()" title="Nowe zadanie">
+      <button class="icon-btn" @click="view==='realizations' ? sendCentre({action:'new-task'}) : newTask()" title="Nowe zadanie">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
       </button>
 
@@ -201,6 +213,32 @@ tailwind.config = {
         </div>
       </div>
     </div>
+  </div>
+
+  <div x-show="dataConnectionError" class="card mb-4" role="alert">
+    <p x-text="dataConnectionError"></p>
+    <button class="btn-secondary" @click="location.reload()">Ponów połączenie i wczytaj dane</button>
+  </div>
+  <!-- Centrum realizacji korzysta z tego samego szablonu i osobnego zapisu na dysku. -->
+  <div x-show="view==='realizations'" class="centre-host">
+    <div class="centre-toolbar">
+      <div class="centre-shortcuts">
+        <button class="btn-secondary" @click="openCentre('overview')">Przegląd</button>
+        <button class="btn-secondary" @click="openCentre('projects')">Projekty</button>
+        <button class="btn-secondary" @click="openCentre('history')">Historia zmian</button>
+      </div>
+      <label>Autor wpisów
+        <select x-model="centreActor" @change="sendCentre({action:'person',person:centreActor})" aria-label="Autor wpisów w projektach">
+          <option>Daniel</option><option>Basia</option><option>Wiesław</option><option>Paweł</option>
+        </select>
+      </label>
+    </div>
+    <div x-show="!centreReady" class="card centre-connection" role="status">
+      <h2 class="card-title">Łączenie z projektami</h2>
+      <p x-text="centreError || 'Wczytuję projekty i zadania z lokalnego serwera…'"></p>
+      <button x-show="centreError" class="btn-primary" @click="retryCentre()">Połącz ponownie</button>
+    </div>
+    <iframe x-ref="centreFrame" :src="centreStarted ? centreUrl : 'about:blank'" x-show="centreReady" class="centre-frame" :class="{'centre-frame-modal':centreModal}" title="Projekty, poczta i zadania GAMAK" referrerpolicy="no-referrer"></iframe>
   </div>
 
   <!-- =================== TODAY =================== -->
@@ -814,46 +852,6 @@ tailwind.config = {
     </div>
   </div>
 
-  <!-- =================== TASKS =================== -->
-  <div x-show="view==='tasks'">
-    <div class="flex items-center justify-between mb-4">
-      <h1 class="text-2xl font-bold">Zadania</h1>
-      <button @click="newTask()" class="bg-brand-600 hover:bg-brand-700 text-white px-3 py-1.5 rounded text-sm">+ Nowe (N)</button>
-    </div>
-    <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-3 mb-4 flex gap-2">
-      <select x-model="tasksFilter" class="border border-slate-300 dark:border-slate-600 dark:bg-slate-700 rounded px-3 py-1.5 text-sm">
-        <option value="pending">Pending</option><option value="done">Done</option><option value="all">Wszystkie</option>
-      </select>
-    </div>
-    <div class="bg-white dark:bg-slate-800 rounded-lg shadow overflow-hidden">
-      <table class="w-full text-sm">
-        <thead class="bg-slate-100 dark:bg-slate-700 text-xs uppercase text-slate-600 dark:text-slate-300">
-          <tr>
-            <th class="px-3 py-2 w-8"></th>
-            <th class="px-3 py-2 text-left">Tytuł</th>
-            <th class="px-3 py-2 text-left">Kontakt</th>
-            <th class="px-3 py-2 text-left">Deal</th>
-            <th class="px-3 py-2 text-left">Priorytet</th>
-            <th class="px-3 py-2 text-left">Termin</th>
-          </tr>
-        </thead>
-        <tbody>
-          <template x-for="t in filteredTasks" :key="t.id">
-            <tr class="border-t dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700">
-              <td class="px-3 py-2"><input type="checkbox" :checked="t.status==='done'" @change="toggleTask(t)"></td>
-              <td class="px-3 py-2 font-medium cursor-pointer" :class="t.status==='done' ? 'line-through text-slate-400' : ''" @click="editTask(t)" x-text="t.title"></td>
-              <td class="px-3 py-2 text-slate-600 dark:text-slate-400 text-xs" x-text="t.contactName || ''"></td>
-              <td class="px-3 py-2 text-slate-600 dark:text-slate-400 text-xs" x-text="t.dealName || ''"></td>
-              <td class="px-3 py-2"><span class="text-xs px-2 py-0.5 rounded" :class="priorityColor(t.priority)" x-text="t.priority || 'med'"></span></td>
-              <td class="px-3 py-2 text-xs" :class="t.dueDate && daysUntil(t.dueDate) < 0 && t.status==='pending' ? 'text-red-600 font-semibold' : ''" x-text="t.dueDate ? formatDate(t.dueDate) + ' (' + daysUntilLabel(t.dueDate) + ')' : ''"></td>
-            </tr>
-          </template>
-        </tbody>
-      </table>
-      <div x-show="filteredTasks.length === 0" class="text-center py-8 text-slate-400">Brak zadań</div>
-    </div>
-  </div>
-
   <!-- =================== COMPANIES =================== -->
   <div x-show="view==='companies'">
     <div class="flex items-center justify-between mb-4">
@@ -876,7 +874,7 @@ tailwind.config = {
               <td class="px-3 py-2 font-medium" x-text="c.name"></td>
               <td class="px-3 py-2"><span class="text-xs px-2 py-0.5 rounded" :class="categoryColor(c.type)" x-text="c.type || ''"></span></td>
               <td class="px-3 py-2 text-slate-600 dark:text-slate-400" x-text="c.region || ''"></td>
-              <td class="px-3 py-2 text-slate-500 text-xs" x-text="(c.contactIds||[]).length"></td>
+              <td class="px-3 py-2 text-slate-500 text-xs" x-text="contactsForCompany(c).length"></td>
               <td class="px-3 py-2 text-slate-500 text-xs truncate max-w-[300px]" x-text="c.notes ? c.notes.substring(0,80) : ''"></td>
             </tr>
           </template>
@@ -889,24 +887,42 @@ tailwind.config = {
   <!-- =================== REPORTS =================== -->
   <div x-show="view==='reports'">
     <div class="flex items-center justify-between mb-4">
-      <h1 class="text-2xl font-bold">Reports</h1>
+      <h1 class="text-2xl font-bold">Raporty</h1>
       <button @click="initReports()" class="text-sm border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 px-3 py-1.5 rounded">🔄 Odśwież</button>
     </div>
+    <div class="card mb-4" id="operational-report">
+      <h2 class="font-semibold mb-2">Firma dzisiaj</h2>
+      <p x-show="!centreReady" class="text-sm">Połącz lokalny serwer, aby zobaczyć stan projektów i zadań.</p>
+      <div class="flex flex-wrap gap-4 my-4">
+        <button @click="view='contacts'">Kontakty: <b x-text="contacts.length"></b></button>
+        <button @click="view='companies'">Firmy: <b x-text="companies.length"></b></button>
+        <button @click="openCentre('projects')">Projekty: <b x-text="centreReady ? centreSummary.projects : '—'"></b></button>
+        <button @click="openCentre('proposals')">Propozycje zadań: <b x-text="centreReady ? centreSummary.proposals : '—'"></b></button>
+        <button @click="openCentre('done')">Zrobione dzisiaj: <b x-text="centreReady ? centreSummary.doneToday : '—'"></b></button>
+        <button @click="view='tenders'">Przetargi w bazie: <b x-text="tenders.length"></b></button>
+      </div>
+      <table class="w-full text-sm" x-show="centreReady">
+        <thead><tr><th class="text-left py-2">Osoba</th><th>Otwarte zadania</th><th>Zakończone zadania</th></tr></thead>
+        <tbody><template x-for="row in centreSummary.people" :key="row.name"><tr><td class="py-2" x-text="row.name"></td><td class="text-center" x-text="row.open"></td><td class="text-center" x-text="row.done"></td></tr></template></tbody>
+      </table>
+      <p class="text-sm text-slate-500 mt-3">Otwarte zadania obejmują przyjęte zadania zespołu. Propozycje wymagające decyzji są liczone osobno. Zadanie wspólne jest uwzględnione przy każdej przypisanej osobie.</p>
+    </div>
+    <p x-show="deals.length===0" class="text-sm text-slate-500 mb-4">Dodaj szanse sprzedaży i ich wartości w Pipeline, aby uzupełnić raporty sprzedażowe. Projekty z poczty są ujęte w podsumowaniu powyżej.</p>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4">
-        <h2 class="font-semibold mb-2">Pipeline value: <span x-text="activePipeline?.name"></span></h2>
+        <h2 class="font-semibold mb-2">Wartość szans sprzedaży: <span x-text="activePipeline?.name"></span></h2>
         <div style="height: 300px"><canvas id="chart-pipeline-value"></canvas></div>
       </div>
       <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4">
-        <h2 class="font-semibold mb-2">Win Rate (wszystkie deals)</h2>
+        <h2 class="font-semibold mb-2">Skuteczność sprzedaży</h2>
         <div style="height: 300px"><canvas id="chart-win-rate"></canvas></div>
       </div>
       <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4">
-        <h2 class="font-semibold mb-2">Kontakty per kategoria</h2>
+        <h2 class="font-semibold mb-2">Kontakty według kategorii</h2>
         <div style="height: 300px"><canvas id="chart-categories"></canvas></div>
       </div>
       <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4">
-        <h2 class="font-semibold mb-2">Deals w czasie (per miesiąc)</h2>
+        <h2 class="font-semibold mb-2">Szanse sprzedaży według miesiąca</h2>
         <div style="height: 300px"><canvas id="chart-deals-time"></canvas></div>
       </div>
     </div>
@@ -1062,7 +1078,7 @@ tailwind.config = {
               <td class="px-3 py-2 min-w-[150px]">
                 <span class="text-xs px-2 py-1 rounded" :class="tenderPfuColor(t)" x-text="tenderPfuLabel(t)"></span>
                 <div class="text-xs text-slate-500 mt-1" x-text="tenderPfuReason(t)"></div>
-                <div class="text-xs text-slate-400 mt-1" x-show="t.pfuScan?.documents_total !== undefined" x-text="`Dokumenty: ${t.pfuScan.documents_checked}/${t.pfuScan.documents_total}`"></div>
+                <div class="text-xs text-slate-400 mt-1" x-show="t.pfuScan?.documents_total !== undefined" x-text="`Dokumenty: ${t.pfuScan?.documents_checked ?? 0}/${t.pfuScan?.documents_total ?? 0}`"></div>
               </td>
               <td class="px-3 py-2 whitespace-nowrap">
                 <div x-text="formatDate(t.publicationDate) || 'brak'"></div>
@@ -1110,9 +1126,9 @@ tailwind.config = {
             <button @click="importDefaultCSV()" class="bg-brand-600 hover:bg-brand-700 text-white px-3 py-1.5 rounded text-sm">Import 1348 kontaktów</button>
           </div>
           <div class="border-t dark:border-slate-700 pt-3">
-            <div class="text-sm font-medium mb-1">🤖 Re-import enriched (Claude Haiku 4.5)</div>
-            <div class="text-xs text-slate-500 mb-2">Naprawia regex-błędy: śmieciowe firmy ("temat maila" zamiast "GAMAK Sp. z o.o."), brakujące stanowiska, niepoprawne telefony. NADPISUJE company/position/phones/location/firstName/lastName. ZACHOWUJE Twoje ręczne edycje: status, tags, notes, customFields.</div>
-            <button @click="importEnrichedCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded text-sm">Re-import enriched z Bedrock</button>
+            <div class="text-sm font-medium mb-1">Kontakty i firmy z lokalnej bazy</div>
+            <div class="text-xs text-slate-500 mb-2">Wczytuje zapisaną bazę kontaktów, uzupełnia puste pola i tworzy firmy z nazw przy kontaktach. Zachowuje istniejące dane oraz notatki. Ponowny import nie tworzy kopii tych samych kontaktów.</div>
+            <button @click="importEnrichedCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded text-sm">Wczytaj kontakty i firmy</button>
           </div>
         </div>
       </div>
@@ -1487,7 +1503,7 @@ tailwind.config = {
 </div>
 
 <!-- =================== TASK MODAL =================== -->
-<div x-show="modal === 'task'" x-transition class="fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4" @click.self="closeModal()">
+<div id="crmTaskDialog" x-show="modal === 'task'" x-transition class="fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4" @click.self="closeModal()">
   <div class="bg-white dark:bg-slate-800 rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
     <div class="p-4 border-b dark:border-slate-700 flex items-center justify-between">
       <h2 class="text-lg font-semibold" x-text="editing.id ? 'Edytuj zadanie' : 'Nowe zadanie'"></h2>
@@ -1511,8 +1527,13 @@ tailwind.config = {
       <div>
         <label class="text-xs text-slate-500">Status</label>
         <select x-model="editing.status" class="border dark:border-slate-600 dark:bg-slate-700 w-full rounded px-2 py-1.5 text-sm">
-          <option value="pending">Pending</option><option value="done">Done</option>
+          <option value="pending">Do zrobienia</option><option value="in_progress">W toku</option><option value="waiting">Czeka</option><option value="done">Zrobione</option>
         </select>
+      </div>
+      <div><label class="text-xs text-slate-500">Osoba odpowiedzialna</label>
+        <select x-model="editing.owner" aria-label="Osoba odpowiedzialna za zadanie CRM" class="border dark:border-slate-600 dark:bg-slate-700 w-full rounded px-2 py-1.5 text-sm">
+          <option value="">Nie przypisano</option><option>Daniel</option><option>Basia</option><option>Wiesław</option><option>Paweł</option>
+        </select><div id="localTaskPeople"></div>
       </div>
       <div x-show="editing.dealName" class="col-span-2">
         <label class="text-xs text-slate-500">Powiązany deal</label>
@@ -1520,6 +1541,7 @@ tailwind.config = {
       </div>
       <div class="col-span-2"><label class="text-xs text-slate-500">Notatki</label><textarea x-model="editing.notes" rows="4" class="border dark:border-slate-600 dark:bg-slate-700 w-full rounded px-2 py-1.5 text-sm"></textarea></div>
     </div>
+    <section id="localTaskSplit" class="task-split"></section>
     <div class="p-4 border-t dark:border-slate-700 bg-slate-50 dark:bg-slate-900 flex justify-between">
       <button x-show="editing.id" @click="deleteTask(editing)" class="text-red-600 hover:text-red-800 text-sm">🗑 Usuń</button>
       <div class="flex gap-2 ml-auto">
@@ -1557,6 +1579,13 @@ tailwind.config = {
         <button @click="saveCompany()" class="bg-brand-600 hover:bg-brand-700 text-white px-3 py-1.5 rounded text-sm">Zapisz</button>
       </div>
     </div>
+    <div x-show="modal==='company' && editing.id" class="p-4 border-t dark:border-slate-700">
+      <h3 class="font-semibold mb-2">Kontakty w tej firmie</h3>
+      <template x-for="contact in (modal==='company' ? contactsForCompany(editing) : [])" :key="contact.id">
+        <button class="block text-sm py-2 text-left" @click="editContact(contact)" x-text="(contact.fullName || contact.email) + ' · ' + contact.email"></button>
+      </template>
+      <p x-show="contactsForCompany(editing).length===0" class="text-sm text-slate-500">Brak przypisanych kontaktów.</p>
+    </div>
   </div>
 </div>
 
@@ -1565,6 +1594,8 @@ tailwind.config = {
 </footer>
 
 </div>
-<script src="app.js?v=20260526-deadline-filter-v1"></script>
+<link rel="stylesheet" href="task-split.css"><script src="task-split.js"></script>
+<script src="centre-shell.js?v=20261005"></script>
+<script src="app.js?v=20261005-centre"></script>
 </body>
 </html>

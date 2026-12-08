@@ -166,6 +166,78 @@ Bez tych liczb Faza 2 buduje "co popadnie". Z tymi liczbami Faza 2 buduje pod re
 
 ---
 
+## Stan na 2026-05-11 (CTO YOLO po transkrypcie szkolenia)
+
+**Wniosek po transkrypcie `2026-04-27 Sesja #2 AI Email Operations Center (Voice).md`:** system jest zgodny z kierunkiem szkolenia w ok. 80-85%. Mamy realny cloud pipeline, DynamoDB, drafty, feedback loop, PWA i kontrolę bezpieczeństwa. Największa zmiana względem planu: pominęliśmy lokalne v0.1 i poszliśmy od razu w cloud/PWA.
+
+**Domknięte 2026-05-11:**
+- ✅ PWA na CloudFront działa po deployu `index.html` + `sw.js`; Service Worker podbity do cache `maile-2026-v4`.
+- ✅ `/agent/*` jest zamknięte Bearer tokenem; test bez tokenu na `/agent/inbox` zwraca `401`.
+- ✅ CloudFront invalidation `IAG33OWQ84DT7G747M7C6YEXFP` zakończone statusem `Completed`.
+- ✅ `SYSTEM_MAP.md` zaktualizowany pod realny stan: PWA auth, `/agent/history`, `mail-draft-janitor`, 9 Lambd, nowe curl recipes z tokenem lokalnym.
+- ✅ 7-dniowy raport post-hoc odzyskany z DynamoDB bez treści maili i bez danych klientów.
+- ✅ `scripts/mail_metrics_report.py` dodany jako stały raport 7-dniowy bez PII.
+- ✅ PWA pokazuje badge `VIP` i `KWOTA >50k` na draftach i historii, jeśli flagi są w `mail-emails`.
+- ✅ `mail-processor` v0.13 publikuje SNS alert `MAILE: KWOTA >50k` dla nowych wykryć HIGH_AMOUNT, bez tematu/nadawcy/treści maila.
+
+**Pomiary post-hoc DynamoDB na 2026-05-11:**
+- `mail-emails`: 930 maili łącznie, 316 w ostatnich 7 dniach.
+- Kategorie łącznie: KLIENT 385, INFO 294, NEWSLETTER 159, TRANSACTIONAL 49, LEAD 34, PERSONAL 9.
+- Statusy łącznie: CLASSIFIED 466, AUTO_ARCHIVED 455, REPLIED 9.
+- Auto-archive: 455 łącznie, 154 w ostatnich 7 dniach.
+- VIP flag: 20 maili. HIGH_AMOUNT flag: 3 maile.
+- `mail-drafts`: 42 drafty, wszystkie z ostatnich 7 dni; statusy: AMENDED 15, PENDING 12, REJECTED 10, CANCELLED_USER_REPLIED 3, SENT 2.
+- `mail-feedback`: 76 decyzji łącznie, 28 w ostatnich 7 dniach; DRAFT_ACCEPTED 10, DRAFT_REWRITE 27, DRAFT_REJECTED 39.
+- Pending proposed-actions w S3: 0 widocznych pod `proposed-actions/`.
+
+**Luki po kontroli:**
+- 4. skrzynka `d.klimczak.ai` dalej opcjonalna i niepodpięta.
+- CLOUDCSO jest opisany jako warstwa sprzedażowa, ale nie jest jeszcze pełnym workflow zamykającym leady z maili.
+- Brakuje stałego rytmu pracy Daniela: codzienny review PWA + tygodniowe odpalenie Apply Engine / raport jakości.
+- Warto dopiąć raport metryk do tygodniowego rytuału, żeby był odpalany regularnie.
+
+---
+
+## Stan na 2026-05-14 (codzienne okno CTO — metryki 7 dni)
+
+**Raport uruchomiony:** `scripts/mail_metrics_report.py --days 7`. Tryb read-only, bez PII i bez treści maili.
+
+**MAIL-EMAILS:**
+- `mail-emails`: 49 258 maili łącznie, 48 470 w ostatnich 7 dniach.
+- Kategorie łącznie: INFO 48 566, KLIENT 413, LEAD 34, NEWSLETTER 177, PERSONAL 10, TRANSACTIONAL 58.
+- Statusy łącznie: AUTO_ARCHIVED 48 747, CLASSIFIED 499, REPLIED 12.
+- Ostatnie 7 dni: AUTO_ARCHIVED 48 390, CLASSIFIED 77, REPLIED 3.
+- Flagi: VIP 35, HIGH_AMOUNT 4.
+
+**MAIL-DRAFTS:**
+- 31 draftów łącznie, wszystkie w ostatnich 7 dniach.
+- Statusy: PENDING 10, REJECTED 15, SENT 3, CANCELLED_USER_REPLIED 3.
+- Tokeny: 930 852 input / 6 841 output; średnio 30 027 input / 221 output na draft.
+
+**MAIL-FEEDBACK:**
+- 94 decyzje łącznie, 18 w ostatnich 7 dniach.
+- Typy: DRAFT_ACCEPTED 13, DRAFT_REJECTED 54, DRAFT_REWRITE 27.
+- Ostatnie 7 dni: DRAFT_ACCEPTED 3, DRAFT_REJECTED 15.
+- Accepted rate: 13,8%.
+
+**Wnioski CTO:**
+- Auto-archive działa bardzo agresywnie i przerobił duży wolumen. To jest dobre dla redukcji szumu, ale wymaga kontroli jakości, czy wartościowe maile nie wpadają do archiwum.
+- Accepted rate 13,8% oznacza, że drafty sprzedażowe/mailowe nadal wymagają strojenia kontekstu i reguł jakości.
+- 10 pending draftów to bieżąca kolejka dla Daniela w PWA.
+
+**Następny mały krok:** zrobić kontrolę jakości auto-archive na bezpiecznych metadanych: ile `AUTO_ARCHIVED` miało kategorię inną niż INFO/NEWSLETTER/TRANSACTIONAL i czy istnieją rekordy z flagą VIP albo HIGH_AMOUNT w auto-archive.
+
+**Kontrola auto-archive 2026-05-14 (metadane only):**
+- `AUTO_ARCHIVED`: 48 747.
+- Kategorie w auto-archive: INFO 48 541, NEWSLETTER 165, TRANSACTIONAL 41.
+- Auto-archive poza dozwolonymi kategoriami INFO/NEWSLETTER/TRANSACTIONAL: 0.
+- Auto-archive z flagą VIP: 0.
+- Auto-archive z flagą HIGH_AMOUNT: 1.
+
+**Wniosek po kontroli:** klasyfikacja kategorii działa bezpiecznie, ale `HIGH_AMOUNT` musi mieć twardy guard przed auto-archive. Następny krok techniczny: sprawdzić `mail-processor` i dopisać regułę `high_amount_flag == True -> never auto-archive`, a potem przetestować na payloadzie mock bez PII.
+
+---
+
 ## Stan na 2026-05-05 (gap analysis CTO YOLO)
 
 **Faza 1 LOCAL** — 🟡 ŚWIADOMIE POMINIĘTA. Lokalny Python skrypt + 7-dniowy pomiar wolumenu nie zrobione. PWA mobile (poza original ROADMAP) + bezpośredni przeskok na Cloud zastąpił krok local.
@@ -187,10 +259,86 @@ Bonus poza original ROADMAP:
 - ✅ Approved Actions Router — endpoint `/agent/action propose` zapisuje do S3 `proposed-actions/{decision,fact,task}/`
 - ✅ **Apply Engine** — `scripts/apply_proposed_actions.py` (local) aplikuje proposed-actions z S3 do `gamak/dane/` (decyzje/plan/mail_context_updates) z `--dry-run` + audit trail w `applied-actions/<date>/`. Test live 2026-05-05: 3/3 applied. Trigger: manual run (raz/tydzień). Future: Lambda + cron jeśli Daniel chce automatyzację.
 - ✅ **VIP whitelist** — `gamak/dane/mail_routing.md` z 10 emailami baseline (Wiesław × 2 skrzynki / Paweł / Basia / Peter Lercher / Georg Engl / Tutu Nexnovo / Mds Display / SportIce / NS Pro). `mail-processor` v0.12 ma R-1 rule: VIP → KLIENT conf 1.0, skip auto-archive (defensywny guard). Daniel uzupełnia listę w `mail_routing.md` + uruchamia update env zgodnie z instrukcją w pliku.
-- ✅ **KWOTA > 50k auto-detect (NER)** — regex w `mail-processor` v0.12 (`extract_high_amount(text)`): łapie zł/zl/PLN/EUR/USD/netto/brutto/tys/k z konwersją EUR/USD ×4.5 i tys/k ×1000. Tag w DDB `high_amount_flag: True`, `high_amount_value: int`. SNS alert TODO.
+- ✅ **KWOTA > 50k auto-detect (NER)** — regex w `mail-processor` v0.13 (`extract_high_amount(text)`): łapie zł/zl/PLN/EUR/USD/netto/brutto/tys/k z konwersją EUR/USD ×4.5 i tys/k ×1000. Tag w DDB `high_amount_flag: True`, `high_amount_value: int`. Nowe wykrycia wysyłają SNS alert bez PII.
 
-**Pomiary z Fazy 1** — niezebrane. Ale 7-dniowe okno z mail-emails (557 records, mailbox split, kategorie) DA się odzyskać post-hoc przez DDB scan + analiza w Pythonie. TODO: standalone script dla tego raportu.
+**Pomiary z Fazy 1** — pominięte lokalnie, ale odzyskane post-hoc 2026-05-11 z DynamoDB. Standalone script gotowy: `scripts/mail_metrics_report.py --days 7`.
 
 ---
 
-*Ostatnia aktualizacja: 2026-05-05 (CTO YOLO — gap analysis: Pub/Sub LIVE, S3 context sync uruchomiony, /agent/history endpoint dodany, PWA history tab działa, Faza 3 ~50% zrobiona).*
+## Notification Hub - MAIL system notifications 2026-05-20
+
+Status: **safe sample wykonany, produkcyjna automatyzacja jeszcze niewlaczona**.
+
+- [x] 20 syntetycznych przypadkow bez PII.
+- [x] EventBridge `autofirma-notification-hub-prod`: 20 eventow `test=true`, `FailedEntryCount=0`.
+- [x] DynamoDB `notification-signals`: 20 rekordow `MAIL safe sample:*`.
+- [ ] Dry-run na realnych metadanych MAIL bez body, labeli i archive.
+- [ ] Decyzja wlasciciela o etykietach Gmail `notification/*`.
+- [ ] Decyzja wlasciciela o jakiejkolwiek nowej automatycznej archiwizacji.
+
+Granice: bez czytania tresci maili do huba, bez nowych sekretow, bez zmian IAM, bez auto-send.
+
+---
+
+## R6 triage MAILE - 2026-05-15
+
+**Cel:** nadać status trzem najważniejszym historycznym wpisom `TODO` / `na razie` / `placeholder` z `maile/docs/CHANGELOG.md`, żeby dług R6 nie wisiał bez właściciela i daty.
+
+### 1. `apply_proposed_actions` jako Lambda + cron
+
+**Źródła historyczne:**
+- `CHANGELOG.md` okolice linii 290-292: `apply_proposed_actions` jako Lambda + cron, wtedy opisane jako "na razie local script".
+- `CHANGELOG.md` okolice linii 341-345: Apply Engine TODO.
+
+**Status 2026-05-15:** **CZĘŚCIOWO ZAMKNIĘTE / AUTOMATYZACJA ODŁOŻONA.**
+
+**Fakt z plików:** `scripts/apply_proposed_actions.py` istnieje, ma `--dry-run`, wymaga potwierdzenia, przenosi zaaplikowane wpisy do `applied-actions/` i był testowany live 2026-05-05: 3/3 applied. `ROADMAP.md` ma już wpis, że Future Lambda + cron tylko jeśli Daniel chce automatyzację.
+
+**Decyzja R6:** lokalny manualny Apply Engine zostaje obowiązującym trybem. Cron/Lambda nie jest bieżącym TODO, tylko decyzją do przeglądu przy Trybie B.
+
+**Deadline review:** 2026-06-05, razem z manualnym raportem Tryb B / decyzją o schedulerach. Do tego dnia: zero automatycznego apply bez osobnego TAK Daniela.
+
+### 2. JWT validation w `mail-notify-receiver`
+
+**Źródła historyczne:**
+- `CHANGELOG.md` okolice linii 681, 686, 733, 1028, 1090, 1591: Pub/Sub push/JWT validation jako security upgrade.
+- `lambda/mail-notify-receiver/lambda_function.py`: komentarz, że walidacja JWT z Pub/Sub jest TODO.
+
+**Status 2026-05-19:** **LOKALNY PATCH + MOCK-TEST GOTOWY / DEPLOY CZEKA NA TAK.**
+
+**Fakt z plików:** `/agent/*` jest już zamknięte Bearer tokenem, ale endpoint `POST /email/notify` dla Pub/Sub push nadal wymaga osobnego security upgrade pod JWT Google audience/signature. To nie blokuje pracy MAILE, ale jest realnym długiem bezpieczeństwa endpointu publicznego.
+
+**Wykonane 2026-05-19:** `lambda/mail-notify-receiver/lambda_function.py` ma opcjonalny JWT gate z trybami `off/warn/required`, `JWT_EXPECTED_AUDIENCE`, opcjonalnym `JWT_EXPECTED_EMAIL` i bez logowania tokenów. Dodano `test_jwt_gate.py` oraz `requirements.txt` z `google-auth>=2.0,<3.0`.
+
+**Test lokalny:** `py_compile` OK, mock-testy OK: brak tokena w trybie `required` daje `401`, poprawny mock daje `200`, `warn` nie zrywa requestu.
+
+**Następny krok:** przygotować paczkę deploy z `google-auth`, ustawić `JWT_VALIDATION_MODE=warn`, `JWT_EXPECTED_AUDIENCE=<prod endpoint>` i po obserwacji przełączyć na `required`.
+
+**Deadline:** 2026-05-22. Deploy produkcyjny dopiero po osobnym TAK Daniela i COSTSEC pre-check.
+
+### 3. CRM mass-mailer exclude / `source=blocked`
+
+**Źródła historyczne:**
+- `CHANGELOG.md` okolice linii 1042: CRM lookup może toksycznie klasyfikować mass mailery jako `KLIENT`; TODO: `source=blocked` albo exclude rule.
+
+**Status 2026-05-15:** **ZAMKNIĘTE.**
+
+**Fakt z plików:** późniejszy wpis w `CHANGELOG.md` dokumentuje blokadę 17 mass mailerów jako `blocked=True`, a `mail-processor` ma:
+- `MASS_MAILER_DOMAINS`,
+- R0 deterministic INFO dla domen masowych,
+- R4 `FilterExpression="attribute_not_exists(blocked) OR blocked <> :t"`.
+
+`SYSTEM_MAP.md` potwierdza przykład `powiadomienia@oferty-biznesowe.pl`: to INFO, nie KLIENT, a wpisy w `mail-contacts` mają `blocked=True`.
+
+**Decyzja R6:** historyczny TODO uznajemy za zamknięty przez fix v0.7. Brak nowej akcji.
+
+### Następny R6 batch
+
+Kolejny triage powinien objąć:
+- stare wpisy PWA `placeholder` / skeleton / maskable icons,
+- historyczne GCP/PubSub TODO po 2026-05-05,
+- stare wzmianki o `/agent/history placeholder`, które są już zamknięte przez `mail-agent-api v0.4`.
+
+---
+
+*Ostatnia aktualizacja: 2026-05-11 (CTO YOLO — transkrypt szkolenia sprawdzony, PWA auth wdrożone, /agent/* zamknięte Bearer tokenem, SYSTEM_MAP zaktualizowany, raport DDB odzyskany i zautomatyzowany, PWA badge VIP/KWOTA oraz SNS alert HIGH_AMOUNT wdrożone).*

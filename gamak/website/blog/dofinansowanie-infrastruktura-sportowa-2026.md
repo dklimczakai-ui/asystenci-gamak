@@ -1,7 +1,7 @@
 ---
 title: "Dofinansowanie na infrastrukturę sportową 2026 -- programy, terminy, jak złożyć wniosek"
 meta_title: "Dofinansowanie infrastruktura sportowa 2026 - MSiT"
-meta_description: "Program MSiT 2026 na infrastrukturę sportową - dofinansowanie do 80%. Terminy, wymagania, krok po kroku jak złożyć wniosek dla gminy."
+meta_description: "Program MSiT 2026 na infrastrukturę sportową - dofinansowanie do 60%. Terminy, wymagania, krok po kroku jak złożyć wniosek dla gminy."
 slug: "dofinansowanie-infrastruktura-sportowa-2026"
 date: "2026-03-24"
 author: "GAMAK"
@@ -14,7 +14,7 @@ estimated_read_time: "9 min"
 
 # Dofinansowanie na infrastrukturę sportową 2026 -- programy, terminy, jak złożyć wniosek
 
-**TL;DR:** W 2026 roku gminy mogą pozyskać dofinansowanie na obiekty sportowe z kilku źródeł: program MSiT (do 80% kosztów), Rządowy Fundusz Polski Ład, fundusze UE i programy regionalne. Wniosek do MSiT wymaga wyceny, opisu technicznego i harmonogramu. Wykonawca z doświadczeniem w JST może pomóc przygotować te dokumenty bezpłatnie.
+**TL;DR:** W 2026 roku gminy mogą pozyskać dofinansowanie na obiekty sportowe z kilku źródeł: program MSiT (do 60% kosztów), Rządowy Fundusz Polski Ład, fundusze UE i programy regionalne. Wniosek do MSiT wymaga wyceny, opisu technicznego i harmonogramu. Wykonawca z doświadczeniem w JST może pomóc przygotować te dokumenty bezpłatnie.
 
 ## Spis treści
 - [Jakie programy są dostępne w 2026 roku](#jakie-programy-sa-dostepne)
@@ -35,7 +35,7 @@ Samorządy mają kilka dróg do pozyskania pieniędzy na obiekty sportowe. Każd
 
 | Program | Dofinansowanie | Termin składania | Dla kogo | Na co |
 |---------|---------------|-----------------|---------|------|
-| Program MSiT | Do 80% | I kwartał roku | JST, kluby sportowe, stowarzyszenia | Budowa, modernizacja, remont obiektów sportowych |
+| Program MSiT | Do 60% | I kwartał roku | JST, kluby sportowe, stowarzyszenia | Budowa, modernizacja, remont obiektów sportowych |
 | Rządowy Fundusz Polski Ład | Do 95% | Nabory ogłaszane osobno | JST | Inwestycje strategiczne, w tym sport |
 | RPO (fundusze UE) | 50-85% | Wg harmonogramu RPO | JST, organizacje | Rewitalizacja, infrastruktura publiczna |
 | Fundusz Rozwoju Kultury Fizycznej | Do 70% | Ciągły nabór | JST | Budowa i modernizacja obiektów sportowych |
@@ -318,7 +318,7 @@ Tak. Doświadczeni wykonawcy traktują pomoc przy wniosku jako inwestycję w rel
 
 ## Podsumowanie {#podsumowanie}
 
-Rok 2026 daje samorządom kilka możliwości pozyskania pieniędzy na infrastrukturę sportową. Program MSiT to najważniejsze źródło -- dofinansowanie do 80%, nabór w I kwartale.
+Rok 2026 daje samorządom kilka możliwości pozyskania pieniędzy na infrastrukturę sportową. Program MSiT to najważniejsze źródło -- dofinansowanie do 60%, nabór w I kwartale.
 
 Dobry wniosek wymaga rzetelnej wyceny, realistycznego harmonogramu i opisu wielofunkcyjnego obiektu. Wykonawca z doświadczeniem w JST może przygotować te dokumenty bezpłatnie.
 

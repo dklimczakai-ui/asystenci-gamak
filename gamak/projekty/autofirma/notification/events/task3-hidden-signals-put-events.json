@@ -1,0 +1,32 @@
+[
+  {
+    "EventBusName": "autofirma-notification-hub-prod",
+    "Source": "autofirma.project",
+    "DetailType": "notification.signal.received",
+    "Detail": "{\"source_system\":\"PROJECT_STATUS\",\"source_type\":\"deadline_risk\",\"title\":\"Padel Raze Chrzanow: termin w dokumentacji jest po dacie\",\"summary\":\"Testowy sygnal z pliku statusu: termin dokumentow dla Chrzanowa byl zapisany na 2026-05-15, a dzis jest 2026-05-18. To wymaga sprawdzenia, czy temat jest zamkniety albo czy nadal blokuje decyzje.\",\"raw_payload_ref\":\"file://dane/projekty-status.md#Padel Raze Chrzanow\",\"priority\":92,\"category\":\"URGENT\",\"suggested_action\":\"PM albo CEO ma potwierdzic status Chrzanowa: zamkniete, wyslane, albo nadal ryzyko.\",\"owner\":\"PM/CEO\",\"status\":\"NEW\",\"created_at\":\"2026-05-18T11:20:00Z\",\"dedup_key\":\"PROJECT_STATUS#padel_chrzanow_deadline#2026-05-18\",\"test\":true}"
+  },
+  {
+    "EventBusName": "autofirma-notification-hub-prod",
+    "Source": "autofirma.mail",
+    "DetailType": "notification.signal.received",
+    "Detail": "{\"source_system\":\"MAIL\",\"source_type\":\"draft_quality\",\"title\":\"MAILE: niski acceptance rate draftow\",\"summary\":\"Testowy sygnal z metryk projektu: feedback pokazuje 94 wpisy, w tym 54 DRAFT_REJECTED i 13 DRAFT_ACCEPTED. To sugeruje, ze drafty wymagaja korekty logiki albo promptu.\",\"raw_payload_ref\":\"file://dane/projekty-status.md#MAILE feedback\",\"priority\":78,\"category\":\"ACTION\",\"suggested_action\":\"CTO i CSO maja sprawdzic najczestsze powody odrzucen i dopisac reguly do generatora draftow.\",\"owner\":\"CTO/CSO\",\"status\":\"NEW\",\"created_at\":\"2026-05-18T11:21:00Z\",\"dedup_key\":\"MAIL#draft_quality_low_acceptance#2026-05-18\",\"test\":true}"
+  },
+  {
+    "EventBusName": "autofirma-notification-hub-prod",
+    "Source": "autofirma.cloudcso",
+    "DetailType": "notification.signal.received",
+    "Detail": "{\"source_system\":\"CLOUDCSO\",\"source_type\":\"learning_pattern\",\"title\":\"Cloud CSO: support mylony ze sprzedaza\",\"summary\":\"Testowy sygnal z raportu uczenia: system ma wzorzec mylenia supportu i customer success z okazjami sprzedazowymi.\",\"raw_payload_ref\":\"file://dane/projekty-status.md#Cloud CSO Learning\",\"priority\":74,\"category\":\"ACTION\",\"suggested_action\":\"Dodac twardy filtr: reklamacje, serwis i customer success nie sa leadem bez intencji zakupu.\",\"owner\":\"CTO/CSO\",\"status\":\"NEW\",\"created_at\":\"2026-05-18T11:22:00Z\",\"dedup_key\":\"CLOUDCSO#support_false_positive_pattern#2026-05-18\",\"test\":true}"
+  },
+  {
+    "EventBusName": "autofirma-notification-hub-prod",
+    "Source": "autofirma.analytics",
+    "DetailType": "notification.signal.received",
+    "Detail": "{\"source_system\":\"ANALYTICS\",\"source_type\":\"gsc_indexing_check\",\"title\":\"Padel Raze blog: sprawdz indeksacje artykulu o padlu\",\"summary\":\"Testowy sygnal z pliku marki/padel-raze/website/blog/co-to-jest-padel.html. Artykul ma canonical https://padelraze.com/blog/co-to-jest-padel i powinien wejsc do kontroli GSC/SEO po publikacji.\",\"raw_payload_ref\":\"file://marki/padel-raze/website/blog/co-to-jest-padel.html#canonical\",\"priority\":63,\"category\":\"ACTION\",\"suggested_action\":\"CMO lub PM ma sprawdzic GSC: indeksacja, sitemap, klikniecia i ewentualne bledy rich results.\",\"owner\":\"CMO/PM\",\"status\":\"NEW\",\"created_at\":\"2026-05-18T11:23:00Z\",\"dedup_key\":\"ANALYTICS#padel_blog_co_to_jest_padel_gsc#2026-05-18\",\"test\":true}"
+  },
+  {
+    "EventBusName": "autofirma-notification-hub-prod",
+    "Source": "autofirma.costsec",
+    "DetailType": "notification.signal.received",
+    "Detail": "{\"source_system\":\"COSTSEC\",\"source_type\":\"security_deadline\",\"title\":\"COSTSEC: JWT validation ma deadline 2026-05-22\",\"summary\":\"Testowy sygnal z aktualnego statusu projektu: R6 ma zamknac JWT validation i twarde odrzucanie requestow bez prawidlowego tokenu do 2026-05-22.\",\"raw_payload_ref\":\"file://dane/projekty-status.md#R6 triage\",\"priority\":86,\"category\":\"ACTION\",\"suggested_action\":\"CTO ma potwierdzic, czy walidacja JWT jest juz wdrozona, przetestowana i opisana w logu testow.\",\"owner\":\"CTO\",\"status\":\"NEW\",\"created_at\":\"2026-05-18T11:24:00Z\",\"dedup_key\":\"COSTSEC#jwt_validation_deadline#2026-05-18\",\"test\":true}"
+  }
+]

@@ -1,9 +1,25 @@
 # PENDING ACTIONS — po sesji warsztatowej 2026-05-04
 
 **Data utworzenia:** 2026-05-04 (na koniec sesji COSTSEC v0.1 → v1.2)
+**Ostatnia aktualizacja:** 2026-05-11 (yolo session @cto — R1 follow-up po deadline +4 dni)
 **Cel:** jeden plik z **wszystkim co czeka** po zbudowaniu COSTSEC. Następna sesja CTO (nowe okno) ma to w kontekście — wystarczy zacząć od tego pliku.
 
 Format pozycji: **Nr • Kategoria • Co • Dlaczego • Kto robi • Trigger / termin**
+
+---
+
+## 🚨 STAN R1 FOLLOW-UP NA 2026-05-11 (+4 DNI PO DEADLINE)
+
+Deadline z `2026-05-05_A1_A2_walkthrough.md` § Deadlines: **2026-05-07 22:00**. Dziś **2026-05-11 = +4 dni** opóźnienia.
+
+| Pozycja | Status | Konsekwencja opóźnienia |
+|---|---|---|
+| A1 (audyt FTP CF) | ⏳ pending — brak pliku `2026-05-05_A1_audyt_ftp_cf.md` | Jeśli logi CF mają retention <30d, mogą zniknąć z panelu — wtedy support ticket |
+| A2 (audyt OAuth GH) | ⏳ pending — brak pliku `2026-05-05_A2_audyt_oauth_gh.md` | GitHub nie ma retencji, OAuth audit zawsze możliwy |
+| RODO Art. 33 | ⏳ pending — brak wpisu w `decyzje.md` | Jeśli A1 lub A2 wykażą problem → zgłaszamy z opóźnieniem + wyjaśnieniem (Art. 33 ust. 1 "bez zbędnej zwłoki") |
+| D1 (backup recovery codes MFA) | ⏳ pending — niewerifikowalne przez API | **WAŻNE:** Root MFA fizycznie ON (sekcja H2 PASS 2026-05-11). D1 dotyczy WYŁĄCZNIE backupu recovery codes |
+
+**Werdykt CTO 2026-05-11:** ryzyko realne **nie wzrosło** (CloudTrail clean, S3 audit clean 7/7 buckets encrypted+versioned, brak anomalii billing, baseline J1-J10 = 10/10 PASS). A1+A2 zostają jako due diligence — wykonaj DZIŚ ~10 min.
 
 ---
 
@@ -11,7 +27,7 @@ Format pozycji: **Nr • Kategoria • Co • Dlaczego • Kto robi • Trigger 
 
 | # | Co | Dlaczego | Czas | Termin |
 |---|-----|----------|------|--------|
-| **D1** | Sprawdź czy MFA seed root AWS jest w bezpiecznym backupie (sejf / menadżer haseł / pendrive zaszyfrowany) | Utrata = utrata całego konta AWS = utrata 9 Lambd, 4 DDB, 1816 PII, EC2 trading, Secrets Manager. Jedyny CZERWONY z audytu. | 5 min | **W ciągu 7 dni** |
+| **D1** | Sprawdź czy MFA seed root AWS jest w bezpiecznym backupie (sejf / menadżer haseł / pendrive zaszyfrowany) | Utrata urządzenia MFA = utrata dostępu do root = utrata całego konta AWS. **Root MFA jest WŁĄCZONE** (potwierdzone przez API 2026-05-11), brakuje TYLKO offline backup recovery codes. | 5 min | **Zaległe od 2026-05-11** |
 
 ---
 
@@ -25,7 +41,7 @@ Format pozycji: **Nr • Kategoria • Co • Dlaczego • Kto robi • Trigger 
 | ~~**B3+B4**~~ | ~~`git filter-repo --invert-paths inbox_test.json` (oryginalna z 21 PII) + force push~~ | ✅ **WYKONANE 2026-05-05 04:20** | Phase 1 invert-paths, plik usunięty z całej historii |
 | **NEW: A1** | Audyt logów CyberFolks: FTP login attempts w okresie 2026-05-04 → 05-05 — czy w ekspozycji 18h ktoś nieautoryzowany próbował FTP | ⏳ TAK Daniela (~5 min, panel CF lub support) — **walkthrough gotowy:** `audits/2026-05-05_A1_A2_walkthrough.md` § A1 (deadline 2026-05-07 22:00) | R1 incident follow-up |
 | **NEW: A2** | github.com/settings/applications: czy są nieoczekiwane OAuth tokens z scope `repo` | ⏳ TAK Daniela (~3 min, manual) — **walkthrough gotowy:** `audits/2026-05-05_A1_A2_walkthrough.md` § A2 (deadline 2026-05-07 22:00) | R1 incident follow-up |
-| ~~**NEW: A4**~~ | ~~Skan `beauty/.claude/settings.local.json`~~ | ✅ **WYKONANE 2026-05-05** (yolo session) — plik 7 linii, 1 allowlist `Bash(aws sts *)`, ZERO bash history, ZERO sekretów. CLEAN. |
+| ~~**NEW: A4**~~ | ~~Skan `beauty/.claude/settings.local.json`~~ | ✅ **WYKONANE 2026-05-05** (yolo session) — plik 7 linii, 1 allowlist `Bash(aws sts *)`, ZERO bash history, ZERO sekretów. CLEAN. **Follow-up R15 2026-05-11:** plik zdjęty z indeksu Git (`git rm --cached`), zostaje lokalnie i jest ignorowany przez `.gitignore`; ponowny skan sekretów: 0 trafień. |
 | ~~**NEW: A6**~~ | ~~Procedura GITHUB.md — rozszerzenie sekcji "Procedura kryzysowa" o pre-flight checklist filter-repo (10-krokowa, R17 kandydat)~~ | ✅ **WYKONANE 2026-05-05** (yolo session) — `GITHUB.md` § Krok 4.0 + 4.1 + 4.2 + 4.3 dopisane, 10 kroków pre-flight checklist + audit raport sections. |
 | ~~**NEW: A7**~~ | ~~Pre-commit hook (TruffleHog/git-secrets)~~ | ✅ **v1.0 WDROŻONE 2026-05-05** (yolo session) — bash script `costsec/scripts/git-hooks/pre-commit` (filename blacklist + 12 secret patterns + R1 incident patterns + PII PL telefon), aktywowany przez `git config core.hooksPath`. Dług R6 do v1.1 TruffleHog: trigger = pierwszy false negative który v1.0 puścił. |
 | ~~**NEW: A8**~~ | ~~Skan `deploy.zip.bak`~~ | ✅ **WYKONANE 2026-05-05** (yolo session) — plik już usunięty (rm -f w settings.local.json allowlist). Brak. |
@@ -61,10 +77,10 @@ Format pozycji: **Nr • Kategoria • Co • Dlaczego • Kto robi • Trigger 
 
 | # | Co | Z czego wyniki | Akcja |
 |---|-----|------------------|-------|
-| **Y6** | Throttling API Gateway `mail-notify-api` (3 routes) — 100 RPS / burst 200 | ~~Audyt 2026-05-04~~ → ZWERYFIKOWANE 2026-05-04 wieczorem (N5 close): stage `$default` ma `RouteSettings: {}`, korzysta z account-level default **10 000 RPS / 5 000 burst**. Wszystkie 3 routes `AuthorizationType: NONE`. Konkretny baseline ustalony. | D-MAILE-3 — wymaga osobnego TAK + code review `mail-agent-api` Lambda czy auth check istnieje. |
+| ~~**Y6**~~ | ~~Throttling API Gateway `mail-notify-api` (3 routes) — 100 RPS / burst 200~~ | ✅ **ZAMKNIĘTE 2026-05-11** — stage `$default` API `jb69vusexb`: `ThrottlingRateLimit=100`, `ThrottlingBurstLimit=200`, `DetailedMetricsEnabled=true`. `mail-agent-api` ma Bearer token auth z AWS Secrets Manager (`mail-agent-api-token`). Test prod: bez tokena `401`, z tokenem `200`. | D-MAILE-3 wdrożone. API GW route nadal `AuthorizationType: NONE`, ale auth jest egzekwowany w kodzie Lambdy. |
 | **Y7** | Skan CVE w paczkach Python (`pip-audit` lub `safety check`) na Lambdy | Audyt 2026-05-04 — V14 supply chain nieaudytowany | Dodać do CI lub manualnie raz na kwartał |
 | **Y9** | Sanityzacja prompt injection w `mail-processor` + `mail-drafter` (XML tags wokół body) | Audyt 2026-05-04 — V1 mityguje DRAFT protocol, ale brak structural defense | Zmiana w kodzie Lambdy + deploy + osobny TAK |
-| **Y10 NEW** | EC2 trading-scanner EBS root volume nie zaszyfrowany (`vol-080ad0415870361f5`, 8GB gp3) | **NOWE** — sesja YOLO 2026-05-04 wieczorem (N6 close). NARUSZA V5. Encrypted: false, KmsKeyId: null. | Plan rollback: 1) snapshot, 2) create encrypted volume z snap, 3) EC2 stop → detach old → attach new → start (~5 min downtime), 4) test scanner, 5) delete old volume po 7d. Wymaga osobnego TAK Daniela + R4 backup. |
+| ~~**Y10 NEW**~~ | ~~EC2 trading-scanner EBS root volume nie zaszyfrowany (`vol-080ad0415870361f5`, 8GB gp3)~~ | ✅ **ZAMKNIĘTE 2026-05-11** — root zmigrowany na szyfrowany EBS `vol-055fca8d090d34a38` (`Encrypted=true`, `/dev/xvda`, `DeleteOnTermination=true`). Instancja `i-077c2802ffdf4b818` działa, status checks `ok`, SSM health OK. | Stary wolumen `vol-080ad0415870361f5` odłączony, otagowany jako rollback `DeleteAfterReview=2026-05-18`. Usunąć po review, jeśli przez 7 dni brak problemów. |
 | **AWS-INV** | ~~Sync `aws-inventory.md` (root) — drift od 28.04~~ | ~~Audyt 2026-05-04~~ | ✅ **ZAMKNIĘTE 2026-05-04 wieczorem** (sesja YOLO). Sekcja "USLUGI UZYWANE" zaktualizowana — 9 Lambd, 4 DDB, 8 S3, 3 Secrets, 1 API GW (3 routes), 5 cron, 19 alarmów, 1 EC2, 1 SNS, 1 dashboard, 6 Bedrock models, X-Ray 9/9. |
 | **R6 #7** | Review 14+ historycznych TODO w `maile/docs/CHANGELOG.md` (linie 233, 285, 594, +inne) | R6 baseline scan 2026-05-04 — pre-R6 wpisy bez daty końca | Decyzja per pozycja: zamknąć / data końca / oznaczyć jako stałe |
 | **TEST-PAYLOAD** | ~~Sprawdzić 4 untracked pliki: `mail-drafter/test_payload.json`, `test_payload2.json`, `test_resp.json`, `test_resp2.json`~~ | ~~Wykryte w `git status` 2026-05-04~~ | ✅ **ZAMKNIĘTE 2026-05-04 wieczorem** (sesja YOLO). Skan: 0 sekretów, 0 PII zewn., 3/4 plików CZYSTE, 1/4 (`test_resp2.json`) DANE WRAŻLIWE BIZNESOWE. `.gitignore` rozszerzony o patterny `**/lambda/*/test_payload*.json` + `**/lambda/*/test_resp*.json`. Pełny raport: `audits/2026-05-04_test_payload_skan.md`. **Pozostała decyzja N1/N2/N3** (sanitize/delete/zostaw) dla `test_resp2.json` — czeka na Daniela. |
@@ -76,8 +92,10 @@ Format pozycji: **Nr • Kategoria • Co • Dlaczego • Kto robi • Trigger 
 
 | Data | Co | Plik output |
 |------|-----|-------------|
-| **2026-05-08 piątek** | Pierwszy weekly secure check (rytuał #2 + krok 2.A drift report + krok 2.B R6 skan) | `costsec/audits/2026-05-08_secure_aws_weekly.md` + mail tygodniowy do właściciela |
-| **2026-05-11 poniedziałek** | Pierwszy weekly cost check (rytuał #1) | `costsec/audits/2026-05-11_cost_aws_weekly.md` |
+| ~~**2026-05-08 piątek**~~ | ~~Weekly secure check (rytuał #2)~~ | ✅ **WYKONANE 2026-05-11 RETRO** — `2026-05-08_secure_aws_weekly.md` (J1-J10 PASS, baseline 10/10) |
+| ~~**2026-05-11 poniedziałek**~~ | ~~Weekly cost check (rytuał #1)~~ | ✅ **WYKONANE 2026-05-11** — `2026-05-11_cost_aws_weekly.md` (ZIELONE, 0 drift, MTD ~$0 net) |
+| **2026-05-15 piątek** | Drugi weekly secure check | `2026-05-15_secure_aws_weekly.md` |
+| **2026-05-18 poniedziałek** | Drugi weekly cost check | `2026-05-18_cost_aws_weekly.md` |
 | **2026-06-05 piątek** | Monthly cloud_safety sync (rytuał #4) + monthly secrets rotation review (rytuał #3) | `costsec/audits/2026-06-05_sync_cloud_safety.md` + `2026-06-05_secrets_rotation.md` |
 | **2026-08-05** | Re-evaluacja decyzji Q3 (kierunek przepływu cloud_safety — czy zostajemy przy Opcji D czy odwracamy na pełny pointer Opcja B) | Decyzja w `decyzje.md` (root) |
 

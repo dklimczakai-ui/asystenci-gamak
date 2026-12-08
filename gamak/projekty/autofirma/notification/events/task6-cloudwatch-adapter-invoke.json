@@ -1,0 +1,38 @@
+{
+  "version": "0",
+  "id": "task6-cloudwatch-synthetic",
+  "detail-type": "CloudWatch Alarm State Change",
+  "source": "aws.cloudwatch",
+  "account": "098456445101",
+  "time": "2026-05-18T10:05:00Z",
+  "region": "eu-central-1",
+  "resources": [
+    "arn:aws:cloudwatch:eu-central-1:098456445101:alarm:notification-ingest-signal-errors"
+  ],
+  "detail": {
+    "alarmName": "notification-ingest-signal-errors",
+    "state": {
+      "value": "ALARM",
+      "reason": "[TEST] synthetic alarm state change for Notification Hub CloudWatch adapter"
+    },
+    "previousState": {
+      "value": "OK",
+      "reason": "Synthetic previous state"
+    },
+    "configuration": {
+      "metrics": [
+        {
+          "metricStat": {
+            "metric": {
+              "namespace": "AWS/Lambda",
+              "name": "Errors",
+              "dimensions": {
+                "FunctionName": "notification-ingest-signal"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

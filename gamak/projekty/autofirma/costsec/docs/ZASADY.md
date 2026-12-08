@@ -455,6 +455,12 @@ W odróżnieniu od Części 1 (twarde) i 2 (progi), tutaj **dopisujemy nowe zasa
   - **Jak sprawdzamy:** Każdy audit raport incydentu PRZED commit przechodzi G2 skan (procedura GITHUB.md) — `grep -nE "<wzorce sekretów>"` plus `grep -nE "@(?!example\.com)|\\+48 [0-9]{3}"`. Plus checklist w nagłówku raportu: "Czy raport zawiera literalne sekrety/PII? Jeśli TAK — STOP i sanitize". Audyt monthly: review wszystkich plików w `costsec/audits/` pod kątem literalnych wartości.
   - **Trigger aktywacji jako twarda R18:** drugi meta-incident (audit z literalnymi sekretami/PII) ALBO osobne TAK Daniela po review tego incydentu. Plus L8 z `audits/2026-05-04_R1_incident.md`.
 
+- **R19 — Draft sprzedażowy AI zawsze przez bramkę jakości i decyzję właściciela** *(propozycja z rejestracji CLOUDCSO 2026-05-11, status: **do decyzji właściciela**)*
+  - **Treść:** Każdy draft sprzedażowy wygenerowany przez AI, zanim trafi do wysyłki albo decyzji właściciela, musi przejść obowiązkowy quality gate. Bramka zwraca `PASS`, `POPRAW` albo `STOP`. `PASS` dopuszcza draft do decyzji Daniela. `POPRAW` wymaga poprawionej wersji i ponownej bramki. `STOP` blokuje draft i wymaga analizy reguł.
+  - **Dlaczego chroni biznes:** AI może zmyślić cenę, termin, rabat, gwarancję, case study, dostępność albo produkt aktywny. Może też ulec prompt injection z maila klienta albo pomylić sprzedaż GAMAK z bizneszai.pl. Jedna zła odpowiedź do JST lub klienta B2B może stworzyć ryzyko formalne, handlowe i reputacyjne.
+  - **Jak sprawdzamy:** Każdy system generujący drafty sprzedażowe ma w karcie `SYSTEMY.md` opis bramki jakości. W CLOUDCSO obowiązuje `docs/AGENT_HARNESS_QUALITY_GATE.md`: checklista CSO, zgodność z Ghostem, fake data check i symulacja klienta. Audyt sprawdza, czy drafty mają status `PASS` przed decyzją właściciela.
+  - **Trigger aktywacji jako twarda R19:** pierwsza integracja CLOUDCSO z MAILE albo pierwszy pipeline AWS generujący drafty sprzedażowe na realnych mailach.
+
 Te kandydaci wchodzą do Części 1 dopiero **gdy się staną nieuniknione**, nie wcześniej.
 
 ---

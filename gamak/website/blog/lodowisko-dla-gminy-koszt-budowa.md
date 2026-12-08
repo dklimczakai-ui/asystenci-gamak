@@ -14,7 +14,7 @@ estimated_read_time: "8 min"
 
 # Lodowisko dla gminy -- ile kosztuje i jak zbudować krok po kroku
 
-**TL;DR:** Budowa lodowiska syntetycznego dla gminy kosztuje od 300 tys. do 2 mln PLN w zależności od wielkości i wyposażenia. Program MSiT pokrywa do 80% kosztów. Cały proces -- od wniosku o dofinansowanie po oddanie obiektu -- trwa 12-18 miesięcy.
+**TL;DR:** Budowa lodowiska syntetycznego dla gminy kosztuje od 300 tys. do 2 mln PLN w zależności od wielkości i wyposażenia. Program MSiT pokrywa do 60% kosztów. Cały proces -- od wniosku o dofinansowanie po oddanie obiektu -- trwa 12-18 miesięcy.
 
 ## Spis treści
 - [Dlaczego gminy budują lodowiska](#dlaczego-gminy-buduja-lodowiska)
@@ -158,7 +158,7 @@ Po zakończeniu budowy następuje odbiór techniczny. Wykonawca szkoli operator�
 
 ## Dofinansowanie -- skąd wziąć pieniądze {#dofinansowanie}
 
-Większość gmin nie buduje lodowisk wyłącznie z własnego budżetu. Dostępne są programy, które pokrywają nawet 80% kosztów.
+Większość gmin nie buduje lodowisk wyłącznie z własnego budżetu. Dostępne są programy, które pokrywają nawet 60% kosztów.
 
 ### Program MSiT (Ministerstwo Sportu i Turystyki)
 
@@ -190,7 +190,7 @@ Od 300 tys. PLN za małe lodowisko rekreacyjne (15x20 m) do 2 mln PLN za pełnow
 
 **Czy gmina musi budować lodowisko z własnych środków?**
 
-Nie. Programy MSiT pokrywają do 80% kosztów. Dostępne są też środki z Polskiego Ładu i funduszy UE. Większość gmin finansuje lodowiska z dofinansowań -- wkład własny to zazwyczaj 20-50%.
+Nie. Programy MSiT pokrywają do 60% kosztów. Dostępne są też środki z Polskiego Ładu i funduszy UE. Większość gmin finansuje lodowiska z dofinansowań -- wkład własny to zazwyczaj 20-50%.
 
 **Ile trwa budowa lodowiska?**
 
@@ -216,7 +216,7 @@ Lodowisko sezonowe (bez zadaszenia, bez trwałych fundamentów) zazwyczaj nie wy
 
 ## Podsumowanie {#podsumowanie}
 
-Lodowisko dla gminy to inwestycja w zakresie 300 tys. - 2 mln PLN, z dostępnym dofinansowaniem do 80%. Roczne koszty utrzymania lodowiska syntetycznego to 80-145 tys. PLN -- o połowę mniej niż tradycyjnego. Obiekt można zaprojektować tak, żeby służył mieszkańcom przez cały rok.
+Lodowisko dla gminy to inwestycja w zakresie 300 tys. - 2 mln PLN, z dostępnym dofinansowaniem do 60%. Roczne koszty utrzymania lodowiska syntetycznego to 80-145 tys. PLN -- o połowę mniej niż tradycyjnego. Obiekt można zaprojektować tak, żeby służył mieszkańcom przez cały rok.
 
 Najważniejsze decyzje to: wielkość tafli, typ nawierzchni (całoroczna czy sezonowa) i zakres zaplecza. Resztę można dostosować w trakcie projektowania.
 

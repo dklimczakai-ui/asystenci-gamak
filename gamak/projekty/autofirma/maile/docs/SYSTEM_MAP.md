@@ -3,9 +3,19 @@
 > Dokument dla Daniela, żebyś **wiedział co masz**, gdzie szukać konkretnych rzeczy,
 > dlaczego coś istnieje i jak tego użyć.
 >
-> Ostatnia aktualizacja: 2026-04-28
+> Ostatnia aktualizacja: 2026-05-11
 
----
+  ---
+
+## CLOUDCSO POPRAW loop v1
+
+Od 2026-05-12 MAILE PWA ma obslugiwac nie tylko zapis decyzji Cloud CSO, ale tez podglad i poprawke draftu:
+
+- `GET /agent/cloudcso` - lista bezpiecznych metadanych decyzji,
+- `GET /agent/cloudcso/draft` - podglad aktualnej wersji draftu z prywatnego S3 po Bearer auth,
+- `POST /agent/cloudcso/action` - `TAK`, `POPRAW`, `NIE`; `POPRAW` tworzy nowa wersje draftu i uruchamia Agent Harness Quality Gate.
+
+MAILE nadal nie wysyla nic w ramach Cloud CSO. To jest kanal decyzji i podgladu, nie kanal auto-send.
 
 ## 1. ARCHITEKTURA W 30 SEKUND
 
@@ -53,7 +63,7 @@
                                   ▼               │
                        Lambda mail-agent-api      │
                        send/reject/archive/amend/ │
-                       propose                    │
+                       propose/history            │
                                   │               │
                                   ▼               │
                        Gmail API (send_reply,     │
@@ -70,7 +80,39 @@
        • Lambda mail-historical-miner (sob 07:00 UTC) → klasyfikuje stare maile biuro.gamak
        • Lambda mail-extraction-engine (codz 09:00 UTC) → facts do S3
        • Lambda mail-gmail-watch-renew (codz 06:00 UTC) → odnawia Gmail watch (TTL 7d)
+       • Lambda mail-draft-janitor (co 30 min) → sprząta zombie Gmail drafts
 ```
+
+---
+
+## 1.A CLOUDCSO jako warstwa sprzedażowa
+
+CLOUDCSO jest downstream od MAILE, nie zamiennikiem MAILE.
+
+Przepływ docelowy:
+
+```text
+MAILE klasyfikuje i przechowuje sygnały
+        |
+        v
+CLOUDCSO analizuje wybrane LEAD/KLIENT
+        |
+        v
+Agent Harness Quality Gate: PASS / POPRAW / STOP
+        |
+        v
+Daniel podejmuje decyzję: TAK / POPRAW / NIE
+```
+
+Zasady:
+- MAILE pozostaje źródłem dostępu do skrzynek i DRAFT protocol.
+- CLOUDCSO korzysta z MAILE jako źródła sygnałów sprzedażowych.
+- CLOUDCSO nie zmienia konfiguracji MAILE bez osobnego OK Daniela.
+- CLOUDCSO nie wysyła maili i nie archiwizuje wiadomości.
+- CLOUDCSO nie zapisuje CRM bez osobnego OK.
+- Każdy draft sprzedażowy musi przejść Agent Harness Quality Gate przed decyzją właściciela.
+
+Karta systemu CLOUDCSO jest w `gamak/projekty/autofirma/costsec/docs/SYSTEMY.md`.
 
 ---
 
@@ -78,7 +120,10 @@
 
 | Co potrzebuję | Gdzie | Jak |
 |---|---|---|
-| **Lista draftów czekających na moją decyzję** | DDB `mail-drafts` (status=PENDING) | `curl https://jb69vusexb.execute-api.eu-central-1.amazonaws.com/agent/inbox` |
+| **Panel PWA do obsługi maili** | CloudFront `gamak-mail-pwa` | `https://d1bdg0m4gbjeu1.cloudfront.net/` |
+| **Lista draftów czekających na moją decyzję** | DDB `mail-drafts` (status=PENDING) | `GET /agent/inbox` z Bearer token |
+| **Historia decyzji** | DDB `mail-drafts` (status SENT/REJECTED/AMENDED/DISCARDED) | `GET /agent/history` z Bearer token |
+| **Zdalne decyzje Cloud CSO** | DDB `cloudcso-decisions` | Zakładka `CSO` w PWA albo `GET /agent/cloudcso` + `POST /agent/cloudcso/action` z Bearer token |
 | **Treść konkretnego maila przed klasyfikacją** | DDB `mail-emails` po `message_id` | `aws dynamodb query --table-name mail-emails --key-condition "message_id = :m" --expression-attribute-values '{":m":{"S":"19dc..."}}'` |
 | **Auto-zarchiwizowane maile (Daniel ich nie widział w INBOX)** | DDB `mail-emails` filter `status=AUTO_ARCHIVED` | `aws dynamodb scan --table-name mail-emails --filter "status=:s" --values '{":s":{"S":"AUTO_ARCHIVED"}}'` |
 | **Wysłane drafty (Daniel zatwierdził, Lambda wysłała)** | DDB `mail-drafts` filter `status=SENT` | scan z filter |
@@ -96,53 +141,76 @@
 
 Wszystko leci na URL: `https://jb69vusexb.execute-api.eu-central-1.amazonaws.com`
 
+**Ważne od 2026-05-11:** endpointy `/agent/*` wymagają Bearer token. Token jest w AWS Secrets Manager jako `mail-agent-api-token`. Nie wpisuj tokena do dokumentacji ani do chatu. Panel PWA zapyta o token lokalnie i zapisze go w przeglądarce.
+
+Przykłady curl zakładają, że token masz w lokalnej zmiennej środowiskowej:
+
+```powershell
+$env:MAIL_AGENT_TOKEN = "<wklej_lokalnie_token_z_menedzera_hasel_lub_Secrets_Manager>"
+```
+
+Najprościej używać PWA: `https://d1bdg0m4gbjeu1.cloudfront.net/`.
+
 ### Pokaż drafty czekające na decyzję
-```bash
-curl https://jb69vusexb.execute-api.eu-central-1.amazonaws.com/agent/inbox
+```powershell
+curl.exe https://jb69vusexb.execute-api.eu-central-1.amazonaws.com/agent/inbox `
+  -H "Authorization: Bearer $env:MAIL_AGENT_TOKEN"
 ```
 Zwraca JSON z listą: draft_id, reply_to, subject, body_preview, tone, sanity_issues, tokens.
 
+### Pokaż historię decyzji
+```powershell
+curl.exe https://jb69vusexb.execute-api.eu-central-1.amazonaws.com/agent/history `
+  -H "Authorization: Bearer $env:MAIL_AGENT_TOKEN"
+```
+
 ### Wyślij draft (po review)
-```bash
+```powershell
 # Najpierw DRY-RUN (zero side effects, pokazuje co BYŁOBY wysłane)
-curl -X POST https://jb69vusexb.execute-api.eu-central-1.amazonaws.com/agent/action \
-  -H "Content-Type: application/json" \
+curl.exe -X POST https://jb69vusexb.execute-api.eu-central-1.amazonaws.com/agent/action `
+  -H "Authorization: Bearer $env:MAIL_AGENT_TOKEN" `
+  -H "Content-Type: application/json" `
   -d '{"action":"send","draft_id":"...","dry_run":true}'
 
 # Realna wysyłka
-curl -X POST https://jb69vusexb.execute-api.eu-central-1.amazonaws.com/agent/action \
-  -H "Content-Type: application/json" \
+curl.exe -X POST https://jb69vusexb.execute-api.eu-central-1.amazonaws.com/agent/action `
+  -H "Authorization: Bearer $env:MAIL_AGENT_TOKEN" `
+  -H "Content-Type: application/json" `
   -d '{"action":"send","draft_id":"..."}'
 ```
 Po `send`: Gmail wysyła reply, oryginalny mail archiwizowany, draft → SENT, feedback DRAFT_ACCEPTED.
 
 ### Odrzuć draft (zły — nie podoba mi się)
-```bash
-curl -X POST https://jb69vusexb.execute-api.eu-central-1.amazonaws.com/agent/action \
-  -H "Content-Type: application/json" \
+```powershell
+curl.exe -X POST https://jb69vusexb.execute-api.eu-central-1.amazonaws.com/agent/action `
+  -H "Authorization: Bearer $env:MAIL_AGENT_TOKEN" `
+  -H "Content-Type: application/json" `
   -d '{"action":"reject","draft_id":"..."}'
 ```
 Po `reject`: draft → REJECTED, feedback DRAFT_REJECTED. Mail oryginalny zostaje w INBOX.
 
 ### Popraw draft (re-draft z hintem)
-```bash
-curl -X POST https://jb69vusexb.execute-api.eu-central-1.amazonaws.com/agent/action \
-  -H "Content-Type: application/json" \
+```powershell
+curl.exe -X POST https://jb69vusexb.execute-api.eu-central-1.amazonaws.com/agent/action `
+  -H "Authorization: Bearer $env:MAIL_AGENT_TOKEN" `
+  -H "Content-Type: application/json" `
   -d '{"action":"amend","draft_id":"...","hint":"Pisz Tatusiu zamiast Tato, dodaj że Wojtek może pisać bezpośrednio"}'
 ```
 Po `amend`: stary draft → AMENDED, NOWY draft → PENDING z uwzględnionym hintem.
 
 ### Archiwizuj oryginalny mail bez wysyłania
-```bash
-curl -X POST https://jb69vusexb.execute-api.eu-central-1.amazonaws.com/agent/action \
-  -H "Content-Type: application/json" \
+```powershell
+curl.exe -X POST https://jb69vusexb.execute-api.eu-central-1.amazonaws.com/agent/action `
+  -H "Authorization: Bearer $env:MAIL_AGENT_TOKEN" `
+  -H "Content-Type: application/json" `
   -d '{"action":"archive","draft_id":"..."}'
 ```
 
 ### Propose action (zapisz task / decyzję / fakt do S3 — synced ręcznie do plan.md/decyzje.md)
-```bash
-curl -X POST https://jb69vusexb.execute-api.eu-central-1.amazonaws.com/agent/action \
-  -H "Content-Type: application/json" \
+```powershell
+curl.exe -X POST https://jb69vusexb.execute-api.eu-central-1.amazonaws.com/agent/action `
+  -H "Authorization: Bearer $env:MAIL_AGENT_TOKEN" `
+  -H "Content-Type: application/json" `
   -d '{"action":"propose","type":"task","title":"Follow-up Karpacz","content":"Gmina Karpacz prosi o ofertę 2027","priority":"high"}'
 ```
 Type opcje: `task`, `decision`, `crm_note`, `fact`, `context`. Każdy idzie do `s3://gamak-mail-archive/proposed-actions/{type}/YYYY-MM-DD/{uuid}.md`.
@@ -168,14 +236,15 @@ Type opcje: `task`, `decision`, `crm_note`, `fact`, `context`. Każdy idzie do `
 
 ---
 
-## 5. KTÓRA LAMBDA ROBI CO (8 LAMBD)
+## 5. KTÓRA LAMBDA ROBI CO (9 LAMBD)
 
 | Lambda | Trigger | Robi |
 |---|---|---|
-| `mail-notify-receiver` | API GW push z Pub/Sub | Parsuje payload, decoduje base64, wpycha do SQS |
-| `mail-processor` | SQS event source mapping LUB manual `aws lambda invoke` | Klasyfikuje (RULES R0-R6 + Bedrock Haiku fallback), AUTO_ARCHIVE jeśli INFO/NEWSLETTER/TRANSACTIONAL conf≥0.9, PutItem do mail-emails |
+| `mail-notify-receiver` | API GW push z Pub/Sub | Parsuje payload, opcjonalnie weryfikuje Pub/Sub OIDC JWT (`JWT_VALIDATION_MODE=off/warn/required`), decoduje base64, wpycha do SQS |
+| `mail-processor` | SQS event source mapping LUB manual `aws lambda invoke` | Klasyfikuje (RULES R0-R6 + Bedrock Haiku fallback), AUTO_ARCHIVE jeśli INFO/NEWSLETTER/TRANSACTIONAL conf≥0.9, PutItem do mail-emails, SNS alert dla nowych `HIGH_AMOUNT` bez PII |
 | `mail-drafter` | Manual invoke z `message_id` | Czyta ghost.md/profil.md/mail_context_updates.md z S3 (dynamic), generuje draft Bedrock Sonnet 4.6, post-process em-dash, PutItem do mail-drafts |
-| `mail-agent-api` | API GW HTTP (`/agent/inbox`, `/agent/action`) | Router: send/reject/archive/amend/propose. Wykonuje akcję na Gmail + DDB updates + feedback writer |
+| `mail-agent-api` | API GW HTTP (`/agent/inbox`, `/agent/history`, `/agent/action`) | Router: send/reject/archive/amend/propose. Wykonuje akcję na Gmail + DDB updates + feedback writer. Dociąga z `mail-emails` tylko flagi `vip_flag`/`high_amount_flag` dla badge w PWA |
+| `mail-draft-janitor` | Cron co 30 min | Sprząta zombie Gmail drafts i stare drafty, które nie powinny już wisieć w Gmailu |
 | `mail-feedback-analyzer` | Cron niedz 20:00 UTC | Scan mail-feedback ostatnich 7d, generuje raport S3 + SNS |
 | `mail-gmail-watch-renew` | Cron codz 06:00 UTC | Renew Gmail watch dla wszystkich `gmail-oauth-*` sekretów |
 | `mail-historical-miner` | Cron sob 07:00 UTC + manual | Sweep biuro.gamak ostatnich 7d, klasyfikuje + extract contacts |
@@ -196,11 +265,14 @@ Pierwsza linia: "Tatusiu," (NIE "Tato", NIE "Wiesławie")
 ```
 Drafter (Bedrock Sonnet 4.6) czyta ten plik dynamicznie z S3 + ghost.md i stosuje regułę.
 
-### Dlaczego Drafter pisze BEZ em-dash?
-Sonnet 4.6 lubi em-dash z training data, mimo instrukcji. Drafter ma POST-PROCESSING — po Bedrock response, replace `—` na `, ` automatycznie (funkcja `post_process_body` w lambda_function.py).
+### Dlaczego Drafter pilnuje stopki i stylu?
+Od 2026-05-05 `mail-drafter` dokleja stopkę systemowo, czyści korporacyjne podpisy modelu i pilnuje stylu z `mail_context_updates.md`. Em-dash nie jest już automatycznie wycinany, bo realne maile Daniela czasem go używają.
 
 ### Dlaczego niektóre maile są AUTO_ARCHIVED bez mojej decyzji?
 INFO/NEWSLETTER/TRANSACTIONAL z **classification_confidence >= 0.9** → mail-processor woła `removeLabel INBOX` w Gmail + status=AUTO_ARCHIVED w DDB. **Próg 0.9 jest bezpieczny** (rules R0-R3 mają 1.0, Bedrock zwraca 0.9-0.95 dla pewnych klasyfikacji). LEAD/KLIENT/PERSONAL **NIGDY** nie są auto-archive (wymagają review).
+
+### Co się dzieje przy mailu z kwotą >50k?
+`mail-processor` wykrywa kwoty przez `extract_high_amount()`, zapisuje `high_amount_flag=True` i `high_amount_value` do `mail-emails`, a PWA pokazuje badge `KWOTA >50k`. Od 2026-05-11 nowe wykrycia publikują też SNS alert `MAILE: KWOTA >50k` do `gamak-mail-alerts`. Alert celowo nie zawiera tematu, nadawcy ani treści maila.
 
 ### Co zrobić jeśli Drafter pisze coś czego bym nie wysłał?
 1. `action: reject` → mark draft REJECTED + feedback DRAFT_REJECTED. Drafter nie wyśle.
@@ -219,7 +291,7 @@ INFO/NEWSLETTER/TRANSACTIONAL z **classification_confidence >= 0.9** → mail-pr
 | DDB PAY_PER_REQUEST | ~$0.10 | małe tabele, dużo idempotent skip |
 | S3 (context + archive) | ~$0.10 | <1 GB total |
 | Lambda invocations | ~$0 | free tier wystarczy |
-| CloudWatch Logs (retention 14d) | ~$0.50 | 8 Lambd |
+| CloudWatch Logs (retention 14d) | ~$0.50 | 9 Lambd |
 | API Gateway HTTP | ~$0 | free tier dla małego ruchu |
 | SQS / SNS / EventBridge | ~$0 | free tier |
 | **TOTAL** | **~$13/mies** | dominuje Bedrock Sonnet (drafty z full context) |
@@ -240,7 +312,8 @@ INFO/NEWSLETTER/TRANSACTIONAL z **classification_confidence >= 0.9** → mail-pr
 ## 9. CO TY DOTYKASZ (manualne)
 
 - **Decyzja co z draftem** — `send`, `reject`, `archive`, `amend`
-- **Propose actions** — `task/decision/crm_note/fact` → S3 → ręczne kopiowanie do plan.md/decyzje.md/CRM
+- **Propose actions** — `task/decision/crm_note/fact` → S3 → `scripts/apply_proposed_actions.py` aplikuje do plan.md/decyzje.md/mail_context_updates po manualnym review
+- **Raport jakości maili** — `python projekty/autofirma/maile/scripts/mail_metrics_report.py --days 7` (bez tematów, treści, nadawców i odbiorców)
 - **Curating mail_context_updates.md** — gdy zauważysz że Drafter źle pisze do kogoś, dorzuć regułę
 - **Sync context do S3** — `python projekty/autofirma/maile/scripts/sync_context_to_s3.py` po większych zmianach w `gamak/dane/`
 
@@ -268,4 +341,4 @@ A: Lambdy nie trzymają, są stateless. **Maile są w DDB `mail-emails`** (subje
 
 ---
 
-*Ostatnia aktualizacja: 2026-04-28 (CTO — pełna mapa systemu po Faza 3 implement)*
+*Ostatnia aktualizacja: 2026-05-11 (CTO — Bearer auth dla `/agent/*`, PWA auth, PWA badge VIP/KWOTA, SNS alert HIGH_AMOUNT bez PII, 9 Lambd, raport metryk bez PII, aktualizacja curl recipes)*

@@ -1,0 +1,26 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "WriteOwnLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:eu-central-1:098456445101:log-group:/aws/lambda/deep-research-runner:*"
+    },
+    {
+      "Sid": "ReadGeminiSecretOnly",
+      "Effect": "Allow",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": "arn:aws:secretsmanager:eu-central-1:098456445101:secret:autofirma-deep-research-gemini-api-key-*"
+    },
+    {
+      "Sid": "PutNotificationEventsOnly",
+      "Effect": "Allow",
+      "Action": "events:PutEvents",
+      "Resource": "arn:aws:events:eu-central-1:098456445101:event-bus/autofirma-notification-hub-prod"
+    }
+  ]
+}

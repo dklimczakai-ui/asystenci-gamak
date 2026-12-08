@@ -1,0 +1,1911 @@
+﻿{
+    "Items": [
+        {
+            "summary": {
+                "S": "Mail zostal zakwalifikowany do odpowiedzi. Hub nie zapisuje tresci ani danych prywatnych."
+            },
+            "created_at": {
+                "S": "2026-05-18T08:44:44.450062+00:00"
+            },
+            "source_system": {
+                "S": "MAIL"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T08:44:45Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Sprawdz draft w MAILE PWA i wyslij dopiero po jawnej zgodzie wlasciciela."
+            },
+            "priority": {
+                "N": "75"
+            },
+            "raw_payload_ref": {
+                "S": "ddb://mail-emails/19e3a41dcf3fd5e2"
+            },
+            "expires_at": {
+                "N": "1794645885"
+            },
+            "dedup_key": {
+                "S": "MAIL#draft_candidate#19e3a41dcf3fd5e2"
+            },
+            "test": {
+                "BOOL": false
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T08:44:44.450062+00:00#MAIL#draft_candidate#19e3a41dcf3fd5e2"
+            },
+            "owner": {
+                "S": "Daniel"
+            },
+            "source_type": {
+                "S": "draft_candidate"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "MAIL: draft odpowiedzi gotowy do review"
+            }
+        },
+        {
+            "summary": {
+                "S": "Gemini zwr�ci� odpowied� bez mo�liwego do zapisania JSON."
+            },
+            "created_at": {
+                "S": "2026-05-18T09:44:39Z"
+            },
+            "source_system": {
+                "S": "DEEP_RESEARCH"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T09:44:40Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Przejrzyj wynik researchu i doprecyzuj prompt albo parser sygna��w."
+            },
+            "priority": {
+                "N": "70"
+            },
+            "raw_payload_ref": {
+                "S": "gemini://gemini-2.5-flash/2026-05-18/d2f2b05c735eabb0"
+            },
+            "expires_at": {
+                "N": "1794649480"
+            },
+            "dedup_key": {
+                "S": "aa615b846e645e0104e8"
+            },
+            "test": {
+                "BOOL": false
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T09:44:39Z#aa615b846e645e0104e8"
+            },
+            "owner": {
+                "S": "CTO/CMO"
+            },
+            "source_type": {
+                "S": "research_summary_fallback"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Deep Research: wynik Gemini wymaga r�cznego review"
+            }
+        },
+        {
+            "summary": {
+                "S": "Analiza danych z medi�w spo�eczno�ciowych i ankiet klient�w wskazuje na rosn�ce zapotrzebowanie na zorganizowane zaj�cia grupowe oraz eventy sportowe, szczeg�lnie w�r�d m�odszych grup wiekowych."
+            },
+            "created_at": {
+                "S": "2026-05-18T09:46:17Z"
+            },
+            "source_system": {
+                "S": "DEEP_RESEARCH"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T09:46:18Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Opracowa� nowe pakiety zaj�� grupowych i kalendarz event�w sportowych, promuj�c je w mediach spo�eczno�ciowych."
+            },
+            "priority": {
+                "N": "50"
+            },
+            "raw_payload_ref": {
+                "S": "gemini://gemini-2.5-flash/2026-05-18/d2f2b05c735eabb0"
+            },
+            "expires_at": {
+                "N": "1794649578"
+            },
+            "dedup_key": {
+                "S": "37b38c0c639848d1e966"
+            },
+            "test": {
+                "BOOL": false
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T09:46:17Z#37b38c0c639848d1e966"
+            },
+            "owner": {
+                "S": "CMO"
+            },
+            "source_type": {
+                "S": "customer_feedback, social_media"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Wzrost zainteresowania zaj�ciami grupowymi i eventami sportowymi"
+            }
+        },
+        {
+            "summary": {
+                "S": "Rynek padla w Polsce ro�nie wyk�adniczo, z prognozami podwojenia liczby kort�w w ci�gu najbli�szych 2 lat. Ministerstwo Sportu i Turystyki og�osi�o program dotacji na budow� nowych obiekt�w sportowych, w tym kort�w do padla."
+            },
+            "created_at": {
+                "S": "2026-05-18T09:46:17Z"
+            },
+            "source_system": {
+                "S": "DEEP_RESEARCH"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T09:46:18Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Zbada� mo�liwo�ci aplikowania o dotacje MSiT oraz opracowa� strategi� ekspansji na rynek padla."
+            },
+            "priority": {
+                "N": "50"
+            },
+            "raw_payload_ref": {
+                "S": "gemini://gemini-2.5-flash/2026-05-18/d2f2b05c735eabb0"
+            },
+            "expires_at": {
+                "N": "1794649578"
+            },
+            "dedup_key": {
+                "S": "6b6044344e2535091ffe"
+            },
+            "test": {
+                "BOOL": false
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T09:46:17Z#6b6044344e2535091ffe"
+            },
+            "owner": {
+                "S": "CEO"
+            },
+            "source_type": {
+                "S": "market_analysis, grant_program"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Dynamiczny rozw�j rynku padla w Polsce i dotacje MSiT na korty"
+            }
+        },
+        {
+            "summary": {
+                "S": "Jeden z g��wnych konkurent�w w bran�y sportowej wdro�y� innowacyjny system zarz�dzania rezerwacjami i dost�pem do obiekt�w, wykorzystuj�cy AI do optymalizacji harmonogram�w."
+            },
+            "created_at": {
+                "S": "2026-05-18T09:46:17Z"
+            },
+            "source_system": {
+                "S": "DEEP_RESEARCH"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T09:46:18Z"
+            },
+            "priority": {
+                "N": "50"
+            },
+            "suggested_action": {
+                "S": "Przeprowadzi� analiz� rynkow� dost�pnych rozwi�za� technologicznych i oceni� potencja� wdro�enia podobnych system�w."
+            },
+            "raw_payload_ref": {
+                "S": "gemini://gemini-2.5-flash/2026-05-18/d2f2b05c735eabb0"
+            },
+            "expires_at": {
+                "N": "1786873578"
+            },
+            "dedup_key": {
+                "S": "7e26976e7b2134f4a5e0"
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "test": {
+                "BOOL": false
+            },
+            "category": {
+                "S": "INFO"
+            },
+            "sk": {
+                "S": "2026-05-18T09:46:17Z#7e26976e7b2134f4a5e0"
+            },
+            "owner": {
+                "S": "CTO"
+            },
+            "source_type": {
+                "S": "competitor_analysis, tech_blog"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Nowe technologie w zarz�dzaniu obiektami sportowymi u konkurencji"
+            }
+        },
+        {
+            "summary": {
+                "S": "```json [ { \"source_type\": \"market_analysis, government_funding\", \"title\": \"Rynek padla w Polsce ro�nie wyk�adniczo, MSiT oferuje dofinansowania dla JST\", \"summary\": \"Liczba kort�w padlowych w Polsce ro�nie dynamicznie, z prog ```json [ { \"source_type\": \"market_analysis, government_funding\", \"title\": \"Rynek padla w Polsce ro�nie wyk�adniczo, MSiT oferuje dofinansowania dla JST\", \"summary\": \"Liczba kort�w padlowych w Polsce ro�nie dynamicznie, z prog"
+            },
+            "created_at": {
+                "S": "2026-05-18T09:54:24Z"
+            },
+            "source_system": {
+                "S": "DEEP_RESEARCH"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T09:54:24Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Przejrzyj wynik researchu i doprecyzuj prompt albo parser sygna��w."
+            },
+            "priority": {
+                "N": "70"
+            },
+            "raw_payload_ref": {
+                "S": "gemini://gemini-2.5-flash/2026-05-18/d2f2b05c735eabb0"
+            },
+            "expires_at": {
+                "N": "1794650064"
+            },
+            "dedup_key": {
+                "S": "aa615b846e645e0104e8"
+            },
+            "test": {
+                "BOOL": false
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T09:54:24Z#aa615b846e645e0104e8"
+            },
+            "owner": {
+                "S": "CTO/CMO"
+            },
+            "source_type": {
+                "S": "research_summary_fallback"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Deep Research: wynik Gemini wymaga r�cznego review"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal: kolejka draftow w MAILE wymaga przegladu wlasciciela."
+            },
+            "created_at": {
+                "S": "2026-05-18T10:00:00Z"
+            },
+            "source_system": {
+                "S": "MAIL"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T08:31:34Z"
+            },
+            "priority": {
+                "N": "80"
+            },
+            "suggested_action": {
+                "S": "Otworz MAILE PWA i przejrzyj pending drafty."
+            },
+            "raw_payload_ref": {
+                "S": "ddb://mail-drafts/status/PENDING"
+            },
+            "expires_at": {
+                "N": "1780302694"
+            },
+            "dedup_key": {
+                "S": "MAIL#pending_drafts#2026-05-18"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T10:00:00Z#MAIL#pending_drafts#2026-05-18"
+            },
+            "owner": {
+                "S": "Daniel"
+            },
+            "source_type": {
+                "S": "pending_drafts"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Drafty mailowe czekaja na decyzje"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal: mail z flaga wysokiej kwoty nie powinien isc do auto-archive."
+            },
+            "created_at": {
+                "S": "2026-05-18T10:01:00Z"
+            },
+            "source_system": {
+                "S": "MAIL"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T08:31:34Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Zweryfikuj guard MAILE high_amount_flag -> never auto-archive."
+            },
+            "priority": {
+                "N": "95"
+            },
+            "raw_payload_ref": {
+                "S": "ddb://mail-emails/high_amount_flag"
+            },
+            "expires_at": {
+                "N": "1780302694"
+            },
+            "dedup_key": {
+                "S": "MAIL#high_amount_guard#2026-05-18"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "URGENT"
+            },
+            "sk": {
+                "S": "2026-05-18T10:01:00Z#MAIL#high_amount_guard#2026-05-18"
+            },
+            "owner": {
+                "S": "CTO"
+            },
+            "source_type": {
+                "S": "high_amount_guard"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Guard kwoty powyzej progu"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal: sprawdzic, czy auto-archive nie lapie VIP ani wysokich kwot."
+            },
+            "created_at": {
+                "S": "2026-05-18T10:02:00Z"
+            },
+            "source_system": {
+                "S": "MAIL"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T08:31:34Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Utrzymac cotygodniowy check jakosci auto-archive."
+            },
+            "priority": {
+                "N": "55"
+            },
+            "raw_payload_ref": {
+                "S": "ddb://mail-emails/status/AUTO_ARCHIVED"
+            },
+            "expires_at": {
+                "N": "1780302694"
+            },
+            "dedup_key": {
+                "S": "MAIL#auto_archive_quality#2026-05-18"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "INFO"
+            },
+            "sk": {
+                "S": "2026-05-18T10:02:00Z#MAIL#auto_archive_quality#2026-05-18"
+            },
+            "owner": {
+                "S": "CTO"
+            },
+            "source_type": {
+                "S": "auto_archive_quality"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Kontrola jakosci auto-archive"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal: w zakladce CSO moze czekac decyzja TAK, POPRAW albo NIE."
+            },
+            "created_at": {
+                "S": "2026-05-18T10:03:00Z"
+            },
+            "source_system": {
+                "S": "CLOUDCSO"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T08:31:34Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Sprawdz zakladke CSO w MAILE PWA."
+            },
+            "priority": {
+                "N": "85"
+            },
+            "raw_payload_ref": {
+                "S": "ddb://cloudcso-decisions/status/WAITING_OWNER_DECISION"
+            },
+            "expires_at": {
+                "N": "1780302694"
+            },
+            "dedup_key": {
+                "S": "CLOUDCSO#waiting_owner_decision#2026-05-18"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T10:03:00Z#CLOUDCSO#waiting_owner_decision#2026-05-18"
+            },
+            "owner": {
+                "S": "Daniel"
+            },
+            "source_type": {
+                "S": "waiting_owner_decision"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Cloud CSO czeka na decyzje"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal uczenia: support i customer success maja byc odrozniane od okazji sprzedazowych."
+            },
+            "created_at": {
+                "S": "2026-05-18T10:04:00Z"
+            },
+            "source_system": {
+                "S": "CLOUDCSO"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T08:31:34Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Utrzymac filtr: support nie jest CSO bez zapytania ofertowego."
+            },
+            "priority": {
+                "N": "45"
+            },
+            "raw_payload_ref": {
+                "S": "ddb://cloudcso-decisions/learning/support"
+            },
+            "expires_at": {
+                "N": "1780302694"
+            },
+            "dedup_key": {
+                "S": "CLOUDCSO#support_false_positive#2026-05-18"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "INFO"
+            },
+            "sk": {
+                "S": "2026-05-18T10:04:00Z#CLOUDCSO#support_false_positive#2026-05-18"
+            },
+            "owner": {
+                "S": "CSO"
+            },
+            "source_type": {
+                "S": "support_false_positive"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Support mylony ze sprzedaza"
+            }
+        },
+        {
+            "summary": {
+                "S": "Alarm CloudWatch zmienil stan z OK na ALARM. Powod: [TEST] synthetic alarm state change for Notification Hub CloudWatch adapter"
+            },
+            "created_at": {
+                "S": "2026-05-18T10:05:00Z"
+            },
+            "source_system": {
+                "S": "CLOUDWATCH"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T10:05:36Z"
+            },
+            "priority": {
+                "N": "90"
+            },
+            "suggested_action": {
+                "S": "Sprawdz alarm CloudWatch i logi powiazanej Lambdy, jesli stan to ALARM albo INSUFFICIENT_DATA."
+            },
+            "raw_payload_ref": {
+                "S": "cloudwatch://alarm/notification-ingest-signal-errors"
+            },
+            "expires_at": {
+                "N": "1780308336"
+            },
+            "dedup_key": {
+                "S": "57399a2c98e84a0ac1cd1801"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "URGENT"
+            },
+            "sk": {
+                "S": "2026-05-18T10:05:00Z#57399a2c98e84a0ac1cd1801"
+            },
+            "owner": {
+                "S": "CTO"
+            },
+            "source_type": {
+                "S": "alarm_state_change"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "CloudWatch: notification-ingest-signal-errors -> ALARM"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal: plan i mock-test JWT validation maja deadline 2026-05-22."
+            },
+            "created_at": {
+                "S": "2026-05-18T10:05:00Z"
+            },
+            "source_system": {
+                "S": "COSTSEC"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T08:31:34Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Przygotowac lokalny plan JWT validation bez deployu."
+            },
+            "priority": {
+                "N": "75"
+            },
+            "raw_payload_ref": {
+                "S": "file://projekty/autofirma/maile/docs/ROADMAP.md#R6"
+            },
+            "expires_at": {
+                "N": "1780302694"
+            },
+            "dedup_key": {
+                "S": "COSTSEC#jwt_validation#2026-05-22"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T10:05:00Z#COSTSEC#jwt_validation#2026-05-22"
+            },
+            "owner": {
+                "S": "CTO"
+            },
+            "source_type": {
+                "S": "weekly_secure_finding"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "JWT validation dla mail-notify-receiver"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal: kolejne historyczne TODO w MAILE powinny dostac status albo deadline."
+            },
+            "created_at": {
+                "S": "2026-05-18T10:06:00Z"
+            },
+            "source_system": {
+                "S": "COSTSEC"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T08:31:34Z"
+            },
+            "suggested_action": {
+                "S": "Zaplanowac nastepny R6 batch."
+            },
+            "priority": {
+                "N": "50"
+            },
+            "raw_payload_ref": {
+                "S": "file://projekty/autofirma/README.md#COSTSEC"
+            },
+            "expires_at": {
+                "N": "1780302694"
+            },
+            "dedup_key": {
+                "S": "COSTSEC#r6_debt#2026-05-18"
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "test": {
+                "BOOL": true
+            },
+            "category": {
+                "S": "INFO"
+            },
+            "sk": {
+                "S": "2026-05-18T10:06:00Z#COSTSEC#r6_debt#2026-05-18"
+            },
+            "owner": {
+                "S": "COSTSEC"
+            },
+            "source_type": {
+                "S": "r6_debt"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Kolejny R6 triage"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal CloudWatch: alarm bledu Lambdy powinien trafiac do Huba jako URGENT."
+            },
+            "created_at": {
+                "S": "2026-05-18T10:07:00Z"
+            },
+            "source_system": {
+                "S": "CLOUDWATCH"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T08:31:34Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Po MVP podpiac realne alarmy CloudWatch do EventBridge."
+            },
+            "priority": {
+                "N": "90"
+            },
+            "raw_payload_ref": {
+                "S": "cloudwatch://alarm/lambda-error-test"
+            },
+            "expires_at": {
+                "N": "1780302694"
+            },
+            "dedup_key": {
+                "S": "CLOUDWATCH#lambda_error_alarm_test#2026-05-18"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "URGENT"
+            },
+            "sk": {
+                "S": "2026-05-18T10:07:00Z#CLOUDWATCH#lambda_error_alarm_test#2026-05-18"
+            },
+            "owner": {
+                "S": "CTO"
+            },
+            "source_type": {
+                "S": "lambda_error_alarm_test"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Testowy alarm bledu Lambdy"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal: GA4 properties i Measurement IDs sa potrzebne dla domen z warsztatu S5."
+            },
+            "created_at": {
+                "S": "2026-05-18T10:08:00Z"
+            },
+            "source_system": {
+                "S": "ANALYTICS"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T08:31:34Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Daniel zaklada GA4 properties, CTO wstawia tagi po otrzymaniu ID."
+            },
+            "priority": {
+                "N": "65"
+            },
+            "raw_payload_ref": {
+                "S": "file://dane/warsztaty-s3-s6-status.md#S5"
+            },
+            "expires_at": {
+                "N": "1780302694"
+            },
+            "dedup_key": {
+                "S": "ANALYTICS#ga4_missing#2026-05-18"
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "test": {
+                "BOOL": true
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T10:08:00Z#ANALYTICS#ga4_missing#2026-05-18"
+            },
+            "owner": {
+                "S": "Daniel"
+            },
+            "source_type": {
+                "S": "ga4_missing"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "GA4 nadal do podpiecia"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal: przyszle raporty Gemini albo Grok moga wrzucac skroty wnioskow do Huba."
+            },
+            "created_at": {
+                "S": "2026-05-18T10:09:00Z"
+            },
+            "source_system": {
+                "S": "DEEP_RESEARCH"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T08:31:34Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Po MVP ustalic format recznego eksportu researchu."
+            },
+            "priority": {
+                "N": "40"
+            },
+            "raw_payload_ref": {
+                "S": "manual://deep-research/test/2026-05-18"
+            },
+            "expires_at": {
+                "N": "1780302694"
+            },
+            "dedup_key": {
+                "S": "DEEP_RESEARCH#research_signal#2026-05-18"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "INFO"
+            },
+            "sk": {
+                "S": "2026-05-18T10:09:00Z#DEEP_RESEARCH#research_signal#2026-05-18"
+            },
+            "owner": {
+                "S": "CTO"
+            },
+            "source_type": {
+                "S": "research_signal"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Testowy insight z researchu"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal z pliku statusu: termin dokumentow dla Chrzanowa byl zapisany na 2026-05-15, a dzis jest 2026-05-18. To wymaga sprawdzenia, czy temat jest zamkniety albo czy nadal blokuje decyzje."
+            },
+            "created_at": {
+                "S": "2026-05-18T11:20:00Z"
+            },
+            "source_system": {
+                "S": "PROJECT_STATUS"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T09:07:15Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "PM albo CEO ma potwierdzic status Chrzanowa: zamkniete, wyslane, albo nadal ryzyko."
+            },
+            "priority": {
+                "N": "92"
+            },
+            "raw_payload_ref": {
+                "S": "file://dane/projekty-status.md#Padel Raze Chrzanow"
+            },
+            "expires_at": {
+                "N": "1780304835"
+            },
+            "dedup_key": {
+                "S": "PROJECT_STATUS#padel_chrzanow_deadline#2026-05-18"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "URGENT"
+            },
+            "sk": {
+                "S": "2026-05-18T11:20:00Z#PROJECT_STATUS#padel_chrzanow_deadline#2026-05-18"
+            },
+            "owner": {
+                "S": "PM/CEO"
+            },
+            "source_type": {
+                "S": "deadline_risk"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Padel Raze Chrzanow: termin w dokumentacji jest po dacie"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal z metryk projektu: feedback pokazuje 94 wpisy, w tym 54 DRAFT_REJECTED i 13 DRAFT_ACCEPTED. To sugeruje, ze drafty wymagaja korekty logiki albo promptu."
+            },
+            "created_at": {
+                "S": "2026-05-18T11:21:00Z"
+            },
+            "source_system": {
+                "S": "MAIL"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T09:07:15Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "CTO i CSO maja sprawdzic najczestsze powody odrzucen i dopisac reguly do generatora draftow."
+            },
+            "priority": {
+                "N": "78"
+            },
+            "raw_payload_ref": {
+                "S": "file://dane/projekty-status.md#MAILE feedback"
+            },
+            "expires_at": {
+                "N": "1780304835"
+            },
+            "dedup_key": {
+                "S": "MAIL#draft_quality_low_acceptance#2026-05-18"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T11:21:00Z#MAIL#draft_quality_low_acceptance#2026-05-18"
+            },
+            "owner": {
+                "S": "CTO/CSO"
+            },
+            "source_type": {
+                "S": "draft_quality"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "MAILE: niski acceptance rate draftow"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal z raportu uczenia: system ma wzorzec mylenia supportu i customer success z okazjami sprzedazowymi."
+            },
+            "created_at": {
+                "S": "2026-05-18T11:22:00Z"
+            },
+            "source_system": {
+                "S": "CLOUDCSO"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T09:07:15Z"
+            },
+            "suggested_action": {
+                "S": "Dodac twardy filtr: reklamacje, serwis i customer success nie sa leadem bez intencji zakupu."
+            },
+            "priority": {
+                "N": "74"
+            },
+            "raw_payload_ref": {
+                "S": "file://dane/projekty-status.md#Cloud CSO Learning"
+            },
+            "expires_at": {
+                "N": "1780304835"
+            },
+            "dedup_key": {
+                "S": "CLOUDCSO#support_false_positive_pattern#2026-05-18"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T11:22:00Z#CLOUDCSO#support_false_positive_pattern#2026-05-18"
+            },
+            "owner": {
+                "S": "CTO/CSO"
+            },
+            "source_type": {
+                "S": "learning_pattern"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Cloud CSO: support mylony ze sprzedaza"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal z pliku marki/padel-raze/website/blog/co-to-jest-padel.html. Artykul ma canonical https://padelraze.com/blog/co-to-jest-padel i powinien wejsc do kontroli GSC/SEO po publikacji."
+            },
+            "created_at": {
+                "S": "2026-05-18T11:23:00Z"
+            },
+            "source_system": {
+                "S": "ANALYTICS"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T09:07:15Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "CMO lub PM ma sprawdzic GSC: indeksacja, sitemap, klikniecia i ewentualne bledy rich results."
+            },
+            "priority": {
+                "N": "63"
+            },
+            "raw_payload_ref": {
+                "S": "file://marki/padel-raze/website/blog/co-to-jest-padel.html#canonical"
+            },
+            "expires_at": {
+                "N": "1780304835"
+            },
+            "dedup_key": {
+                "S": "ANALYTICS#padel_blog_co_to_jest_padel_gsc#2026-05-18"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T11:23:00Z#ANALYTICS#padel_blog_co_to_jest_padel_gsc#2026-05-18"
+            },
+            "owner": {
+                "S": "CMO/PM"
+            },
+            "source_type": {
+                "S": "gsc_indexing_check"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Padel Raze blog: sprawdz indeksacje artykulu o padlu"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal z aktualnego statusu projektu: R6 ma zamknac JWT validation i twarde odrzucanie requestow bez prawidlowego tokenu do 2026-05-22."
+            },
+            "created_at": {
+                "S": "2026-05-18T11:24:00Z"
+            },
+            "source_system": {
+                "S": "COSTSEC"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T09:07:15Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "CTO ma potwierdzic, czy walidacja JWT jest juz wdrozona, przetestowana i opisana w logu testow."
+            },
+            "priority": {
+                "N": "86"
+            },
+            "raw_payload_ref": {
+                "S": "file://dane/projekty-status.md#R6 triage"
+            },
+            "expires_at": {
+                "N": "1780304835"
+            },
+            "dedup_key": {
+                "S": "COSTSEC#jwt_validation_deadline#2026-05-18"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T11:24:00Z#COSTSEC#jwt_validation_deadline#2026-05-18"
+            },
+            "owner": {
+                "S": "CTO"
+            },
+            "source_type": {
+                "S": "security_deadline"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "COSTSEC: JWT validation ma deadline 2026-05-22"
+            }
+        },
+        {
+            "summary": {
+                "S": "Test integracji COSTSEC z Notification Hub po aktualizacji karty systemu, alarmow i reguly CloudWatch adaptera. Bez sekretow i bez prywatnych payloadow."
+            },
+            "created_at": {
+                "S": "2026-05-18T12:00:00Z"
+            },
+            "source_system": {
+                "S": "COSTSEC"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T11:58:23Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Sprawdz, czy karta COSTSEC i alarmy Notification Hub sa kompletne po wdrozeniu."
+            },
+            "priority": {
+                "N": "70"
+            },
+            "raw_payload_ref": {
+                "S": "costsec://SYSTEMY.md#KARTA-4-NOTIFICATION"
+            },
+            "expires_at": {
+                "N": "1780315103"
+            },
+            "dedup_key": {
+                "S": "COSTSEC#costsec_registry_drift#NOTIFICATION#2026-05-18-task8"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T12:00:00Z#COSTSEC#costsec_registry_drift#NOTIFICATION#2026-05-18-task8"
+            },
+            "owner": {
+                "S": "CTO"
+            },
+            "source_type": {
+                "S": "costsec_registry_drift"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "COSTSEC widzi Notification Hub"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal bez PII: klasyfikator nie ma pewnosci, czy to notyfikacja, transakcja czy korespondencja."
+            },
+            "created_at": {
+                "S": "2026-05-18T12:00:00Z"
+            },
+            "source_system": {
+                "S": "MAIL"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T10:25:32Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Zostaw mail w INBOX i dopisz regule klasyfikacji po review."
+            },
+            "priority": {
+                "N": "70"
+            },
+            "raw_payload_ref": {
+                "S": "sample://mail-system-notification/unknown-review"
+            },
+            "expires_at": {
+                "N": "1780309532"
+            },
+            "dedup_key": {
+                "S": "MAIL#classifier_unknown#sample#unknown-review"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T12:00:00Z#MAIL#classifier_unknown#sample#unknown-review"
+            },
+            "owner": {
+                "S": "CTO"
+            },
+            "source_type": {
+                "S": "classifier_unknown"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "MAIL: niejednoznaczna notyfikacja do poprawy regul"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal bez PII: mail wyglada jak alert kosztowy wymagajacy przegladu wlasciciela."
+            },
+            "created_at": {
+                "S": "2026-05-18T12:00:00Z"
+            },
+            "source_system": {
+                "S": "MAIL"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T10:25:32Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Sprawdz w MAIL, czy alert kosztowy wymaga ograniczenia uzycia albo decyzji budzetowej."
+            },
+            "priority": {
+                "N": "85"
+            },
+            "raw_payload_ref": {
+                "S": "sample://mail-system-notification/aws-budget-forecast"
+            },
+            "expires_at": {
+                "N": "1780309532"
+            },
+            "dedup_key": {
+                "S": "MAIL#system_notification#sample#aws-budget-forecast"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T12:00:00Z#MAIL#system_notification#sample#aws-budget-forecast"
+            },
+            "owner": {
+                "S": "CTO"
+            },
+            "source_type": {
+                "S": "system_notification"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "MAIL: alert kosztowy z maila-systemu"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal bez PII: mail transakcyjny wyglada jak dokument kosztowy do zaksięgowania albo decyzji."
+            },
+            "created_at": {
+                "S": "2026-05-18T12:00:00Z"
+            },
+            "source_system": {
+                "S": "MAIL"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T10:25:32Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Sprawdz dokument w MAIL. Nie archiwizuj automatycznie, jesli jest kwota, termin lub zalacznik."
+            },
+            "priority": {
+                "N": "78"
+            },
+            "raw_payload_ref": {
+                "S": "sample://mail-system-notification/invoice-review"
+            },
+            "expires_at": {
+                "N": "1780309532"
+            },
+            "dedup_key": {
+                "S": "MAIL#system_notification#sample#invoice-review"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T12:00:00Z#MAIL#system_notification#sample#invoice-review"
+            },
+            "owner": {
+                "S": "CEO"
+            },
+            "source_type": {
+                "S": "system_notification"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "MAIL: faktura lub proforma do kontroli"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal bez PII: mail z portalu zakupowego wyglada jak zmiana terminu lub statusu postepowania."
+            },
+            "created_at": {
+                "S": "2026-05-18T12:00:00Z"
+            },
+            "source_system": {
+                "S": "MAIL"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T10:25:32Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Sprawdz portal lub PWA MAIL i zdecyduj, czy temat wymaga reakcji dzisiaj."
+            },
+            "priority": {
+                "N": "88"
+            },
+            "raw_payload_ref": {
+                "S": "sample://mail-system-notification/procurement-deadline"
+            },
+            "expires_at": {
+                "N": "1780309532"
+            },
+            "dedup_key": {
+                "S": "MAIL#system_notification#sample#procurement-deadline"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T12:00:00Z#MAIL#system_notification#sample#procurement-deadline"
+            },
+            "owner": {
+                "S": "PM"
+            },
+            "source_type": {
+                "S": "system_notification"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "MAIL: portal zakupowy zmienil termin"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal bez PII: mail wyglada jak automatyczna notyfikacja formularza albo lead z portalu."
+            },
+            "created_at": {
+                "S": "2026-05-18T12:00:00Z"
+            },
+            "source_system": {
+                "S": "MAIL"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T10:25:32Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Sprawdz, czy to lead lub feedback strony. Mail zostaje w INBOX przy srednim confidence."
+            },
+            "priority": {
+                "N": "82"
+            },
+            "raw_payload_ref": {
+                "S": "sample://mail-system-notification/form-lead"
+            },
+            "expires_at": {
+                "N": "1780309532"
+            },
+            "dedup_key": {
+                "S": "MAIL#system_notification_review#sample#form-lead"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T12:00:00Z#MAIL#system_notification_review#sample#form-lead"
+            },
+            "owner": {
+                "S": "CSO"
+            },
+            "source_type": {
+                "S": "system_notification_review"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "MAIL: powiadomienie z formularza kontaktowego"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal bez PII: mail transakcyjny bez pilnej decyzji, dobry kandydat do label plus archive po teście."
+            },
+            "created_at": {
+                "S": "2026-05-18T12:00:00Z"
+            },
+            "source_system": {
+                "S": "MAIL"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T10:25:32Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Policz jako informację. Auto-archive dopiero po teście 20 maili i osobnym OK."
+            },
+            "priority": {
+                "N": "45"
+            },
+            "raw_payload_ref": {
+                "S": "sample://mail-system-notification/transactional-info"
+            },
+            "expires_at": {
+                "N": "1780309532"
+            },
+            "dedup_key": {
+                "S": "MAIL#transactional_notice#sample#transactional-info"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "INFO"
+            },
+            "sk": {
+                "S": "2026-05-18T12:00:00Z#MAIL#transactional_notice#sample#transactional-info"
+            },
+            "owner": {
+                "S": "MAIL"
+            },
+            "source_type": {
+                "S": "transactional_notice"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "MAIL: awizo lub potwierdzenie bez decyzji"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal bez realnego wywolania Gemini/Grok. Research powinien raz dziennie szukac nowych szans sprzedazowych dla kortow padel, nawierzchni i infrastruktury sportowej JST."
+            },
+            "created_at": {
+                "S": "2026-05-18T12:10:00Z"
+            },
+            "source_system": {
+                "S": "DEEP_RESEARCH"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T09:15:22Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Po dostarczeniu sekretu Gemini albo Grok uruchomic realny research dla zapytan: nowe przetargi, JST, padel, nawierzchnie sportowe, lodowiska."
+            },
+            "priority": {
+                "N": "78"
+            },
+            "raw_payload_ref": {
+                "S": "plan://deep-research/gamak-sales-opportunities"
+            },
+            "expires_at": {
+                "N": "1780305322"
+            },
+            "dedup_key": {
+                "S": "DEEP_RESEARCH#sales_opportunity_test#2026-05-18"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T12:10:00Z#DEEP_RESEARCH#sales_opportunity_test#2026-05-18"
+            },
+            "owner": {
+                "S": "CSO/PM"
+            },
+            "source_type": {
+                "S": "sales_opportunity_test"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Deep Research test: monitoring BZP/UZP pod Padel Raze"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal bez realnego wywolania Gemini/Grok. Research moze codziennie proponowac tematy contentu dla GAMAK, Padel Raze, NS Pro i Sport Ice na bazie zmian w branzy i pytan JST."
+            },
+            "created_at": {
+                "S": "2026-05-18T12:11:00Z"
+            },
+            "source_system": {
+                "S": "DEEP_RESEARCH"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T09:15:22Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "CMO ma wybrac 1 temat tygodniowo do publikacji, po wlaczeniu realnego API."
+            },
+            "priority": {
+                "N": "45"
+            },
+            "raw_payload_ref": {
+                "S": "plan://deep-research/content-linkedin-jst"
+            },
+            "expires_at": {
+                "N": "1780305322"
+            },
+            "dedup_key": {
+                "S": "DEEP_RESEARCH#content_idea_test#2026-05-18"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "INFO"
+            },
+            "sk": {
+                "S": "2026-05-18T12:11:00Z#DEEP_RESEARCH#content_idea_test#2026-05-18"
+            },
+            "owner": {
+                "S": "CMO"
+            },
+            "source_type": {
+                "S": "content_idea_test"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Deep Research test: tematy LinkedIn dla infrastruktury sportowej"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal techniczny. W AWS Secrets Manager nie znaleziono sekretu dla Gemini ani Grok, wiec realny cloud research nie zostal uruchomiony."
+            },
+            "created_at": {
+                "S": "2026-05-18T12:12:00Z"
+            },
+            "source_system": {
+                "S": "DEEP_RESEARCH"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T09:15:22Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Wlasciciel musi wybrac Gemini albo Grok i zatwierdzic utworzenie sekretu w AWS Secrets Manager bez ujawniania wartosci w repo."
+            },
+            "priority": {
+                "N": "82"
+            },
+            "raw_payload_ref": {
+                "S": "aws://secretsmanager/eu-central-1/missing/autofirma-deep-research-gemini-api-key"
+            },
+            "expires_at": {
+                "N": "1780305322"
+            },
+            "dedup_key": {
+                "S": "DEEP_RESEARCH#missing_secret#2026-05-18"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T12:12:00Z#DEEP_RESEARCH#missing_secret#2026-05-18"
+            },
+            "owner": {
+                "S": "CTO/Daniel"
+            },
+            "source_type": {
+                "S": "owner_decision_test"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Deep Research test: brak sekretu Gemini/Grok blokuje realny research"
+            }
+        },
+        {
+            "summary": {
+                "S": "Testowy sygnal bez realnego wywolania Gemini/Grok. Research moze szukac pomyslow na lead magnety dla koordynatorow sportu i JST, np. checklisty kosztow, dotacji i ryzyk realizacji obiektow."
+            },
+            "created_at": {
+                "S": "2026-05-18T12:13:00Z"
+            },
+            "source_system": {
+                "S": "DEEP_RESEARCH"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T09:15:22Z"
+            },
+            "priority": {
+                "N": "58"
+            },
+            "suggested_action": {
+                "S": "Po wlaczeniu realnego API wybrac 1 lead magnet i przekazac do CMO/CSO do walidacji."
+            },
+            "raw_payload_ref": {
+                "S": "plan://deep-research/lead-magnet-jst"
+            },
+            "expires_at": {
+                "N": "1780305322"
+            },
+            "dedup_key": {
+                "S": "DEEP_RESEARCH#lead_magnet_test#2026-05-18"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "INFO"
+            },
+            "sk": {
+                "S": "2026-05-18T12:13:00Z#DEEP_RESEARCH#lead_magnet_test#2026-05-18"
+            },
+            "owner": {
+                "S": "CMO/CSO"
+            },
+            "source_type": {
+                "S": "lead_magnet_test"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Deep Research test: lead magnet dla JST"
+            }
+        },
+        {
+            "summary": {
+                "S": "Daniel wybral Gemini dla Deep Research. Realne uruchomienie jest nadal zablokowane, bo w AWS Secrets Manager nie ma sekretu autofirma-deep-research-gemini-api-key."
+            },
+            "created_at": {
+                "S": "2026-05-18T12:25:00Z"
+            },
+            "source_system": {
+                "S": "DEEP_RESEARCH"
+            },
+            "ingested_at": {
+                "S": "2026-05-18T09:23:02Z"
+            },
+            "status": {
+                "S": "NEW"
+            },
+            "suggested_action": {
+                "S": "Dostarcz klucz Gemini i zatwierdz utworzenie sekretu w AWS Secrets Manager. Nie wklejac wartosci klucza do plikow projektu ani logow."
+            },
+            "priority": {
+                "N": "84"
+            },
+            "raw_payload_ref": {
+                "S": "aws://secretsmanager/eu-central-1/planned/autofirma-deep-research-gemini-api-key"
+            },
+            "expires_at": {
+                "N": "1780305782"
+            },
+            "dedup_key": {
+                "S": "DEEP_RESEARCH#gemini_provider_selected#2026-05-18"
+            },
+            "test": {
+                "BOOL": true
+            },
+            "reviewed_at": {
+                "S": ""
+            },
+            "category": {
+                "S": "ACTION"
+            },
+            "sk": {
+                "S": "2026-05-18T12:25:00Z#DEEP_RESEARCH#gemini_provider_selected#2026-05-18"
+            },
+            "owner": {
+                "S": "CTO/Daniel"
+            },
+            "source_type": {
+                "S": "provider_selected"
+            },
+            "pk": {
+                "S": "SIGNAL"
+            },
+            "title": {
+                "S": "Deep Research: wybrano Gemini jako dostawce"
+            }
+        }
+    ],
+    "Count": 34,
+    "ScannedCount": 34,
+    "ConsumedCapacity": null
+}

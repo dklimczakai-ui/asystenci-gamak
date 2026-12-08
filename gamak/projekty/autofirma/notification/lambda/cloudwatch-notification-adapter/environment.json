@@ -1,0 +1,5 @@
+{
+  "Variables": {
+    "EVENT_BUS_NAME": "autofirma-notification-hub-prod"
+  }
+}

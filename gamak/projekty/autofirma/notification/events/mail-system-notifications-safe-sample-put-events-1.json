@@ -1,0 +1,62 @@
+[
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"system_notification\",\"title\":\"MAIL safe sample: AWS Budget forecast\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=NOTIFICATION, confidence=0.94, mailbox_action=LABEL_ONLY. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/15ce1997131eb951\",\"priority\":75,\"category\":\"ACTION\",\"suggested_action\":\"Oznacz etykieta review, mail zostaje w inboxie.\",\"owner\":\"Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#system_notification#safe-sample#aws_budget_forecast\",\"test\":true,\"detail\":{\"mail_signal_class\":\"NOTIFICATION\",\"confidence\":0.94,\"mailbox_action\":\"LABEL_ONLY\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":1,\"source_kind\":\"aws_budget_forecast\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"system_notification\",\"title\":\"MAIL safe sample: CloudWatch alarm\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=NOTIFICATION, confidence=0.96, mailbox_action=LABEL_ONLY. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/cae9b436a902d1e5\",\"priority\":95,\"category\":\"URGENT\",\"suggested_action\":\"Sprawdz w MAILE PWA. Tylko etykieta, bez archive.\",\"owner\":\"Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#system_notification#safe-sample#cloudwatch_alarm\",\"test\":true,\"detail\":{\"mail_signal_class\":\"NOTIFICATION\",\"confidence\":0.96,\"mailbox_action\":\"LABEL_ONLY\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":2,\"source_kind\":\"cloudwatch_alarm\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"system_notification\",\"title\":\"MAIL safe sample: Cost Anomaly alert\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=NOTIFICATION, confidence=0.94, mailbox_action=LABEL_ONLY. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/52c10fdb0e28defe\",\"priority\":75,\"category\":\"ACTION\",\"suggested_action\":\"Oznacz etykieta review, mail zostaje w inboxie.\",\"owner\":\"Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#system_notification#safe-sample#cost_anomaly_alert\",\"test\":true,\"detail\":{\"mail_signal_class\":\"NOTIFICATION\",\"confidence\":0.94,\"mailbox_action\":\"LABEL_ONLY\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":3,\"source_kind\":\"cost_anomaly_alert\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"system_notification_review\",\"title\":\"MAIL safe sample: GSC indexing issue\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=NOTIFICATION, confidence=0.90, mailbox_action=LABEL_ONLY. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/bbdb3fc9b1af9d1f\",\"priority\":75,\"category\":\"ACTION\",\"suggested_action\":\"Oznacz etykieta review, mail zostaje w inboxie.\",\"owner\":\"Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#system_notification_review#safe-sample#gsc_indexing_issue\",\"test\":true,\"detail\":{\"mail_signal_class\":\"NOTIFICATION\",\"confidence\":0.9,\"mailbox_action\":\"LABEL_ONLY\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":4,\"source_kind\":\"gsc_indexing_issue\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"system_notification_review\",\"title\":\"MAIL safe sample: GA4 weekly anomaly\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=NOTIFICATION, confidence=0.86, mailbox_action=LABEL_ONLY. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/64cf9986b0c348ac\",\"priority\":45,\"category\":\"INFO\",\"suggested_action\":\"Oznacz etykieta review, mail zostaje w inboxie.\",\"owner\":\"Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#system_notification_review#safe-sample#ga4_weekly_anomaly\",\"test\":true,\"detail\":{\"mail_signal_class\":\"NOTIFICATION\",\"confidence\":0.86,\"mailbox_action\":\"LABEL_ONLY\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":5,\"source_kind\":\"ga4_weekly_anomaly\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"system_notification\",\"title\":\"MAIL safe sample: Portal procurement deadline change\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=NOTIFICATION, confidence=0.93, mailbox_action=LABEL_ONLY. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/ef26e11474a01a1b\",\"priority\":75,\"category\":\"ACTION\",\"suggested_action\":\"Oznacz etykieta review, mail zostaje w inboxie.\",\"owner\":\"Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#system_notification#safe-sample#platform_deadline_change\",\"test\":true,\"detail\":{\"mail_signal_class\":\"NOTIFICATION\",\"confidence\":0.93,\"mailbox_action\":\"LABEL_ONLY\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":6,\"source_kind\":\"platform_deadline_change\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"system_notification_review\",\"title\":\"MAIL safe sample: Public procurement notice\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=NOTIFICATION, confidence=0.89, mailbox_action=LABEL_ONLY. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/c95ae43613506821\",\"priority\":75,\"category\":\"ACTION\",\"suggested_action\":\"Oznacz etykieta review, mail zostaje w inboxie.\",\"owner\":\"Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#system_notification_review#safe-sample#ezamowienia_new_notice\",\"test\":true,\"detail\":{\"mail_signal_class\":\"NOTIFICATION\",\"confidence\":0.89,\"mailbox_action\":\"LABEL_ONLY\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":7,\"source_kind\":\"ezamowienia_new_notice\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"system_notification\",\"title\":\"MAIL safe sample: Invoice above safety threshold\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=NOTIFICATION, confidence=0.97, mailbox_action=LABEL_ONLY. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/29dce247678d39f0\",\"priority\":95,\"category\":\"URGENT\",\"suggested_action\":\"Sprawdz w MAILE PWA. Tylko etykieta, bez archive.\",\"owner\":\"Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#system_notification#safe-sample#invoice_high_amount\",\"test\":true,\"detail\":{\"mail_signal_class\":\"NOTIFICATION\",\"confidence\":0.97,\"mailbox_action\":\"LABEL_ONLY\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":8,\"source_kind\":\"invoice_high_amount\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"transactional_notice\",\"title\":\"MAIL safe sample: Proforma without decision date\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=TRANSACTIONAL, confidence=0.93, mailbox_action=LABEL_AND_ARCHIVE. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/dde0ade0f719e6c5\",\"priority\":45,\"category\":\"INFO\",\"suggested_action\":\"Kandydat do etykiety i archive dopiero po osobnym OK wlasciciela.\",\"owner\":\"Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#transactional_notice#safe-sample#proforma_no_deadline\",\"test\":true,\"detail\":{\"mail_signal_class\":\"TRANSACTIONAL\",\"confidence\":0.93,\"mailbox_action\":\"LABEL_AND_ARCHIVE\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":9,\"source_kind\":\"proforma_no_deadline\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"transactional_notice\",\"title\":\"MAIL safe sample: Parcel notice\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=TRANSACTIONAL, confidence=0.95, mailbox_action=LABEL_AND_ARCHIVE. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/f7e81ddd41798065\",\"priority\":45,\"category\":\"INFO\",\"suggested_action\":\"Kandydat do etykiety i archive dopiero po osobnym OK wlasciciela.\",\"owner\":\"Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#transactional_notice#safe-sample#parcel_notice\",\"test\":true,\"detail\":{\"mail_signal_class\":\"TRANSACTIONAL\",\"confidence\":0.95,\"mailbox_action\":\"LABEL_AND_ARCHIVE\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":10,\"source_kind\":\"parcel_notice\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    }
+]

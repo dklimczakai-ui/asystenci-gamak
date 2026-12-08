@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import hashlib
+import os
 import sqlite3
 import subprocess
 import sys
@@ -125,6 +126,9 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
+        if parsed.path == "/api/radar/latest":
+            self.radar_latest()
+            return
         if parsed.path == "/api/radar2/stats":
             self.radar2_stats()
             return
@@ -143,6 +147,9 @@ class Handler(SimpleHTTPRequestHandler):
                 cmd,
                 cwd=str(ROOT),
                 text=True,
+                encoding="utf-8",
+                errors="replace",
+                env={**os.environ, "PYTHONIOENCODING": "utf-8"},
                 capture_output=True,
                 timeout=timeout,
                 check=False,
@@ -154,16 +161,16 @@ class Handler(SimpleHTTPRequestHandler):
                 "error": "Odswiezanie przekroczylo limit czasu.",
                 "started": started,
                 "finished": datetime.now().isoformat(timespec="seconds"),
-                "stdout": exc.stdout or "",
-                "stderr": exc.stderr or "",
+                "stdout": exc.stdout.decode("utf-8", errors="replace") if isinstance(exc.stdout, bytes) else exc.stdout or "",
+                "stderr": exc.stderr.decode("utf-8", errors="replace") if isinstance(exc.stderr, bytes) else exc.stderr or "",
             }
         return {
             "ok": proc.returncode == 0,
             "started": started,
             "finished": datetime.now().isoformat(timespec="seconds"),
             "returncode": proc.returncode,
-            "stdout": proc.stdout[-6000:],
-            "stderr": proc.stderr[-3000:],
+            "stdout": proc.stdout or "",
+            "stderr": (proc.stderr or "")[-3000:],
         }
 
     def refresh_tenders(self, parsed) -> None:
@@ -236,7 +243,7 @@ class Handler(SimpleHTTPRequestHandler):
             ],
             timeout=240,
         )
-        latest_json = latest_report_json()
+        latest_json = latest_report_json() if result.get("ok") else None
         result.update(
             {
                 "range": {"from": start.isoformat(), "to": today.isoformat()},
@@ -263,6 +270,9 @@ class Handler(SimpleHTTPRequestHandler):
                 timeout=120,
             )
             result["radar2_store"] = store_result
+            if not store_result.get("ok"):
+                result["ok"] = False
+                result["error"] = "BZP pobrane, ale zapis do bazy radaru nie powiódł się. Ponów synchronizację."
         self.json_response(200 if result.get("ok") else 504 if result.get("timeout") else 500, result)
 
     def pfu_probe(self, parsed) -> None:
@@ -298,6 +308,31 @@ class Handler(SimpleHTTPRequestHandler):
         except json.JSONDecodeError:
             payload["error"] = result.get("stderr") or "Nie udało się odczytać wyniku PFU."
         self.json_response(200 if payload.get("ok") else 500, payload)
+
+    def radar_latest(self) -> None:
+        """Zwraca najnowszy raport radaru do bezpiecznego importu przez CRM."""
+        latest_json = latest_report_json()
+        if not latest_json:
+            self.json_response(404, {"ok": False, "error": "Brak raportu radaru do importu."})
+            return
+
+        try:
+            payload = json.loads(latest_json.read_text(encoding="utf-8"))
+            count = len(payload) if isinstance(payload, list) else 0
+        except (OSError, json.JSONDecodeError) as exc:
+            self.json_response(500, {"ok": False, "error": f"Nie można odczytać raportu radaru: {exc}"})
+            return
+
+        self.json_response(
+            200,
+            {
+                "ok": True,
+                "report_name": latest_json.name,
+                "report_url": "/projekty/autofirma/przetargi/reports/" + latest_json.name,
+                "updated_at": datetime.fromtimestamp(latest_json.stat().st_mtime).isoformat(timespec="seconds"),
+                "count": count,
+            },
+        )
 
     def save_pfu_probe_result(self, tender_id: str, payload: dict) -> dict:
         if not RADAR2_DB.exists():
@@ -493,6 +528,26 @@ class Handler(SimpleHTTPRequestHandler):
 
         with self.radar2_connection() as conn:
             rows = [self.radar2_row(row) for row in conn.execute(sql, params)]
+            if rows:
+                ids = [row["id"] for row in rows]
+                placeholders = ",".join("?" for _ in ids)
+                task_rows = [
+                    dict(item)
+                    for item in conn.execute(
+                        f"""
+                        SELECT *
+                        FROM tasks
+                        WHERE tender_id IN ({placeholders})
+                        ORDER BY due_date ASC, created_at DESC
+                        """,
+                        ids,
+                    )
+                ]
+                tasks_by_tender: dict[str, list[dict]] = {}
+                for task in task_rows:
+                    tasks_by_tender.setdefault(str(task.get("tender_id") or ""), []).append(task)
+                for item in rows:
+                    item["tasks"] = tasks_by_tender.get(item["id"], [])
             total = conn.execute("SELECT COUNT(*) AS c FROM tenders").fetchone()["c"]
         self.json_response(200, {"ok": True, "total": int(total), "count": len(rows), "items": rows})
 

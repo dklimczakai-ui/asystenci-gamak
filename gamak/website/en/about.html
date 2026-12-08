@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#05080D">
     <title>About Us — Gamak Sp. z o.o. | Sports Infrastructure Since 2012</title>
-    <meta name="description" content="Gamak Sp. z o.o. — a Polish company specializing in sports infrastructure. 15+ years of experience, 100+ projects. Ice rinks, padel courts, sport surfaces, resurfacers.">
+    <meta name="description" content="Gamak Sp. z o.o. — a Polish sports infrastructure company. 15+ years of experience, 100+ projects: ice rinks, padel courts, sport surfaces, resurfacers.">
     <meta name="keywords" content="Gamak, about us, sports infrastructure, ice rinks, padel courts, sport surfaces, resurfacers, municipalities, Jastrzebie-Zdroj">
     <meta name="author" content="Gamak Sp. z o.o.">
     <meta name="geo.region" content="PL-24">
@@ -12,6 +13,7 @@
     <link rel="canonical" href="https://gamak.eu/en/about">
     <link rel="alternate" hreflang="pl" href="https://gamak.eu/o-nas">
     <link rel="alternate" hreflang="en" href="https://gamak.eu/en/about">
+    <link rel="alternate" hreflang="x-default" href="https://gamak.eu/o-nas">
 
     <!-- Open Graph -->
     <meta property="og:title" content="About Us — Gamak Sp. z o.o. | Sports Infrastructure Since 2012">
@@ -19,6 +21,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://gamak.eu/en/about">
     <meta property="og:image" content="https://gamak.eu/images/og-home.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="GAMAK">
 
@@ -26,12 +29,8 @@
     <link rel="icon" href="https://gamak.eu/wp-content/uploads/2023/02/Untitled-design-3-e1675857103604.png" type="image/png">
 
     <!-- Styles -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link href="../style.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
-
+    <link rel="preload" href="../fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="../style.css?v=20261006" rel="stylesheet">
     <!-- Schema.org -->
     <script type="application/ld+json">
     {
@@ -84,7 +83,7 @@
     <nav class="navbar" id="navbar">
         <div class="navbar-container">
             <a href="/en/" class="navbar-logo">
-                <img src="https://gamak.eu/wp-content/uploads/2023/01/g.png" alt="GAMAK — Sports Infrastructure">
+                <img src="https://gamak.eu/wp-content/uploads/2023/01/g.png" alt="GAMAK — Sports Infrastructure" width="100" height="60">
             </a>
 
             <ul class="navbar-menu">
@@ -98,6 +97,7 @@
                         <a href="/en/hockey-rinks">Hockey Rinks</a>
                         <a href="/en/field-rink-2in1">Field + Rink 2in1</a>
                         <a href="/en/ice-resurfacers">Engo Resurfacers</a>
+                        <a href="/en/ice-resurfacers-sport-ice">Sport Ice Resurfacers</a>
                         <a href="/en/sport-surfaces">Sport Surfaces</a>
                         <a href="/en/inline-hockey">Inline Hockey Surface</a>
                         <a href="/en/pool-heating">Pool Water Heating</a>
@@ -131,6 +131,7 @@
                 <a href="/en/hockey-rinks">Hockey Rinks</a>
                 <a href="/en/field-rink-2in1">Field + Rink 2in1</a>
                 <a href="/en/ice-resurfacers">Engo Resurfacers</a>
+                <a href="/en/ice-resurfacers-sport-ice">Sport Ice Resurfacers</a>
                 <a href="/en/sport-surfaces">Sport Surfaces</a>
                 <a href="/en/inline-hockey">Inline Hockey Surface</a>
                 <a href="/en/pool-heating">Pool Water Heating</a>
@@ -387,7 +388,7 @@
     <footer class="footer">
         <div class="footer-grid">
             <div class="footer-brand">
-                <img src="https://gamak.eu/wp-content/uploads/2023/01/g.png" alt="GAMAK" loading="lazy">
+                <img src="https://gamak.eu/wp-content/uploads/2023/01/g.png" alt="GAMAK" loading="lazy" width="100" height="60" decoding="async">
                 <p>Turnkey sports infrastructure for municipalities and clubs. Ice rinks, padel courts, sport surfaces, resurfacers — 15+ years of experience across Poland.</p>
             </div>
             <div class="footer-col">
@@ -400,6 +401,7 @@
                     <li><a href="/en/pool-heating">Pool Water Heating</a></li>
                     <li><a href="/en/padel">Padel Courts</a></li>
                     <li><a href="/en/ice-resurfacers">Engo Resurfacers</a></li>
+                    <li><a href="/en/ice-resurfacers-sport-ice">Sport Ice Resurfacers</a></li>
                     <li><a href="/en/line-painting">Line Painting</a></li>
                     <li><a href="/en/new-era-ice-rinks">New Era of Ice Rinks</a></li>
                 </ul>
@@ -424,7 +426,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Gamak Sp. z o.o. All rights reserved.</p>
+            <p>&copy; 2026 Gamak Sp. z o.o. All rights reserved. <span class="footer-legal">NIP: 6332230986 · KRS: 0000420997 · REGON: 242926543</span></p>
             <div>
                 <a href="/en/privacy-policy">Privacy Policy</a>
             </div>
@@ -443,7 +445,6 @@
     </div>
 
     <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
-    <script src="../js/main.js" defer></script>
+    <script src="../js/main.js?v=20261006" defer></script>
 </body>
 </html>

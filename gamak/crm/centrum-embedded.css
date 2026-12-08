@@ -1,0 +1,42 @@
+/* Te same tokeny i elementy wizualne co index.html / style.css. */
+html.centrum-embedded, .centrum-embedded body { background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif; }
+.centrum-embedded .shell {display:block;min-height:0}
+.centrum-embedded aside,.centrum-embedded .top {display:none}
+.centrum-embedded .main {width:100%}
+.centrum-embedded .content {padding:16px 8px 30px;max-width:none;margin:0}
+.centrum-embedded .banner {background:var(--gradient-soft);color:var(--text-muted);border:1px solid var(--border);border-radius:var(--r);padding:10px 14px;font-size:11px;margin:0 8px}
+.centrum-embedded .heading {margin:14px 0 24px}
+.centrum-embedded h1 {font-size:27px;font-weight:750;letter-spacing:-.7px;color:var(--text)}
+.centrum-embedded h2,.centrum-embedded h3 {color:var(--text)}
+.centrum-embedded .muted,.centrum-embedded .meta,.centrum-embedded .task-main small,.centrum-embedded .stat-label,.centrum-embedded dialog label {color:var(--text-muted)}
+.centrum-embedded button,.centrum-embedded input,.centrum-embedded select,.centrum-embedded textarea {font:inherit;background:var(--panel);border:1px solid var(--border-strong);color:var(--text);border-radius:var(--r-sm)}
+.centrum-embedded button:hover {background:var(--panel-hover);border-color:var(--cyan)}
+.centrum-embedded a {color:var(--cyan)}
+.centrum-embedded .primary {background:var(--gradient);border:0;color:white;font-weight:600}
+.centrum-embedded .primary:hover {background:var(--gradient);filter:brightness(1.12)}
+.centrum-embedded .card,.centrum-embedded .project {background:var(--panel);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);color:var(--text)}
+.centrum-embedded .project {padding:20px;transition:border-color .18s}
+.centrum-embedded .project:hover {border-color:var(--cyan);background:var(--panel-hover)}
+.centrum-embedded .list {display:grid;gap:12px}
+.centrum-embedded .stat {font-size:34px;letter-spacing:-1px;font-weight:750;color:var(--cyan)}
+.centrum-embedded .pill {background:rgba(16,185,129,.12);color:var(--emerald);font-size:11px;white-space:nowrap;padding:4px 9px}
+.centrum-embedded .pill.warn {background:rgba(245,158,11,.12);color:var(--amber)}
+.centrum-embedded .tabs button.active {background:var(--gradient-soft);color:var(--cyan);border-color:var(--cyan)}
+.centrum-embedded .task,.centrum-embedded .file {border-color:var(--border)}
+.centrum-embedded .task-main {border:0;background:transparent;padding:0}
+.centrum-embedded .task-main:hover {background:transparent;color:var(--cyan)}
+.centrum-embedded dialog {background:var(--panel);color:var(--text);border:1px solid var(--border-strong);max-height:90vh;overflow:auto}
+.centrum-embedded .comment {background:var(--panel-2)}
+.centrum-embedded .notice {background:var(--panel-2);color:var(--text);border:1px solid var(--border-strong);box-shadow:var(--shadow-lg)}
+.centrum-embedded .error,.centrum-embedded .form-error,.centrum-embedded .late {color:var(--red)}
+.centrum-embedded .summary {line-height:1.7}
+.centrum-embedded .project-open,.centrum-embedded .project-open:hover{background:transparent;border:0;padding:0;border-radius:0}
+.centrum-embedded .proposal-link{color:var(--cyan);border-color:var(--border);font-size:12px}
+.centrum-embedded .stat-link:hover{border-color:var(--cyan)!important;box-shadow:0 0 0 1px var(--cyan)}
+.centrum-embedded .stat-hint,.centrum-embedded .task-filters label{color:var(--text-muted)}
+.centrum-embedded .task-count{border-color:var(--border)}
+.centrum-embedded .task-owner{background:var(--gradient-soft);color:var(--text);border-color:var(--border)}
+.centrum-embedded .task-owner>span{color:var(--text-muted)}
+.centrum-embedded .task-owner.unassigned{background:var(--panel-2);color:var(--text-muted)}
+.task-owner{max-width:200px}.task-owner strong{overflow-wrap:anywhere}
+@media(max-width:650px){.centrum-embedded .content{padding:12px 4px}.centrum-embedded .banner{margin:0 4px}.centrum-embedded h1{font-size:23px}.centrum-embedded .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.centrum-embedded .card{min-width:0}.centrum-embedded .stat-label{font-size:11px}}

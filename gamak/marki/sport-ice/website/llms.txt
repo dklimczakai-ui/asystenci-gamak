@@ -1,74 +1,54 @@
-# Sport Ice Polska
+# Sport Ice Polska: rolby elektryczne i krawędziarka Sport Ice
 
-> Wyłączny dystrybutor maszyn Sport Ice w Polsce. Profesjonalne rolby (ice resurfacers) i krawędziarki do lodowisk — napęd elektryczny LiFePO4, zero emisji, 5-letnia gwarancja baterii, serwis i części zamienne w Polsce.
+> Sport Ice Polska to wyłączny dystrybutor maszyn Sport Ice w Polsce; zespół na co dzień buduje i obsługuje lodowiska dla samorządów i klubów. Oferta: cztery maszyny z napędem elektrycznym LiFePO4 (Bumblebee 160 do 400 m², Bronco 248 na 700–1400 m², Kodiak 348 na 1500–2000+ m², krawędziarka Ice Edger), serwis i części w Polsce, szkolenia operatorów, wsparcie przy przetargach (OPZ/SWZ) i wnioskach o dofinansowanie MSiT. Wycena w jeden dzień roboczy. Kontakt: biuro@sportice.pl, +48 534 550 590.
 
-## O marce
+## Modele (dane z karty producenta 2026 i konfiguracji dla Polski)
+- [Bumblebee 160](https://sportice.pl/bumblebee.html): Sport Ice Bumblebee 160: rolba elektryczna 48V LiFePO4 200 Ah do małych i sezonowych lodowisk. Ostrze 1524 mm, zbiornik wody 228 l, śniegu 0,5 m³, masa 1012 kg. Wyłączny dystrybutor w Polsce.
+- [Bronco 248](https://sportice.pl/bronco.html): Sport Ice Bronco 248: rolba elektryczna 48V LiFePO4 230 Ah do tafli 700–1400 m². Szerokość robocza 1600 mm, zbiornik wody 500 l, śniegu 1,3 m³ z hydraulicznym zrzutem, wyświetlacz Topcon IP67. Wyłączny dystrybutor w Polsce.
+- [Kodiak 348](https://sportice.pl/kodiak.html): Sport Ice Kodiak 348: rolba 4WD do pełnowymiarowych lodowisk. Ostrze 2200 mm, 1000 l wody na lód i 160 l do mycia, zbiornik śniegu 3,15 m³, bateria LiFePO4 80V 460 Ah z 5-letnią gwarancją, gwarancja maszyny 36 miesięcy. Wyłączny dystrybutor w Polsce.
+- [Ice Edger](https://sportice.pl/edger.html): Sport Ice Ice Edger: według producenta pierwsza na świecie krawędziarka do lodu na baterii litowo-jonowej LFP. Silnik 48V 8 kW, 9 noży z węglika, tarcza 450 mm, głębokość cięcia 10 mm, ponad 4500 cykli ładowania. Wyłączny dystrybutor w Polsce.
 
-Sport Ice powstało w 2004 roku jako partnerstwo amerykańskiej firmy inżynierskiej Rutherford Engineering & Design i pekińskiego producenta sprzętu lodowiskowego. Maszyny powstają w fabryce w Qingdao (Chiny), a zespół inżynierów ma łącznie ponad 100 lat doświadczenia w projektowaniu rolb.
+## Porównanie
+- Zastosowanie: Bumblebee 160 do 400 m²; Bronco 248 700–1400 m²; Kodiak 348 1500–2000+ m²; Ice Edger krawędzie każdej tafli
+- Ostrze / szerokość robocza: Bumblebee 160 1524 mm; Bronco 248 1524 mm / 1600 mm; Kodiak 348 2200 mm; Ice Edger tarcza 450 mm, 9 noży
+- Zbiornik wody: Bumblebee 160 228 l; Bronco 248 500 l; Kodiak 348 1000 l + 160 l mycie; Ice Edger —
+- Zbiornik śniegu: Bumblebee 160 0,5 m³; Bronco 248 1,3 m³; Kodiak 348 3,15 m³; Ice Edger —
+- Bateria: Bumblebee 160 48V LiFePO4 200 Ah; Bronco 248 48V LiFePO4 230 Ah; Kodiak 348 80V LiFePO4 460 Ah; Ice Edger 48V LFP
+- Napęd: Bumblebee 160 2WD; Bronco 248 2WD, opcja 4WD; Kodiak 348 4WD; Ice Edger ręcznie prowadzona
+- Zrzut śniegu: Bumblebee 160 grawitacyjny; Bronco 248 hydrauliczny; Kodiak 348 hydrauliczny; Ice Edger —
+- Masa bez wody: Bumblebee 160 1012 kg; Bronco 248 1370 kg; Kodiak 348 2800 kg; Ice Edger —
+- Prędkość maks.: Bumblebee 160 16 km/h; Bronco 248 16 km/h; Kodiak 348 16 km/h; Ice Edger —
+- Gwarancja maszyny: Bumblebee 160 24 mies. / 2000 mth; Bronco 248 24 mies. / 2000 mth; Kodiak 348 36 mies. / 3000 mth; Ice Edger wg karty producenta
+- Gwarancja baterii: Bumblebee 160 wg karty producenta; Bronco 248 wg karty producenta; Kodiak 348 5 lat; Ice Edger wg karty producenta
 
-Kontakt: biuro@sportice.pl
-Zakres: cała Polska
-Godziny: pon–pt, 8:00–17:00
+## Dobór do tafli
+- do 400 m²: Bumblebee 160. 400–700 m²: Bumblebee lub Bronco zależnie od liczby cykli. 700–1400 m²: Bronco 248. 1400–1500 m²: Bronco lub Kodiak zależnie od obciążenia. 1500–2000+ m² (NHL 1586 m², olimpijska 1800 m²): Kodiak 348.
+- Reguła ostrza: 1/4 do 1/3 szerokości tafli. Bronco i Kodiak dostępne także z silnikiem LPG/benzynowym dla obiektów otwartych.
 
-## Katalog modeli 2026
+## Dla samorządów
+- [Zakup przez samorząd, OPZ w trzech klasach, kryteria pozacenowe, MSiT](https://sportice.pl/jst.html). W naborze 2026 dofinansowanie infrastruktury sportowej sięgało 60% wydatków kwalifikowanych.
 
-### Sport Ice Bumblebee 160 — kompakt
-- Zastosowanie: lodowiska 200–600 m²
-- Napęd: 48V LiFePO4 200Ah
-- Szerokość ostrza: 1524 mm (60")
-- Zbiornik wody: 228 L
-- Zbiornik śniegu: 0,5 m³
-- Waga: 1106 kg (pusta) / 1334 kg (pełna)
-- Prędkość maks.: 16 km/h
-- Promień skrętu: 2,44 m
+## Serwis
+- [Serwis, części, gwarancja, szkolenia](https://sportice.pl/serwis.html): ostrzenie noży co 50–100 h, kolcowanie opon co 2–3 sezony, olej i filtry co sezon, diagnostyka baterii. Gwarancja: Bumblebee i Bronco 24 mies./2000 mth, Kodiak 36 mies./3000 mth, bateria Kodiaka 5 lat.
 
-### Sport Ice Bronco 248 — średni (NHL standard)
-- Zastosowanie: lodowiska 500–1600 m²
-- Napęd: 48V LiFePO4 200/230Ah
-- Szerokość robocza: 1600 mm
-- Zbiornik wody: 284 L
-- Zbiornik śniegu: 1,13 m³
-- Waga: 1345 kg / 1627 kg
-- Prędkość maks.: 16 km/h
-- Promień skrętu: 3,65 m
+## Poradniki
+- [Jak dobrać rolbę do wielkości lodowiska](https://sportice.pl/blog/jak-dobrac-rolbe-do-wielkosci-lodowiska.html): Powierzchnia tafli, liczba przejazdów dziennie, miejsce na zawracanie i nośność płyty. Praktyczny dobór rolby w trzech klasach: do 400 m², 700–1400 m² i 1500–2000+ m².
+- [Rolba elektryczna z baterią LiFePO4: co warto wiedzieć](https://sportice.pl/blog/rolba-elektryczna-lifepo4-co-warto-wiedziec.html): Dlaczego hale kryte wybierają napęd elektryczny, czym chemia LiFePO4 różni się od innych baterii litowych, jak wygląda ładowanie, zima i gwarancja. Bez marketingu, z liczbami z kart producenta.
+- [Przetarg na rolbę: OPZ i kryteria pozacenowe](https://sportice.pl/blog/przetarg-na-rolbe-opz-i-kryteria-pozacenowe.html): Co wpisać do opisu przedmiotu zamówienia na rolbę, jak podzielić wymagania na trzy klasy powierzchni i jakie kryteria pozacenowe chronią samorząd przed zakupem maszyny bez serwisu.
+- [Serwis rolby: harmonogram na sezon](https://sportice.pl/blog/serwis-rolby-noze-opony-bateria.html): Co i jak często serwisować w rolbie: ostrzenie noży co 50–100 godzin, kolcowanie opon co 2–3 sezony, olej i filtry hydrauliczne co sezon, diagnostyka baterii LiFePO4. Lista kontrolna przed sezonem i po sezonie.
+- [Do czego służy rolba i jak działa maszyna do czyszczenia lodu?](https://sportice.pl/do-czego-sluzy-rolba.html): Rolba skrawa zniszczoną warstwę lodu, zbiera śnieg, myje taflę i nakłada cienką warstwę wody. Proste wyjaśnienie działania, kiedy wyjeżdżać na taflę i jak dobrać maszynę do obiektu.
 
-### Sport Ice Kodiak 348 — flagowy (K1 / K2 / K3)
-- Zastosowanie: lodowiska 1500–2000+ m²
-- Napęd: 48V LiFePO4 280Ah (opcjonalnie 400Ah); wariant K3 z silnikiem spalinowym
-- Szerokość ostrza: 2200 mm
-- Zbiornik wody: 1060 L (z opcją stali nierdzewnej)
-- Zbiornik śniegu: 3,11 m³ free / 3,89 m³ compacted
-- Prędkość maks.: 16 km/h (10 mph)
-- Promień skrętu: 4,5 m
-- Gwarancja baterii: 5 lat
-- Sterowanie: ekran dotykowy, hydrauliczny zrzut śniegu
+## FAQ
+- Jaka rolba do małego lodowiska sezonowego? Do tafli do 400 m² pasuje Sport Ice Bumblebee 160: napęd 48V LiFePO4 200 Ah, ostrze 1524 mm, zbiornik wody 228 l, zbiornik śniegu 0,5 m³, masa 1012 kg bez wody. W przedziale 400–700 m² o wyborze między Bumblebee a Bronco decyduje liczba cykli dziennie i miejsce na zawracanie.
+- Która rolba do pełnowymiarowej tafli hokejowej? Tafla NHL (61 × 26 m, 1586 m²) i olimpijska (60 × 30 m, 1800 m²) to zakres Kodiaka 348: ostrze 2200 mm, napęd 4WD, 1000 l wody na lód i 160 l do mycia, zbiornik śniegu 3,15 m³. Bronco 248 jest przeznaczony do tafli 700–1400 m², czyli lodowisk klubowych i treningowych.
+- Rolba elektryczna czy spalinowa? Do hal krytych elektryczna: nie emituje spalin, pracuje ciszej i nie wymaga instalacji odprowadzającej. Wszystkie modele Sport Ice są dostępne z napędem LiFePO4. Dla obiektów otwartych Bronco 248 i Kodiak 348 można zamówić z silnikiem LPG lub benzynowym.
+- Ile kosztuje rolba Sport Ice? Cena zależy od modelu, konfiguracji baterii i wyposażenia opcjonalnego. Orientacyjne widełki rynkowe nowej, profesjonalnej rolby w Polsce to od 200 do 740 tysięcy złotych. Wycenę konkretnej konfiguracji przygotowujemy w ciągu jednego dnia roboczego.
+- Jak długo trwa dostawa i uruchomienie? Nowa maszyna z fabryki: zwykle 8–16 tygodni od zamówienia. Uruchomienie na obiekcie zajmuje 1–2 dni i obejmuje montaż, kalibrację układu zalewającego, szkolenie operatora oraz próbną jazdę. Maszyna z magazynu dystrybutora może trafić na obiekt w 2–4 tygodnie.
+- Jaka jest gwarancja i gdzie jest serwis? Bumblebee 160 i Bronco 248: 24 miesiące lub 2000 motogodzin. Kodiak 348: 36 miesięcy lub 3000 motogodzin oraz 5 lat gwarancji producenta na baterię LiFePO4. Serwis prowadzimy w Polsce: ostrzenie noży, kolcowanie opon, płyny i filtry hydrauliczne, diagnostyka baterii, oryginalne części.
+- Czy samorząd może dostać dofinansowanie na rolbę? Zakup rolby może być częścią zadania zgłaszanego do programów Ministerstwa Sportu i Turystyki. W naborze 2026 dofinansowanie infrastruktury sportowej sięgało 60% wydatków kwalifikowanych. Sprawdzamy z Tobą regulamin aktualnego naboru i przygotowujemy dokumenty techniczne oraz kalkulację.
+- Czy mogę zobaczyć maszynę przed zakupem? Tak. Organizujemy prezentacje na obiekcie klienta lub pokaz na lodowisku referencyjnym. Udostępniamy też filmy producenta i pełne karty techniczne. Napisz przez formularz albo na biuro@sportice.pl.
 
-### Sport Ice Panda — pre-sale 2026
-- Średnio-duża klasa, napęd elektryczny, zero emisji
-- Pełne specyfikacje dostępne po oficjalnej premierze
-
-### Sport Ice Ice Edger — krawędziarka
-- Pierwsza na świecie krawędziarka zasilana baterią litowo-jonową (LFP)
-- Silnik: 48V DC 8 kW
-- Bateria: 48V 50Ah LFP, żywotność >4500 cykli przy 85% DOD
-- 9 wymiennych noży z węglika, głębokość cięcia 10 mm
-- Tarcza tnąca: ø 450 mm
-- Wymiary: 1200 × 600 × 1000 mm
-- Zastosowanie: wszystkie rozmiary lodowisk (200–2000 m²)
-
-## Często zadawane pytania (FAQ)
-
-- Czym jest rolba? → Maszyna do pielęgnacji tafli lodu: zdejmuje uszkodzony lód, zbiera śnieg, rozlewa ciepłą wodę do odnowienia powierzchni.
-- Jaka rolba do lodowiska 500 m²? → Bumblebee 160 (do 600 m²) lub Bronco 248 (do 1600 m²).
-- Jaka rolba do hali 2000 m²? → Kodiak 348 (K1/K2/K3).
-- Czy Ice Edger ma silnik spalinowy? → Nie, to pierwsza na świecie krawędziarka w pełni elektryczna LFP.
-- Ile kosztuje rolba Sport Ice? → 200 tys. – 740 tys. PLN (wariant). Cennik: biuro@sportice.pl.
-- Czy jest dofinansowanie? → Tak — Program modernizacji infrastruktury sportowej MSiT (do 50% kosztów kwalifikowalnych).
-- Czas dostawy? → 8–16 tygodni z fabryki. Uruchomienie 1–2 dni + szkolenie operatora 8–16 h.
-- Gwarancja? → 24 mc na maszynę, 5 lat na baterię LiFePO4 (Kodiak).
-- Serwis w PL? → Tak — ostrzenie noży, kolcowanie opon, wymiana płynów, diagnostyka baterii, oryginalne części.
-
-## Strony źródłowe producenta
-
-- https://sporticeusa.com — oficjalna strona Sport Ice (globalna)
-- https://sporticeasia.cn — oficjalny mirror azjatycki
+## Kontakt
+- E-mail: biuro@sportice.pl
+- Telefon: +48 534 550 590
+- Wersja angielska: https://sportice.pl/en/

@@ -1,0 +1,7 @@
+{
+  "Variables": {
+    "GEMINI_SECRET_ID": "autofirma-deep-research-gemini-api-key",
+    "GEMINI_MODEL": "gemini-2.5-flash",
+    "EVENT_BUS_NAME": "autofirma-notification-hub-prod"
+  }
+}

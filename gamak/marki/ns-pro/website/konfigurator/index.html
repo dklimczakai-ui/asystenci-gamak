@@ -3,752 +3,1055 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Konfigurator Boisk 3D | NS Pro - Nawierzchnie Sportowe</title>
-<meta name="description" content="Zaprojektuj swoje boisko sportowe w 3D. Wybierz typ, wymiary, nawierzchnie i kolory. Otrzymaj wycene online.">
+<title>Projektant Boisk 3D | NS Pro - Nawierzchnie Sportowe</title>
+<meta name="description" content="Zaprojektuj boisko w 3D: wybierz nawierzchnię NS Pro (X-CORE, ARENA, INDOOR XT), wymiary, kolory z palety 12 barw, linie gry i dodatkowe sporty. Wyślij zapytanie o wycenę.">
+<link rel="canonical" href="https://nawierzchniesportowe.pro/konfigurator/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
---nspro:#2020ff;--nspro-deep:#060097;--nspro-light:#4a4aff;--nspro-glow:rgba(32,32,255,.35);
---accent:#00c853;--bg:#0a0a0f;--bg2:#101018;--card:#151520;--card-h:#1a1a28;
---text:#f0f0f5;--muted:#888;--border:rgba(255,255,255,.07);--border-h:rgba(32,32,255,.45);
---r:10px;--t:.25s ease;
+--blue:#2020ff;--blue-d:#1717c9;--blue-deep:#060097;--blue-t:rgba(32,32,255,.08);
+--ink:#0d1220;--ink2:#3c4356;--mut:#7a8194;
+--bg:#eef1f6;--panel:#f7f8fb;--card:#ffffff;--line:#e3e7ef;
+--ok:#00b862;--warn:#ff8a00;
+--r:12px;--sh:0 1px 2px rgba(13,18,32,.06),0 4px 14px rgba(13,18,32,.06);
+--t:.22s ease;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Open Sans',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow:hidden;height:100vh}
-h1,h2,h3,h4,h5,.hf{font-family:'League Spartan',sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+html,body{height:100%}
+body{font-family:'Open Sans',sans-serif;background:var(--bg);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.hf{font-family:'League Spartan',sans-serif;letter-spacing:-.01em}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+button{font-family:inherit}
 
 .app{display:flex;height:100vh}
-/* RIGHT SIDEBAR like oncourt */
-.sidebar{width:400px;min-width:400px;height:100vh;overflow-y:auto;background:var(--bg2);border-left:1px solid var(--border);display:flex;flex-direction:column;order:2}
-.sidebar::-webkit-scrollbar{width:5px}
-.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:3px}
-.viewport{flex:1;position:relative;order:1;background:var(--bg)}
 
-/* HEADER */
-.sb-header{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.brand{font-family:'League Spartan',sans-serif;font-weight:800;font-size:20px;color:#fff}
-.brand b{color:var(--nspro)}
-.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+/* ===== VIEWPORT ===== */
+.vp{flex:1;position:relative;background:linear-gradient(180deg,#f2f4f8 0%,#e7ebf2 100%)}
+.vp canvas{display:block}
+.vp::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(125% 95% at 50% 38%,transparent 62%,rgba(25,35,60,.16) 100%)}
+.v-ctrl{position:absolute;top:16px;left:16px;display:flex;gap:8px;z-index:5}
+.vb{background:#fff;border:1px solid var(--line);color:var(--ink2);padding:8px 14px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700;transition:var(--t);box-shadow:var(--sh)}
+.vb:hover{border-color:var(--blue);color:var(--blue)}
+.vb.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.v-dims{position:absolute;top:16px;right:16px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 16px;font-family:'League Spartan',sans-serif;font-weight:800;font-size:15px;color:var(--blue);z-index:5;box-shadow:var(--sh)}
+.v-hint{position:absolute;bottom:14px;left:16px;background:rgba(255,255,255,.9);backdrop-filter:blur(4px);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:10.5px;color:var(--mut);z-index:5}
+.v-hint b{color:var(--ink2)}
+.v-brand{position:absolute;bottom:14px;right:16px;z-index:5;font-family:'League Spartan',sans-serif;font-weight:800;font-size:15px;color:#c3c9d6;letter-spacing:.02em;user-select:none}
+.v-brand b{color:var(--blue);opacity:.55}
 
-/* TABS */
-.tabs{display:flex;border-bottom:1px solid var(--border);flex-shrink:0}
-.tab{flex:1;padding:10px 4px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:var(--t)}
-.tab:hover{color:var(--text);background:rgba(255,255,255,.02)}
-.tab.on{color:var(--nspro);border-color:var(--nspro)}
-.tab i{display:block;font-style:normal;font-size:15px;font-weight:800;margin-bottom:1px}
+/* ===== PANEL ===== */
+.panel{width:390px;min-width:390px;height:100vh;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.p-head{padding:16px 18px 12px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.brand{font-family:'League Spartan',sans-serif;font-weight:800;font-size:21px;color:var(--ink)}
+.brand b{color:var(--blue)}
+.brand-sub{font-size:10px;color:var(--mut);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.p-scroll{flex:1;overflow-y:auto;padding:4px 14px 14px}
+.p-scroll::-webkit-scrollbar{width:5px}
+.p-scroll::-webkit-scrollbar-thumb{background:#cfd5e1;border-radius:3px}
 
-/* PANELS */
-.pnl{display:none;padding:16px 20px;flex:1;overflow-y:auto}
-.pnl.on{display:block}
-.pnl h4{font-size:12px;color:var(--muted);margin:16px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
-.pnl h4:first-child{margin-top:0}
+/* ACCORDION */
+.acc{margin-bottom:8px;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.acc-h{width:100%;display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:var(--blue);color:#fff;border:none;cursor:pointer;font-family:'League Spartan',sans-serif;font-size:14px;font-weight:700;letter-spacing:.01em;transition:var(--t)}
+.acc-h:hover{background:var(--blue-d)}
+.acc.open .acc-h{background:var(--ink)}
+.acc-h .chev{transition:transform var(--t);font-size:11px}
+.acc.open .acc-h .chev{transform:rotate(180deg)}
+.acc-b{display:none;background:var(--card);padding:14px 16px}
+.acc.open .acc-b{display:block}
+.acc-h .badge{font-size:9px;background:rgba(255,255,255,.22);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif;font-weight:700;margin-left:auto;margin-right:10px}
 
-/* CARDS */
-.cards{display:grid;gap:8px}
-.cards.c2{grid-template-columns:1fr 1fr}
-.cards.c3{grid-template-columns:1fr 1fr 1fr}
-.cd{background:var(--card);border:2px solid transparent;border-radius:var(--r);padding:12px;cursor:pointer;transition:var(--t);position:relative}
-.cd:hover{background:var(--card-h);border-color:rgba(255,255,255,.08)}
-.cd.on{border-color:var(--nspro);background:rgba(32,32,255,.06)}
-.cd .ic{font-size:24px;margin-bottom:6px}
-.cd .tt{font-family:'League Spartan',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase}
-.cd .ds{font-size:10px;color:var(--muted);line-height:1.4;margin-top:3px}
-.cd .bg{position:absolute;top:6px;right:6px;background:var(--accent);color:#000;font-size:8px;font-weight:800;padding:2px 5px;border-radius:3px;text-transform:uppercase}
+/* FIELDS */
+.lbl{font-size:11px;font-weight:700;color:var(--ink2);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.lbl:first-child{margin-top:0}
+select,.sel{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:#fff;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;appearance:auto}
+select:focus{outline:none;border-color:var(--blue)}
+
+/* TILE PREVIEW */
+.tile-box{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px}
+.tile-cv{width:86px;height:86px;border-radius:8px;flex-shrink:0;border:1px solid var(--line)}
+.tile-meta{flex:1;font-size:10.5px;color:var(--mut);line-height:1.5}
+.tile-meta b{color:var(--ink);display:block;font-size:12px;font-family:'League Spartan',sans-serif;text-transform:uppercase}
+.tile-meta .fib{display:inline-block;background:var(--warn);color:#fff;font-size:8.5px;font-weight:800;padding:1.5px 6px;border-radius:4px;text-transform:uppercase;margin-top:3px}
+.ibtn{width:26px;height:26px;border-radius:50%;border:none;background:var(--blue);color:#fff;font-weight:800;font-size:13px;cursor:pointer;flex-shrink:0}
+.ibtn:hover{background:var(--blue-d)}
+.linkrow{display:flex;gap:8px;margin-top:8px}
+.lnk{flex:1;background:none;border:1.5px solid var(--line);border-radius:8px;padding:8px;font-size:11px;font-weight:700;color:var(--blue);cursor:pointer;transition:var(--t)}
+.lnk:hover{border-color:var(--blue);background:var(--blue-t)}
+
+/* LAYOUT CARDS */
+.lay{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lay .lc{border:2px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;transition:var(--t);background:#fff;text-align:center}
+.lay .lc:hover{border-color:#b9c1d4}
+.lay .lc.on{border-color:var(--blue);background:var(--blue-t)}
+.lay .lc svg{width:100%;height:44px;display:block;margin-bottom:6px}
+.lay .lc .t{font-family:'League Spartan',sans-serif;font-size:11.5px;font-weight:700;text-transform:uppercase}
+.lay .lc .d{font-size:9.5px;color:var(--mut);margin-top:2px}
 
 /* RANGE */
-.rg{margin-bottom:14px}
-.rg-top{display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px}
-.rg-top span{color:var(--muted)}
-.rg-top b{color:var(--nspro);font-weight:700}
-input[type=range]{-webkit-appearance:none;width:100%;height:5px;background:rgba(255,255,255,.08);border-radius:3px;outline:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--nspro);border-radius:50%;cursor:pointer;box-shadow:0 0 8px var(--nspro-glow)}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--nspro);border-radius:50%;cursor:pointer;border:none}
+.rg{margin-bottom:12px}
+.rg-top{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:5px}
+.rg-top span{color:var(--mut);font-weight:600}
+.rg-top b{color:var(--blue);font-weight:800}
+input[type=range]{-webkit-appearance:none;width:100%;height:5px;background:var(--line);border-radius:3px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;background:var(--blue);border-radius:50%;cursor:pointer;box-shadow:0 1px 4px rgba(32,32,255,.4)}
+input[type=range]::-moz-range-thumb{width:17px;height:17px;background:var(--blue);border-radius:50%;cursor:pointer;border:none}
 
-/* COLORS */
-.clr-row{margin-bottom:14px}
-.clr-row label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
-.swatches{display:flex;flex-wrap:wrap;gap:6px}
-.sw{width:32px;height:32px;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:var(--t)}
-.sw:hover{transform:scale(1.12)}
-.sw.on{border-color:#fff;box-shadow:0 0 10px var(--nspro-glow)}
-.sw.on::after{content:'\2713';display:flex;align-items:center;justify-content:center;height:100%;color:#fff;font-weight:900;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+/* SWATCHES */
+.zone{margin-bottom:12px}
+.zone .zl{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.zone .zl i{font-style:normal;color:var(--mut);font-weight:600}
+.sws{display:flex;flex-wrap:wrap;gap:5px}
+.sw{width:26px;height:26px;border-radius:6px;cursor:pointer;border:2px solid rgba(0,0,0,.08);transition:var(--t)}
+.sw:hover{transform:scale(1.15)}
+.sw.on{border-color:var(--ink);box-shadow:0 0 0 2px #fff inset}
+.cways{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:4px}
+.cw{border:2px solid var(--line);border-radius:9px;padding:8px 6px;cursor:pointer;background:#fff;transition:var(--t);text-align:center}
+.cw:hover{border-color:#b9c1d4}
+.cw .dots{display:flex;gap:3px;justify-content:center;margin-bottom:5px}
+.cw .dot{width:15px;height:15px;border-radius:4px;border:1px solid rgba(0,0,0,.08)}
+.cw .n{font-size:9.5px;font-weight:700;color:var(--ink2);text-transform:uppercase;font-family:'League Spartan',sans-serif}
 
-/* SCHEME ROW */
-.sch{display:flex;gap:4px;margin-top:5px}
-.sch-dot{width:18px;height:18px;border-radius:4px}
+/* TOGGLES */
+.tgl-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.tgl-row:last-child{border:none}
+.tgl-row .tn{font-size:12.5px;font-weight:600}
+.tgl-row .td{font-size:10px;color:var(--mut)}
+.tgl{position:relative;width:40px;height:22px;flex-shrink:0}
+.tgl input{opacity:0;width:0;height:0}
+.tgl .tk{position:absolute;inset:0;background:#cdd3df;border-radius:20px;cursor:pointer;transition:var(--t)}
+.tgl .tk::before{content:'';position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:var(--t);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.tgl input:checked+.tk{background:var(--ok)}
+.tgl input:checked+.tk::before{transform:translateX(18px)}
+.mini-sws{display:flex;gap:4px;margin-top:6px}
+.mini-sws .sw{width:20px;height:20px;border-radius:5px}
 
-/* SUMMARY */
-.sum{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:10px}
-.sr{display:flex;justify-content:space-between;padding:5px 0;font-size:11px;border-bottom:1px solid var(--border)}
-.sr:last-child{border:none}
-.sr .l{color:var(--muted)}.sr .v{font-weight:600}
-.area-big{font-family:'League Spartan',sans-serif;font-size:26px;font-weight:800;color:var(--nspro);margin-bottom:10px}
+/* SEGMENTED */
+.seg{display:flex;background:var(--panel);border:1.5px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{flex:1;padding:8px 4px;border:none;background:none;font-size:11.5px;font-weight:700;color:var(--mut);cursor:pointer;transition:var(--t)}
+.seg button.on{background:var(--blue);color:#fff}
 
-/* BUTTONS */
-.btn{display:block;width:100%;padding:14px;border:none;border-radius:var(--r);font-family:'League Spartan',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;transition:var(--t);text-align:center;text-decoration:none;color:#fff}
-.btn-p{background:var(--nspro)}.btn-p:hover{background:var(--nspro-light);box-shadow:0 4px 20px var(--nspro-glow)}
-.btn-s{background:transparent;border:1px solid var(--border-h);color:var(--nspro);margin-top:6px}
-.btn-s:hover{background:rgba(32,32,255,.06)}
+/* LOGO */
+.logo-inp{width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;font-size:13px;font-weight:600}
+.logo-inp:focus{outline:none;border-color:var(--blue)}
+.file-btn{display:block;width:100%;padding:9px;border:1.5px dashed var(--line);border-radius:9px;background:none;font-size:11.5px;font-weight:700;color:var(--mut);cursor:pointer;text-align:center;transition:var(--t)}
+.file-btn:hover{border-color:var(--blue);color:var(--blue)}
 
-/* VIEWPORT OVERLAY */
-.v-ctrl{position:absolute;top:14px;left:14px;display:flex;gap:6px;z-index:5}
-.vb{background:rgba(16,16,24,.85);backdrop-filter:blur(6px);border:1px solid var(--border);color:var(--muted);padding:7px 12px;border-radius:6px;cursor:pointer;font-size:11px;font-weight:600;transition:var(--t)}
-.vb:hover,.vb.on{color:#fff;border-color:var(--nspro);background:rgba(32,32,255,.12)}
-.v-info{position:absolute;bottom:14px;left:14px;background:rgba(16,16,24,.85);backdrop-filter:blur(6px);border:1px solid var(--border);border-radius:6px;padding:8px 14px;font-size:10px;color:var(--muted);z-index:5}
-.v-info b{color:var(--text)}
-.v-dims{position:absolute;top:14px;right:14px;background:rgba(16,16,24,.85);backdrop-filter:blur(6px);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font-size:13px;z-index:5;font-family:'League Spartan',sans-serif;font-weight:700;color:var(--nspro)}
+/* FOOTER */
+.p-foot{padding:12px 14px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-shrink:0;background:var(--panel)}
+.icb{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:16px;color:var(--ink2);transition:var(--t);flex-shrink:0}
+.icb:hover{border-color:var(--blue);color:var(--blue)}
+.cta{flex:1;padding:12px;border:none;border-radius:10px;background:var(--blue);color:#fff;font-family:'League Spartan',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;transition:var(--t)}
+.cta:hover{background:var(--blue-d);box-shadow:0 4px 16px rgba(32,32,255,.35)}
 
-@media(max-width:900px){
+/* MODALS */
+.mod-wrap{position:fixed;inset:0;background:rgba(13,18,32,.5);backdrop-filter:blur(5px);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
+.mod-wrap.on{display:flex}
+.mod{background:#fff;border-radius:16px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:26px;position:relative;box-shadow:0 24px 70px rgba(13,18,32,.35)}
+.mod h3{font-size:20px;margin-bottom:4px;text-transform:uppercase}
+.mod .sub{font-size:12px;color:var(--mut);margin-bottom:16px}
+.mod .x{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--mut);font-size:16px;cursor:pointer}
+.mod .x:hover{color:var(--ink);border-color:var(--ink)}
+.spec-t{width:100%;border-collapse:collapse;font-size:12px}
+.spec-t td{padding:8px 6px;border-bottom:1px solid var(--line)}
+.spec-t td:first-child{color:var(--mut);width:42%}
+.spec-t td:last-child{font-weight:600}
+.pbar{margin:10px 0 4px}
+.pbar .pl{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px}
+.pbar .pl span{color:var(--mut);font-weight:600}.pbar .pl b{color:var(--blue)}
+.pbar .tr{height:7px;background:var(--panel);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.pbar .fl{height:100%;background:linear-gradient(90deg,var(--blue),#4a4aff);border-radius:4px}
+.cmp-t{width:100%;border-collapse:collapse;font-size:11.5px}
+.cmp-t th{font-family:'League Spartan',sans-serif;text-transform:uppercase;font-size:11.5px;padding:10px 8px;text-align:left;border-bottom:2px solid var(--blue);color:var(--blue)}
+.cmp-t th:first-child{color:var(--mut)}
+.cmp-t td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp-t td:first-child{color:var(--mut);font-size:10.5px}
+.pick{background:var(--blue);color:#fff;border:none;border-radius:7px;padding:6px 12px;font-size:10.5px;font-weight:700;cursor:pointer;text-transform:uppercase;font-family:'League Spartan',sans-serif}
+.pick:hover{background:var(--blue-d)}
+.sumrow{display:flex;justify-content:space-between;padding:7px 0;font-size:12.5px;border-bottom:1px solid var(--line)}
+.sumrow:last-child{border:none}
+.sumrow .l{color:var(--mut)}.sumrow .v{font-weight:600;text-align:right}
+.mbtns{display:flex;gap:10px;margin-top:18px}
+.mb{flex:1;padding:13px;border-radius:10px;font-family:'League Spartan',sans-serif;font-size:13px;font-weight:800;text-transform:uppercase;cursor:pointer;text-align:center;text-decoration:none;transition:var(--t);border:none}
+.mb.p{background:var(--blue);color:#fff}.mb.p:hover{background:var(--blue-d)}
+.mb.s{background:#fff;border:1.5px solid var(--line);color:var(--blue)}.mb.s:hover{border-color:var(--blue)}
+.note{font-size:10.5px;color:var(--mut);margin-top:10px;line-height:1.5}
+
+@media(max-width:920px){
 .app{flex-direction:column}
-.sidebar{width:100%;min-width:100%;height:55vh;order:2;border-left:none;border-top:1px solid var(--border)}
-.viewport{height:45vh;order:1}
+.vp{height:44vh}
+.panel{width:100%;min-width:100%;height:56vh}
+.v-hint,.v-brand{display:none}
 }
 </style>
 </head>
 <body>
+<h1 class="sr-only">Projektant boisk sportowych 3D NS Pro</h1>
 <div class="app">
-<div class="viewport" id="vp">
+
+<!-- ============ 3D VIEWPORT ============ -->
+<div class="vp" id="vp">
     <div class="v-ctrl">
         <button class="vb on" id="b3d">3D</button>
         <button class="vb" id="b2d">2D</button>
-        <button class="vb" id="brst">Reset</button>
+        <button class="vb" id="brst">&#8634; Reset</button>
     </div>
-    <div class="v-dims" id="v-dims">15 x 28 m</div>
-    <div class="v-info"><b>Obrot:</b> przeciagnij &nbsp; <b>Zoom:</b> scroll &nbsp; <b>Przesun:</b> prawy przycisk</div>
+    <div class="v-dims" id="vDims">15 &times; 28 m</div>
+    <div class="v-hint"><b>Obr&oacute;t:</b> przeci&#261;gnij &nbsp;&nbsp;<b>Zoom:</b> scroll &nbsp;&nbsp;<b>Przesu&#324;:</b> prawy przycisk</div>
+    <div class="v-brand">NS <b>PRO</b> 3D</div>
 </div>
-<div class="sidebar">
-    <div class="sb-header">
-        <div><div class="brand">NS <b>PRO</b></div><div class="brand-sub">Konfigurator 3D</div></div>
-    </div>
-    <div class="tabs">
-        <div class="tab on" data-t="1"><i>1</i>Typ</div>
-        <div class="tab" data-t="2"><i>2</i>Wymiary</div>
-        <div class="tab" data-t="3"><i>3</i>Plytka</div>
-        <div class="tab" data-t="4"><i>4</i>Kolory</div>
-        <div class="tab" data-t="5"><i>5</i>Wycena</div>
-    </div>
 
-    <div class="pnl on" id="p1">
-        <h4>Wybierz typ boiska</h4>
-        <div class="cards c2" id="g-type"></div>
+<!-- ============ SIDE PANEL ============ -->
+<aside class="panel">
+    <div class="p-head">
+        <div><div class="brand">NS <b>PRO</b></div><div class="brand-sub">Projektant boisk 3D</div></div>
     </div>
+    <div class="p-scroll" id="accWrap">
 
-    <div class="pnl" id="p2">
-        <h4>Wymiary boiska</h4>
-        <div class="rg"><div class="rg-top"><span>Szerokosc</span><b id="vW">15 m</b></div><input type="range" id="sW" min="5" max="44" value="15" step="0.5"></div>
-        <div class="rg"><div class="rg-top"><span>Dlugosc</span><b id="vL">28 m</b></div><input type="range" id="sL" min="8" max="52" value="28" step="0.5"></div>
-        <div class="rg"><div class="rg-top"><span>Strefa bezpieczenstwa</span><b id="vR">1.5 m</b></div><input type="range" id="sR" min="0" max="4" value="1.5" step="0.5"></div>
-        <h4>Presety</h4>
-        <div class="cards c3" id="g-pre"></div>
-    </div>
+        <!-- 1. NAWIERZCHNIA -->
+        <div class="acc open" data-acc="surf">
+            <button class="acc-h">Nawierzchnia <span class="chev">&#9660;</span></button>
+            <div class="acc-b">
+                <div class="lbl">Kategoria</div>
+                <select id="selCat">
+                    <option value="outdoor">Outdoor (zewn&#281;trzne)</option>
+                    <option value="indoor">Indoor (hale)</option>
+                </select>
+                <div class="lbl">P&#322;ytka NS Pro</div>
+                <select id="selSurf"></select>
+                <div class="tile-box">
+                    <canvas class="tile-cv" id="tileCv" width="172" height="172"></canvas>
+                    <div class="tile-meta" id="tileMeta"></div>
+                    <button class="ibtn" id="bInfo" title="Pełna specyfikacja">i</button>
+                </div>
+                <div class="linkrow">
+                    <button class="lnk" id="bSpec">Pe&#322;na specyfikacja</button>
+                    <button class="lnk" id="bCmp">Por&oacute;wnaj p&#322;ytki</button>
+                </div>
+            </div>
+        </div>
 
-    <div class="pnl" id="p3">
-        <h4>Nawierzchnia NS Pro</h4>
-        <div class="cards" id="g-surf"></div>
-    </div>
+        <!-- 2. ROZMIAR -->
+        <div class="acc" data-acc="size">
+            <button class="acc-h">Rozmiar boiska <span class="chev">&#9660;</span></button>
+            <div class="acc-b">
+                <div class="lbl">Uk&#322;ad</div>
+                <div class="lay" id="gLay"></div>
+                <div class="lbl" style="margin-top:14px">Wymiary</div>
+                <div class="rg"><div class="rg-top"><span>Szeroko&#347;&#263;</span><b id="vW">15 m</b></div><input type="range" id="sW" min="6" max="18" value="15" step="0.5"></div>
+                <div class="rg"><div class="rg-top"><span>D&#322;ugo&#347;&#263;</span><b id="vL">28 m</b></div><input type="range" id="sL" min="15" max="32" value="28" step="0.5"></div>
+                <div class="rg"><div class="rg-top"><span>Strefa wybiegu (run-off)</span><b id="vR">1.5 m</b></div><input type="range" id="sR" min="0" max="4" value="1.5" step="0.5"></div>
+            </div>
+        </div>
 
-    <div class="pnl" id="p4">
-        <h4>Pole glowne</h4>
-        <div class="clr-row"><div class="swatches" id="cM"></div></div>
-        <h4>Strefa kluczowa</h4>
-        <div class="clr-row"><div class="swatches" id="cK"></div></div>
-        <h4>Obrzeze / Run-off</h4>
-        <div class="clr-row"><div class="swatches" id="cB"></div></div>
-        <h4>Gotowe schematy</h4>
-        <div class="cards c3" id="g-sch"></div>
-    </div>
+        <!-- 3. KOLORY -->
+        <div class="acc" data-acc="col">
+            <button class="acc-h">Kolory <span class="badge">paleta 12 barw</span><span class="chev">&#9660;</span></button>
+            <div class="acc-b">
+                <div id="zones"></div>
+                <div class="lbl">Gotowe zestawienia</div>
+                <div class="cways" id="gCw"></div>
+            </div>
+        </div>
 
-    <div class="pnl" id="p5">
-        <div class="area-big" id="totalA">0 m&sup2;</div>
-        <div class="sum" id="sumD"></div>
-        <a class="btn btn-p" id="cta" href="#">Zapytaj o wycene</a>
-        <button class="btn btn-s" id="bShare">Udostepnij projekt</button>
-        <button class="btn btn-s" id="bSnap">Pobierz wizualizacje PNG</button>
+        <!-- 4. LINIE GRY -->
+        <div class="acc" data-acc="lines">
+            <button class="acc-h">Linie gry <span class="chev">&#9660;</span></button>
+            <div class="acc-b">
+                <div class="lbl">Standard linii koszyk&oacute;wki</div>
+                <div class="seg" id="segStd">
+                    <button data-v="fiba" class="on">FIBA</button>
+                    <button data-v="nba">NBA</button>
+                    <button data-v="none">Bez linii</button>
+                </div>
+                <div class="lbl">Kolor linii g&#322;&oacute;wnych</div>
+                <div class="sws" id="swLine"></div>
+            </div>
+        </div>
+
+        <!-- 5. DODATKOWE SPORTY -->
+        <div class="acc" data-acc="extra">
+            <button class="acc-h">Dodatkowe sporty <span class="chev">&#9660;</span></button>
+            <div class="acc-b" id="extraBody"></div>
+        </div>
+
+        <!-- 6. KOSZE I SPRZET -->
+        <div class="acc" data-acc="hoop">
+            <button class="acc-h">Kosze <span class="chev">&#9660;</span></button>
+            <div class="acc-b">
+                <div class="lbl">Liczba koszy</div>
+                <div class="seg" id="segHoop">
+                    <button data-v="auto" class="on">Auto</button>
+                    <button data-v="1">1</button>
+                    <button data-v="2">2</button>
+                    <button data-v="0">Brak</button>
+                </div>
+                <div class="note">Auto: uk&#322;ad Kompakt / Po&#322;&oacute;wka / 3x3 = 1 kosz, Pe&#322;ne boisko = 2 kosze.</div>
+            </div>
+        </div>
+
+        <!-- 7. LOGO -->
+        <div class="acc" data-acc="logo">
+            <button class="acc-h">Logo na boisku <span class="chev">&#9660;</span></button>
+            <div class="acc-b">
+                <div class="lbl">Napis na &#347;rodku boiska</div>
+                <input class="logo-inp" id="logoTxt" maxlength="18" placeholder="np. NAZWA KLUBU">
+                <div class="lbl">Lub w&#322;asne logo (PNG/JPG)</div>
+                <button class="file-btn" id="logoBtn">+ Wgraj plik z logo</button>
+                <input type="file" id="logoFile" accept="image/*" style="display:none">
+                <div class="rg" style="margin-top:12px"><div class="rg-top"><span>Wielko&#347;&#263; logo</span><b id="vLg">30%</b></div><input type="range" id="sLg" min="10" max="60" value="30" step="5"></div>
+                <button class="lnk" id="logoClr" style="width:100%">Usu&#324; logo</button>
+            </div>
+        </div>
+
     </div>
+    <div class="p-foot">
+        <button class="icb" id="bSnap" title="Pobierz wizualizację PNG">&#128247;</button>
+        <button class="icb" id="bShare" title="Kopiuj link do projektu">&#128279;</button>
+        <button class="cta" id="bQuote">Wy&#347;lij zapytanie</button>
+    </div>
+</aside>
 </div>
-</div>
+
+<!-- ============ MODAL: SPECYFIKACJA ============ -->
+<div class="mod-wrap" id="mSpec"><div class="mod" style="max-width:560px">
+    <button class="x" data-close>&times;</button>
+    <h3 id="specT"></h3>
+    <div class="sub" id="specL"></div>
+    <table class="spec-t" id="specTable"></table>
+    <div id="specPerf"></div>
+</div></div>
+
+<!-- ============ MODAL: POROWNANIE ============ -->
+<div class="mod-wrap" id="mCmp"><div class="mod">
+    <button class="x" data-close>&times;</button>
+    <h3>Por&oacute;wnanie p&#322;ytek NS Pro</h3>
+    <div class="sub">Dane z katalog&oacute;w produktowych NS Pro 2026</div>
+    <div style="overflow-x:auto"><table class="cmp-t" id="cmpTable"></table></div>
+</div></div>
+
+<!-- ============ MODAL: ZAPYTANIE ============ -->
+<div class="mod-wrap" id="mQuote"><div class="mod" style="max-width:600px">
+    <button class="x" data-close>&times;</button>
+    <h3>Twoje zapytanie o wycen&#281;</h3>
+    <div class="sub">Podsumowanie projektu &mdash; wy&#347;lemy je razem z zapytaniem</div>
+    <div id="qSum"></div>
+    <div class="mbtns">
+        <a class="mb p" id="qMail" href="#">Wy&#347;lij e-mailem</a>
+        <button class="mb s" id="qCopy">Kopiuj podsumowanie</button>
+    </div>
+    <div class="note">Klikni&#281;cie &bdquo;Wy&#347;lij e-mailem&rdquo; otworzy Tw&oacute;j program pocztowy z gotow&#261; tre&#347;ci&#261; do <b>biuro@nawierzchniesportowe.pro</b>. Mo&#380;esz te&#380; skopiowa&#263; podsumowanie i wys&#322;a&#263; je dowoln&#261; drog&#261;. Odpowiadamy w 24 h robocze. Tel. +48 534 551 993.</div>
+</div></div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-/* ========== STATE ========== */
-const S={type:'basketball-full',w:15,l:28,ro:1.5,surf:'sport',cM:'#2563eb',cK:'#dc2626',cB:'#1e293b'};
-
-/* ========== DATA ========== */
-const TYPES=[
-{id:'basketball-full',ic:'\u{1F3C0}',t:'Koszykowka',d:'Pelny wymiar FIBA',w:15,l:28},
-{id:'basketball-half',ic:'\u{1F3C0}',t:'Polboisko',d:'Trening / 3x3',w:15,l:14},
-{id:'basketball-3x3',ic:'\u{1F3C0}',t:'Streetball 3x3',d:'FIBA 3x3 15x11m',w:15,l:11},
-{id:'tennis',ic:'\u{1F3BE}',t:'Tenis',d:'ITF 10.97x23.77m',w:10.97,l:23.77,bg:'ITF'},
-{id:'pickleball',ic:'\u{1F3D3}',t:'Pickleball',d:'USAPA 6.1x13.41m',w:6.1,l:13.41,bg:'USAPA'},
-{id:'volleyball',ic:'\u{1F3D0}',t:'Siatkowka',d:'FIVB 9x18m',w:9,l:18},
-{id:'multisport',ic:'\u26BD',t:'Multisport',d:'Uniwersalne boisko',w:20,l:40,bg:'HIT'},
-{id:'futsal',ic:'\u26BD',t:'Futsal',d:'FIFA 20x40m',w:20,l:40},
-{id:'badminton',ic:'\u{1F3F8}',t:'Badminton',d:'BWF 6.1x13.4m',w:6.1,l:13.4,bg:'BWF'},
-{id:'handball',ic:'\u{1F93E}',t:'Pilka reczna',d:'IHF 20x40m',w:20,l:40}
-];
-
+/* ================== DANE PRODUKTOWE (katalogi NS Pro 2026) ================== */
 const SURFS=[
-{id:'sport',t:'NS Pro Sport',d:'Outdoor. Odpornosc UV, drenaz, trwalosc.',bg:'Bestseller'},
-{id:'x',t:'NS Pro X',d:'Premium. Grip 95%, odpowiedz pilki 95%.',bg:'Premium'},
-{id:'indoor',t:'NS Pro Indoor',d:'Hale sportowe. Amortyzacja, komfort stawow.'},
-{id:'grid',t:'NS Pro Grid',d:'System kratowy. Szybkie schnienie, drenaz.'},
-{id:'mat',t:'NS Pro Mat',d:'Maty modulowe. Uniwersalne, latwy montaz.'},
-{id:'kids',t:'NS Pro Kids',d:'Place zabaw. Amortyzacja upadkow, bezpieczenstwo.'},
-{id:'track',t:'NS Pro Track',d:'Bieznia, lekkoatletyka. Sprezystosc, trwalosc.'}
+{id:'xcore',cat:'outdoor',t:'NS Pro X-CORE',line:'Premium outdoor court tile',fiba:'FIBA 3x3',
+ dim:'304,8 × 304,8 × 20,1 mm',wgt:'626,2 g ±2 g',tile:.3048,
+ desc:'Miękka płytka PP+TPE z amortyzacją i teksturą antypoślizgową.',
+ specs:[['Wymiary płytki','304,8 × 304,8 × 20,1 mm'],['Masa płytki','626,2 g ±2 g'],['Materiał','PP + TPE (warstwa użytkowa i amortyzacja)'],['Punkty amortyzacji','32 elastyczne poduszki'],['Kompensacja temperatury','szczelina robocza do 2 mm'],['Certyfikacja','FIBA 3x3'],['Zastosowanie','outdoor: basket 3x3, multisport, korty']],
+ perf:[['Odbicie piłki',95,'95%'],['Przyczepność',95,'95%'],['Amortyzacja',90,'90%'],['Drenaż',80,'80%']]},
+{id:'arena',cat:'outdoor',t:'NS Pro ARENA',line:'Linia Elastic Pro · Flagship',fiba:null,
+ dim:'304,8 × 304,8 × 15 mm',wgt:'340 g ±10 g',tile:.3048,
+ desc:'Flagowa nawierzchnia wielofunkcyjna — najwyższe wyniki badań.',
+ specs:[['Wymiary płytki','304,8 × 304,8 × 15 mm'],['Masa płytki','340 g ±10 g'],['Materiał','PP wysokoudarowy, warstwa PU utwardzana UV'],['Amortyzacja','50 elastycznych poduszek'],['Współczynnik tarcia','0,6 (wymóg 0,5–0,7)'],['Odporność na poślizg','102 (wymóg 80–110)'],['Testy temperaturowe','+70°C / 24 h oraz −50°C / 24 h — zaliczone'],['Klasa ogniowa','Grade 1'],['Zastosowanie','multisport, korty, hale, rekreacja']],
+ perf:[['Odbicie piłki',97,'97%'],['Redukcja siły',64,'64%'],['Odporność na poślizg',93,'102 / 110'],['Współczynnik tarcia',86,'0,6']]},
+{id:'grid',cat:'outdoor',t:'NS Pro GRID',line:'Klasyk uniwersalny outdoor/indoor',fiba:'FIBA',
+ dim:'342 × 342 × 15,8 mm',wgt:'410 g',tile:.342,
+ desc:'Sprawdzona nawierzchnia uniwersalna — na zewnątrz i wewnątrz.',
+ specs:[['Wymiary płytki','342 × 342 × 15,8 mm'],['Masa płytki','410 g'],['Materiał','100% PP ze stabilizacją UV'],['Współczynnik tarcia','0,7 (antypoślizg)'],['Zakres temperatur','−40°C do +80°C'],['Certyfikaty','FIBA, CE, ASTM'],['Gwarancja','15 lat'],['Zastosowanie','multisport, korty, hale, hokej inline']],
+ perf:[['Odbicie piłki',92,'92%'],['Amortyzacja',50,'do 50%'],['Współczynnik tarcia',100,'0,7'],['Odporność UV',100,'100%']]},
+{id:'indoorxt',cat:'indoor',t:'NS Pro INDOOR XT',line:'Linia PP Mat · Indoor multi-use',fiba:null,
+ dim:'250 × 250 × 13,3 mm',wgt:'250 g ±5 g',tile:.25,
+ desc:'Płytka dedykowana halom, salom gimnastycznym i boiskom wewnętrznym.',
+ specs:[['Wymiary płytki','250 × 250 × 13,3 mm'],['Masa płytki','250 g ±5 g'],['Materiał','polipropylen (PP), tekstura antypoślizgowa'],['Konstrukcja nośna','trójkątny system keel'],['Kompensacja termiczna','6 grup ramion, szczelina 1,5 mm'],['Krawędzie','fazowane (chamfering)'],['Zastosowanie','hale, sale gimnastyczne, futsal, unihokej']],
+ perf:[['Jednolitość odbicia',90,'wysoka'],['Sztywność konstrukcji',88,'triangle keel'],['Przyczepność',85,'tekstura antypoślizg.']]},
 ];
 
-const COLORS=[
-{c:'#2563eb',n:'Niebieski'},{c:'#1e40af',n:'Granatowy'},{c:'#3b82f6',n:'Jasny niebieski'},
-{c:'#dc2626',n:'Czerwony'},{c:'#991b1b',n:'Bordowy'},
-{c:'#16a34a',n:'Zielony'},{c:'#15803d',n:'Ciemny zielony'},{c:'#059669',n:'Szmaragd'},
-{c:'#eab308',n:'Zolty'},{c:'#ea580c',n:'Pomaranczowy'},
-{c:'#7c3aed',n:'Fioletowy'},{c:'#64748b',n:'Szary'},{c:'#334155',n:'Grafitowy'},
-{c:'#1e293b',n:'Antracyt'},{c:'#171717',n:'Czarny'},{c:'#e8e8e8',n:'Bialy'}
+/* Paleta 12 kolorow (katalog NS Pro 2026) */
+const PAL=[
+{c:'#9d2630',n:'Cherry Red'},{c:'#f05a22',n:'Orange'},{c:'#fff34d',n:'Lemon Yellow'},
+{c:'#006b45',n:'Forest Green'},{c:'#7fb347',n:'Lime Green'},
+{c:'#004c97',n:'Trinidad Blue'},{c:'#00aeea',n:'Sky Blue'},{c:'#673ab7',n:'Purple'},
+{c:'#4f4f4f',n:'Graphite Grey'},{c:'#9a9a9a',n:'Wind Grey'},{c:'#150d09',n:'Knight Black'},{c:'#ead8bd',n:'Ivory White'}
+];
+const LINE_PAL=[{c:'#ffffff',n:'Biały'},{c:'#fff34d',n:'Lemon Yellow'},{c:'#150d09',n:'Knight Black'},{c:'#f05a22',n:'Orange'},{c:'#00aeea',n:'Sky Blue'}];
+
+const CWAYS=[
+{n:'NS Pro',court:'#004c97',key:'#9d2630',runoff:'#4f4f4f'},
+{n:'Ocean',court:'#00aeea',key:'#004c97',runoff:'#9a9a9a'},
+{n:'Leśny',court:'#006b45',key:'#fff34d',runoff:'#150d09'},
+{n:'Ogień',court:'#9d2630',key:'#f05a22',runoff:'#150d09'},
+{n:'Street',court:'#4f4f4f',key:'#00aeea',runoff:'#150d09'},
+{n:'Klub',court:'#673ab7',key:'#7fb347',runoff:'#4f4f4f'}
 ];
 
-const SCHEMES=[
-{n:'Klasyczny',m:'#2563eb',k:'#dc2626',b:'#1e293b'},
-{n:'Ocean',m:'#1e40af',k:'#059669',b:'#334155'},
-{n:'Lesny',m:'#16a34a',k:'#eab308',b:'#171717'},
-{n:'Ogien',m:'#dc2626',k:'#ea580c',b:'#171717'},
-{n:'NS Pro',m:'#2020ff',k:'#e8e8e8',b:'#060097'},
-{n:'Nowoczesny',m:'#334155',k:'#3b82f6',b:'#171717'}
+/* Uklady jak w oncourt: kompakt / polowka / 3x3 / pelne */
+const LAYOUTS=[
+{id:'compact',t:'Kompakt',d:'3–6 × 4–8 m',wMin:3,wMax:6,lMin:4,lMax:8,w:5,l:7,hoops:1},
+{id:'half',t:'Połówka',d:'6–18 × 8–14 m',wMin:6,wMax:18,lMin:8,lMax:14,w:15,l:14,hoops:1},
+{id:'x3',t:'3x3',d:'FIBA 15 × 11 m',wMin:12,wMax:16,lMin:10,lMax:12,w:15,l:11,hoops:1},
+{id:'full',t:'Pełne boisko',d:'6–18 × 15–32 m',wMin:6,wMax:18,lMin:15,lMax:32,w:15,l:28,hoops:2}
 ];
 
-const PRESETS={
-'basketball-full':[{n:'FIBA',w:15,l:28},{n:'NBA',w:15.24,l:28.65},{n:'Szkolne',w:12,l:22}],
-'basketball-half':[{n:'Standard',w:15,l:14},{n:'Mniejsze',w:12,l:12},{n:'Kompakt',w:10,l:10}],
-'basketball-3x3':[{n:'FIBA 3x3',w:15,l:11},{n:'Street',w:12,l:10}],
-'tennis':[{n:'Standard',w:10.97,l:23.77},{n:'Z run-off',w:10.97,l:23.77}],
-'pickleball':[{n:'Pojedynczy',w:6.1,l:13.41},{n:'Podwojny',w:13.41,l:13.41}],
-'volleyball':[{n:'FIVB',w:9,l:18},{n:'Plazowa',w:8,l:16}],
-'multisport':[{n:'Duze',w:22,l:44},{n:'Standard',w:20,l:40},{n:'Kompakt',w:15,l:28}],
-'futsal':[{n:'FIFA',w:20,l:40},{n:'Standard',w:18,l:36},{n:'Maly',w:15,l:28}],
-'badminton':[{n:'Singiel',w:5.18,l:13.4},{n:'Debel',w:6.1,l:13.4}],
-'handball':[{n:'IHF',w:20,l:40},{n:'Mniejsze',w:18,l:36}]
+/* Dodatkowe sporty (linie nakladane) */
+const EXTRAS=[
+{id:'volleyball',t:'Siatkówka',d:'FIVB 9 × 18 m',w:9,l:18,c:'#fff34d'},
+{id:'tennis',t:'Tenis',d:'ITF 10,97 × 23,77 m',w:10.97,l:23.77,c:'#7fb347'},
+{id:'badminton',t:'Badminton',d:'BWF 6,1 × 13,4 m',w:6.1,l:13.4,c:'#f05a22'},
+{id:'pickleball',t:'Pickleball',d:'USAPA 6,1 × 13,41 m',w:6.1,l:13.41,c:'#00aeea'}
+];
+
+/* ================== STAN ================== */
+const S={
+ cat:'outdoor',surf:'arena',
+ layout:'full',w:15,l:28,ro:1.5,
+ court:'#004c97',key:'#9d2630',runoff:'#4f4f4f',
+ lineStd:'fiba',lineC:'#ffffff',
+ extras:{},          // id -> {on,c}
+ hoops:'auto',
+ logoTxt:'',logoImg:null,logoScale:30
 };
+EXTRAS.forEach(e=>S.extras[e.id]={on:false,c:e.c});
+const surf=()=>SURFS.find(s=>s.id===S.surf);
+const lay=()=>LAYOUTS.find(l=>l.id===S.layout);
+const palName=c=>PAL.find(p=>p.c===c)?.n||LINE_PAL.find(p=>p.c===c)?.n||c;
 
-/* ========== THREE.JS ========== */
-let scene,cam,ren,ctrl,courtG,lineG,keyG,borderG,equipG;
+/* ================== COURT TEXTURE (canvas 2D -> plane) ================== */
+/* Cala nawierzchnia + strefy + linie malowane w 2D — jakosc jak w oncourt */
+let PXcur=110; // px na metr (dynamicznie, max 4096 px tekstury)
+let logoBitmap=null;
+const keyDims=()=>({kw:Math.min(4.9,S.w*.62),kl:Math.min(5.8,S.l*.42)});
+
+function drawCourt(){
+    const {w,l,ro}=S;
+    const W=(w+ro*2),L=(l+ro*2);
+    PXcur=Math.min(120,4096/Math.max(W,L));
+    const PX=PXcur;
+    const cw=Math.round(W*PX),ch=Math.round(L*PX);
+    const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;
+    const c=cv.getContext('2d');
+    const M=m=>m*PX; // metry->px
+    const ox=M(ro),oy=M(ro); // offset boiska
+
+    /* --- run-off --- */
+    paintTiles(c,0,0,cw,ch,S.runoff);
+    /* --- court --- */
+    paintTiles(c,ox,oy,M(w),M(l),S.court);
+
+    /* --- strefy kluczowe (koszykowka) --- */
+    if(S.lineStd!=='none'){
+        const {kw,kl}=keyDims();
+        const kx=ox+M(w/2-kw/2);
+        if(hoopCount()>=1) paintTiles(c,kx,oy,M(kw),M(kl),S.key);
+        if(hoopCount()>=2) paintTiles(c,kx,oy+M(l-kl),M(kw),M(kl),S.key);
+    }
+
+    /* --- linie koszykowki --- */
+    if(S.lineStd!=='none') drawBasketLines(c,M,ox,oy);
+
+    /* --- dodatkowe sporty --- */
+    EXTRAS.forEach(e=>{
+        const st=S.extras[e.id];
+        if(!st.on) return;
+        if(e.w<=S.w&&e.l<=S.l) drawExtra(c,M,ox,oy,e,st.c);
+    });
+
+    /* --- logo --- */
+    drawLogo(c,M,ox,oy);
+
+    return cv;
+}
+
+/* plytki: wzor 4x4 modulow (wariacja + perforacja drenazowa + fazowanie) powielany patternem */
+const patCache={};
+function tileSourceCanvas(color){
+    const key=color+'_'+surf().tile+'_'+PXcur.toFixed(2);
+    if(patCache[key])return patCache[key];
+    const ts=Math.max(6,surf().tile*PXcur),n=8;
+    const cv=document.createElement('canvas');cv.width=cv.height=Math.round(ts*n);
+    const g=cv.getContext('2d');
+    const base=hex2rgb(color);
+    for(let x=0;x<n;x++)for(let y=0;y<n;y++){
+        const px=x*ts,py=y*ts;
+        // wariacja odcienia per modul
+        const v=(prand(x*37+y*91+base.r+base.b)-.5)*12;
+        g.fillStyle=`rgb(${cl(base.r+v)},${cl(base.g+v)},${cl(base.b+v)})`;
+        g.fillRect(px,py,ts+1,ts+1);
+        // perforacja drenazowa (kratka otworow)
+        g.fillStyle='rgba(0,0,0,.10)';
+        const dn=6,ds=ts/dn,dr=Math.max(.7,ts*.032);
+        for(let ix=0;ix<dn;ix++)for(let iy=0;iy<dn;iy++){
+            g.beginPath();g.arc(px+ds*.5+ix*ds,py+ds*.5+iy*ds,dr,0,7);g.fill();
+        }
+        // fazowanie krawedzi: swiatlo gora/lewo, cien dol/prawo
+        g.strokeStyle='rgba(255,255,255,.13)';g.lineWidth=1;
+        g.beginPath();g.moveTo(px+.5,py+ts-.5);g.lineTo(px+.5,py+.5);g.lineTo(px+ts-.5,py+.5);g.stroke();
+        g.strokeStyle='rgba(0,0,0,.22)';
+        g.beginPath();g.moveTo(px+ts-.5,py+.5);g.lineTo(px+ts-.5,py+ts-.5);g.lineTo(px+.5,py+ts-.5);g.stroke();
+    }
+    patCache[key]=cv;return cv;
+}
+function paintTiles(c,x,y,w,h,color){
+    c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
+    c.fillStyle=color;c.fillRect(x,y,w,h);
+    c.fillStyle=c.createPattern(tileSourceCanvas(color),'repeat');
+    c.fillRect(x,y,w,h);
+    c.restore();
+}
+function cl(v){return Math.max(0,Math.min(255,v|0))}
+function hex2rgb(h){const n=parseInt(h.slice(1),16);return{r:n>>16&255,g:n>>8&255,b:n&255}}
+function prand(seed){const x=Math.sin(seed)*43758.5453;return x-Math.floor(x)}
+
+/* linie: FIBA / NBA — realne 5 cm pasy, luk 3 pkt styka sie z liniami naroznymi */
+function drawBasketLines(c,M,ox,oy){
+    const {w,l}=S;
+    const LW=M(.05);
+    c.strokeStyle=S.lineC;c.lineWidth=LW;c.lineCap='butt';c.lineJoin='miter';
+    const nba=S.lineStd==='nba';
+    const hoopsN=hoopCount();
+    const cx=ox+M(w/2);
+
+    // obrys pola gry
+    c.strokeRect(ox+LW/2,oy+LW/2,M(w)-LW,M(l)-LW);
+
+    // linia srodkowa + kolo (pelne boisko)
+    if(S.layout==='full'){
+        line(c,ox,oy+M(l/2),ox+M(w),oy+M(l/2));
+        circle(c,cx,oy+M(l/2),M(Math.min(1.8,w*.11)));
+    }
+
+    const {kw,kl}=keyDims();
+    const ftR=Math.min(1.8,kw*.37);
+    const R3=nba?7.24:6.75;
+    const corStd=nba?6.71:6.6;      // odleglosc prostych 3 pkt od osi kosza
+    const has3=S.layout!=='compact'&&w>=8;
+
+    function end(top){
+        const dir=top?1:-1;
+        const bl=top?oy:oy+M(l);            // linia koncowa
+        const hy=bl+dir*M(1.575);           // os kosza: 1,575 m od linii koncowej
+        // pole podkoszowe (key)
+        c.strokeRect(cx-M(kw)/2,top?bl:bl-M(kl),M(kw),M(kl));
+        // kolo rzutow wolnych
+        circle(c,cx,bl+dir*M(kl),M(ftR));
+        if(has3){
+            const cor=Math.min(corStd,w/2-.45);
+            const dy=Math.sqrt(R3*R3-cor*cor);      // punkt przeciecia luku z prosta
+            const yi=hy+dir*M(dy);
+            // proste naroznikowe: od linii koncowej do przeciecia z lukiem
+            line(c,cx-M(cor),bl,cx-M(cor),yi);
+            line(c,cx+M(cor),bl,cx+M(cor),yi);
+            // luk 3 pkt — dokladnie miedzy punktami przeciecia
+            const a=Math.atan2(dy,cor);
+            c.beginPath();
+            if(top) c.arc(cx,hy,M(R3),a,Math.PI-a,false);
+            else    c.arc(cx,hy,M(R3),Math.PI+a,-a,false);
+            c.stroke();
+            // polkole no-charge
+            c.beginPath();
+            if(top) c.arc(cx,hy,M(1.25),0,Math.PI,false);
+            else    c.arc(cx,hy,M(1.25),Math.PI,0,false);
+            c.stroke();
+        }
+    }
+    if(hoopsN>=1) end(true);
+    if(hoopsN>=2) end(false);
+}
+function line(c,x1,y1,x2,y2,w){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()}
+function circle(c,x,y,r,w){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.stroke()}
+
+/* linie dodatkowego sportu — realne wymiary, wysrodkowane */
+function drawExtra(c,M,ox,oy,e,color){
+    const {w,l}=S;
+    const LW=M(.05);
+    c.strokeStyle=color;c.lineWidth=LW;
+    const x=ox+M((w-e.w)/2),y=oy+M((l-e.l)/2);
+    const ew=M(e.w),el=M(e.l);
+    c.strokeRect(x,y,ew,el);
+    const midY=y+el/2;
+    if(e.id==='volleyball'){
+        line(c,x,midY,x+ew,midY,LW);
+        line(c,x,midY-M(3),x+ew,midY-M(3),LW);
+        line(c,x,midY+M(3),x+ew,midY+M(3),LW);
+    }else if(e.id==='tennis'){
+        line(c,x,midY,x+ew,midY,LW); // siatka
+        const sw=M(4.115),sl=M(6.4);
+        line(c,x+ew/2,midY-sl,x+ew/2,midY+sl,LW);
+        line(c,x+ew/2-sw,midY-sl,x+ew/2+sw,midY-sl,LW);
+        line(c,x+ew/2-sw,midY+sl,x+ew/2+sw,midY+sl,LW);
+        line(c,x+ew/2-sw,y,x+ew/2-sw,y+el,LW);
+        line(c,x+ew/2+sw,y,x+ew/2+sw,y+el,LW);
+    }else if(e.id==='badminton'){
+        line(c,x,midY,x+ew,midY,LW);
+        line(c,x,midY-M(1.98),x+ew,midY-M(1.98),LW);
+        line(c,x,midY+M(1.98),x+ew,midY+M(1.98),LW);
+        line(c,x+ew/2,y,x+ew/2,midY-M(1.98),LW);
+        line(c,x+ew/2,midY+M(1.98),x+ew/2,y+el,LW);
+        line(c,x,y+M(.76),x+ew,y+M(.76),LW);
+        line(c,x,y+el-M(.76),x+ew,y+el-M(.76),LW);
+    }else if(e.id==='pickleball'){
+        line(c,x,midY,x+ew,midY,LW);
+        line(c,x,midY-M(2.13),x+ew,midY-M(2.13),LW);
+        line(c,x,midY+M(2.13),x+ew,midY+M(2.13),LW);
+        line(c,x+ew/2,y,x+ew/2,midY-M(2.13),LW);
+        line(c,x+ew/2,midY+M(2.13),x+ew/2,y+el,LW);
+    }
+}
+
+/* logo na srodku */
+function drawLogo(c,M,ox,oy){
+    const {w,l}=S;
+    const cx=ox+M(w/2),cy=oy+M(l/2);
+    const size=M(Math.min(w,l)*S.logoScale/100);
+    if(logoBitmap){
+        const ar=logoBitmap.width/logoBitmap.height;
+        let lw=size,lh=size/ar;
+        if(lh>size){lh=size;lw=size*ar}
+        c.save();c.globalAlpha=.92;
+        c.drawImage(logoBitmap,cx-lw/2,cy-lh/2,lw,lh);
+        c.restore();
+    }else if(S.logoTxt.trim()){
+        c.save();
+        c.fillStyle='rgba(255,255,255,.85)';
+        c.font=`800 ${Math.round(size*.28)}px 'League Spartan',sans-serif`;
+        c.textAlign='center';c.textBaseline='middle';
+        c.translate(cx,cy);
+        c.fillText(S.logoTxt.toUpperCase(),0,0);
+        c.restore();
+    }
+}
+
+function hoopCount(){
+    if(S.hoops!=='auto') return +S.hoops;
+    return lay().hoops;
+}
+
+/* ================== THREE.JS SCENA (jasne studio) ================== */
+let scene,cam,ren,ctrl,courtMesh,equipG;
 const VP=document.getElementById('vp');
 
-function init(){
+function init3d(){
     scene=new THREE.Scene();
-    scene.background=new THREE.Color(0x0a0a0f);
-    scene.fog=new THREE.Fog(0x0a0a0f,60,120);
 
-    cam=new THREE.PerspectiveCamera(40,VP.clientWidth/VP.clientHeight,0.1,200);
-    cam.position.set(0,22,28);
+    // niebo: pionowy gradient
+    const sky=document.createElement('canvas');sky.width=2;sky.height=512;
+    const sg=sky.getContext('2d');
+    const gr=sg.createLinearGradient(0,0,0,512);
+    gr.addColorStop(0,'#f8fafc');gr.addColorStop(.55,'#eaeef5');gr.addColorStop(1,'#d3dae5');
+    sg.fillStyle=gr;sg.fillRect(0,0,2,512);
+    const skyTex=new THREE.CanvasTexture(sky);skyTex.colorSpace=THREE.SRGBColorSpace;
+    scene.background=skyTex;
+    scene.fog=new THREE.Fog(0xdde3ec,85,220);
 
-    ren=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:false});
+    cam=new THREE.PerspectiveCamera(38,VP.clientWidth/VP.clientHeight,0.1,400);
+
+    ren=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
     ren.setSize(VP.clientWidth,VP.clientHeight);
     ren.setPixelRatio(Math.min(window.devicePixelRatio,2));
-    ren.shadowMap.enabled=true;
-    ren.shadowMap.type=THREE.PCFSoftShadowMap;
-    ren.toneMapping=THREE.ACESFilmicToneMapping;
-    ren.toneMappingExposure=1.1;
+    ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
+    ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.0;
     VP.appendChild(ren.domElement);
 
+    // srodowisko PBR — miekkie odbicia na materialach
+    const pmrem=new THREE.PMREMGenerator(ren);
+    scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+
     ctrl=new OrbitControls(cam,ren.domElement);
-    ctrl.enableDamping=true;ctrl.dampingFactor=0.07;
-    ctrl.maxPolarAngle=Math.PI/2.05;ctrl.minDistance=4;ctrl.maxDistance=90;
-    ctrl.target.set(0,0,0);
+    ctrl.enableDamping=true;ctrl.dampingFactor=.08;
+    ctrl.maxPolarAngle=Math.PI/2.05;ctrl.minDistance=4;ctrl.maxDistance=110;
 
-    // Lighting
-    scene.add(new THREE.AmbientLight(0xffffff,0.55));
-    const sun=new THREE.DirectionalLight(0xfff5e8,1.3);
-    sun.position.set(18,35,22);sun.castShadow=true;
+    scene.add(new THREE.HemisphereLight(0xffffff,0xd8dde6,.4));
+    const sun=new THREE.DirectionalLight(0xfff6ea,1.35);
+    sun.position.set(20,38,26);sun.castShadow=true;
     sun.shadow.mapSize.set(2048,2048);
-    sun.shadow.camera.near=1;sun.shadow.camera.far=80;
-    sun.shadow.camera.left=-35;sun.shadow.camera.right=35;
-    sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;
-    sun.shadow.bias=-0.001;
+    sun.shadow.camera.near=1;sun.shadow.camera.far=120;
+    const sc=45;sun.shadow.camera.left=-sc;sun.shadow.camera.right=sc;sun.shadow.camera.top=sc;sun.shadow.camera.bottom=-sc;
+    sun.shadow.bias=-0.0008;
     scene.add(sun);
-    const fill=new THREE.DirectionalLight(0x8888ff,0.25);fill.position.set(-12,18,-12);scene.add(fill);
-    const rim=new THREE.DirectionalLight(0xffffff,0.15);rim.position.set(0,5,-20);scene.add(rim);
 
-    // Ground
-    const gnd=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x0e0e14,roughness:0.95}));
-    gnd.rotation.x=-Math.PI/2;gnd.position.y=-0.02;gnd.receiveShadow=true;scene.add(gnd);
-    const grid=new THREE.GridHelper(200,200,0x18181f,0x14141a);grid.position.y=-0.01;scene.add(grid);
+    // podloze: radialny gradient + subtelne panele betonowe
+    const gcv=document.createElement('canvas');gcv.width=gcv.height=1024;
+    const gc=gcv.getContext('2d');
+    const rg=gc.createRadialGradient(512,512,80,512,512,720);
+    rg.addColorStop(0,'#eef1f6');rg.addColorStop(.6,'#e1e6ee');rg.addColorStop(1,'#c9d1dd');
+    gc.fillStyle=rg;gc.fillRect(0,0,1024,1024);
+    gc.strokeStyle='rgba(110,122,145,.10)';gc.lineWidth=2;
+    for(let i=0;i<=16;i++){gc.beginPath();gc.moveTo(i*64,0);gc.lineTo(i*64,1024);gc.stroke();gc.beginPath();gc.moveTo(0,i*64);gc.lineTo(1024,i*64);gc.stroke()}
+    const gt=new THREE.CanvasTexture(gcv);gt.colorSpace=THREE.SRGBColorSpace;
+    const gnd=new THREE.Mesh(new THREE.PlaneGeometry(420,420),new THREE.MeshStandardMaterial({map:gt,roughness:.95}));
+    gnd.rotation.x=-Math.PI/2;gnd.position.y=-.02;gnd.receiveShadow=true;scene.add(gnd);
 
-    courtG=new THREE.Group();lineG=new THREE.Group();keyG=new THREE.Group();borderG=new THREE.Group();equipG=new THREE.Group();
-    scene.add(borderG,courtG,keyG,lineG,equipG);
+    equipG=new THREE.Group();equipG.position.y=.06;scene.add(equipG);
 
     window.addEventListener('resize',()=>{cam.aspect=VP.clientWidth/VP.clientHeight;cam.updateProjectionMatrix();ren.setSize(VP.clientWidth,VP.clientHeight)});
     (function anim(){requestAnimationFrame(anim);ctrl.update();ren.render(scene,cam)})();
 }
 
-/* ========== TILE TEXTURE ========== */
-function tileTex(color,sz=1024){
-    const cv=document.createElement('canvas');cv.width=cv.height=sz;const c=cv.getContext('2d');
-    const base=new THREE.Color(color);
-    c.fillStyle=color;c.fillRect(0,0,sz,sz);
-    // Tile pattern 30x30cm tiles
-    const ts=sz/20;
-    // Per-tile subtle variation
-    for(let x=0;x<20;x++)for(let y=0;y<20;y++){
-        const v=(Math.random()-.5)*.04;
-        const r=Math.min(255,Math.max(0,(base.r+v)*255));
-        const g=Math.min(255,Math.max(0,(base.g+v)*255));
-        const b=Math.min(255,Math.max(0,(base.b+v)*255));
-        c.fillStyle=`rgb(${r|0},${g|0},${b|0})`;
-        c.fillRect(x*ts,y*ts,ts,ts);
+function rebuild(){
+    // nawierzchnia jako bryla z grubascia plytki
+    if(courtMesh){
+        courtMesh.geometry.dispose();
+        (Array.isArray(courtMesh.material)?courtMesh.material:[courtMesh.material]).forEach(m=>{m.map?.dispose();m.dispose()});
+        scene.remove(courtMesh);
     }
-    // Grid lines
-    c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=1.5;
-    for(let i=0;i<=20;i++){c.beginPath();c.moveTo(i*ts,0);c.lineTo(i*ts,sz);c.stroke();c.beginPath();c.moveTo(0,i*ts);c.lineTo(sz,i*ts);c.stroke()}
-    // Inner tile bevel highlight
-    c.strokeStyle='rgba(255,255,255,.04)';c.lineWidth=1;
-    for(let x=0;x<20;x++)for(let y=0;y<20;y++){c.strokeRect(x*ts+2,y*ts+2,ts-4,ts-4)}
+    const cvs=drawCourt();
+    const tex=new THREE.CanvasTexture(cvs);
+    tex.anisotropy=16;tex.colorSpace=THREE.SRGBColorSpace;
+    const W=S.w+S.ro*2,L=S.l+S.ro*2;
+    const topMat=new THREE.MeshStandardMaterial({map:tex,roughness:.52,envMapIntensity:.55});
+    const er=hex2rgb(S.runoff);
+    const sideMat=new THREE.MeshStandardMaterial({color:`rgb(${cl(er.r*.5)},${cl(er.g*.5)},${cl(er.b*.5)})`,roughness:.85});
+    courtMesh=new THREE.Mesh(new THREE.BoxGeometry(W,.06,L),[sideMat,sideMat,topMat,sideMat,sideMat,sideMat]);
+    courtMesh.position.y=.03;courtMesh.castShadow=true;courtMesh.receiveShadow=true;
+    scene.add(courtMesh);
 
-    const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t;
+    // equipment
+    clearG(equipG);
+    const n=hoopCount(),hl=S.l/2;
+    if(n>=1)addHoop(0,-hl,false);
+    if(n>=2)addHoop(0,hl,true);
+
+    // overlays
+    document.getElementById('vDims').innerHTML=S.w+' &times; '+S.l+' m';
+    fitCam(view2d);
 }
 
-/* ========== COURT BUILD ========== */
 function clearG(g){while(g.children.length){const c=g.children[0];c.traverse(m=>{if(m.geometry)m.geometry.dispose();if(m.material){if(m.material.map)m.material.map.dispose();m.material.dispose()}});g.remove(c)}}
 
-function build(){
-    [courtG,lineG,keyG,borderG,equipG].forEach(clearG);
-    const{w,l,ro,cM,cK,cB}=S;
-    const hw=w/2,hl=l/2;
+const STEEL=()=>new THREE.MeshStandardMaterial({color:0xaeb4bd,metalness:.35,roughness:.42});
 
-    // Border
-    if(ro>0){
-        const t=tileTex(cB);t.repeat.set((w+ro*2)/5,(l+ro*2)/5);
-        const m=new THREE.Mesh(new THREE.PlaneGeometry(w+ro*2,l+ro*2),new THREE.MeshStandardMaterial({map:t,roughness:.72}));
-        m.rotation.x=-Math.PI/2;m.position.y=.001;m.receiveShadow=true;borderG.add(m);
-    }
-    // Main court
-    const mt=tileTex(cM);mt.repeat.set(w/5,l/5);
-    const mm=new THREE.Mesh(new THREE.PlaneGeometry(w,l),new THREE.MeshStandardMaterial({map:mt,roughness:.65}));
-    mm.rotation.x=-Math.PI/2;mm.position.y=.006;mm.receiveShadow=true;courtG.add(mm);
-
-    // Key zones
-    drawKeys(hw,hl);
-    // Lines
-    drawLines(hw,hl);
-    // Equipment
-    drawEquip(hw,hl);
-    // Camera
-    fitCam();
-    // Dims overlay
-    document.getElementById('v-dims').textContent=w+' x '+l+' m';
-}
-
-/* ========== LINES ========== */
-const Y=.018;
-function ln(pts,col=0xffffff,w=2){
-    const g=new THREE.BufferGeometry().setFromPoints(pts);
-    const m=new THREE.Line(g,new THREE.LineBasicMaterial({color:col}));
-    m.position.y=Y;lineG.add(m);
-}
-function rect(cx,cz,w,h,col=0xffffff){
-    const hw=w/2,hh=h/2;
-    ln([v3(cx-hw,cz-hh),v3(cx+hw,cz-hh),v3(cx+hw,cz+hh),v3(cx-hw,cz+hh),v3(cx-hw,cz-hh)],col);
-}
-function circ(cx,cz,r,col=0xffffff,seg=64,s=0,e=Math.PI*2){
-    const pts=[];for(let i=0;i<=seg;i++){const a=s+(e-s)*(i/seg);pts.push(v3(cx+Math.cos(a)*r,cz+Math.sin(a)*r))}
-    ln(pts,col);
-}
-function v3(x,z){return new THREE.Vector3(x,0,z)}
-
-function drawKeys(hw,hl){
-    const T=S.type;const kt=tileTex(S.cK);
-    function addK(x,z,w,h){
-        const t=kt.clone();t.repeat.set(w/5,h/5);t.needsUpdate=true;
-        const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.65}));
-        m.rotation.x=-Math.PI/2;m.position.set(x,.009,z);m.receiveShadow=true;keyG.add(m);
-    }
-    if(T==='basketball-full'){addK(0,-hl+2.9,4.9,5.8);addK(0,hl-2.9,4.9,5.8)}
-    else if(T==='basketball-half'||T==='basketball-3x3'){addK(0,-hl+2.9,4.9,5.8)}
-    else if(T==='tennis'){const sw=hw*.55;addK(-sw/2,0,sw,S.l*.36);addK(sw/2,0,sw,S.l*.36)}
-    else if(T==='pickleball'){addK(0,-hl+2.13,S.w*.92,4.26);addK(0,hl-2.13,S.w*.92,4.26)}
-    else if(T==='volleyball'){addK(0,-3,S.w*.98,3);addK(0,3,S.w*.98,3)}
-}
-
-function drawLines(hw,hl){
-    const T=S.type;
-    // Outline
-    rect(0,0,S.w,S.l);
-
-    if(T==='basketball-full'){
-        // Center
-        ln([v3(-hw,0),v3(hw,0)]);circ(0,0,1.8);
-        // Keys
-        rect(0,-hl+2.9,4.9,5.8);rect(0,hl-2.9,4.9,5.8);
-        circ(0,-hl+5.8,1.8);circ(0,hl-5.8,1.8);
-        // 3pt arcs
-        const R=6.75;
-        circ(0,-hl,R,0xffffff,48,Math.PI*.15,Math.PI*.85);
-        ln([v3(-6.6,-hl),v3(-6.6,-hl+1.575)]);ln([v3(6.6,-hl),v3(6.6,-hl+1.575)]);
-        circ(0,hl,R,0xffffff,48,Math.PI*1.15,Math.PI*1.85);
-        ln([v3(-6.6,hl),v3(-6.6,hl-1.575)]);ln([v3(6.6,hl),v3(6.6,hl-1.575)]);
-        // No-charge zones
-        circ(0,-hl+1.25,1.25,0xffffff,32,Math.PI*.1,Math.PI*.9);
-        circ(0,hl-1.25,1.25,0xffffff,32,Math.PI*1.1,Math.PI*1.9);
-    }
-    else if(T==='basketball-half'||T==='basketball-3x3'){
-        rect(0,-hl+2.9,4.9,5.8);circ(0,-hl+5.8,1.8);
-        circ(0,-hl,6.75,0xffffff,48,Math.PI*.15,Math.PI*.85);
-        ln([v3(-6.6,-hl),v3(-6.6,-hl+1.575)]);ln([v3(6.6,-hl),v3(6.6,-hl+1.575)]);
-        circ(0,-hl+1.25,1.25,0xffffff,32,Math.PI*.1,Math.PI*.9);
-        if(T==='basketball-3x3'){ln([v3(-hw,0),v3(hw,0)])} // mid line for 3x3
-    }
-    else if(T==='tennis'){
-        ln([v3(-hw,0),v3(hw,0)]); // net
-        const sL=6.4;const sw=4.115;
-        ln([v3(0,-sL),v3(0,sL)]); // center service
-        ln([v3(-sw,-sL),v3(sw,-sL)]);ln([v3(-sw,sL),v3(sw,sL)]); // service lines
-        ln([v3(-sw,-hl),v3(-sw,hl)]);ln([v3(sw,-hl),v3(sw,hl)]); // singles
-        // Baseline center marks
-        ln([v3(0,-hl),v3(0,-hl+.5)]);ln([v3(0,hl),v3(0,hl-.5)]);
-    }
-    else if(T==='pickleball'){
-        ln([v3(-hw,0),v3(hw,0)]); // net
-        ln([v3(-hw,-2.13),v3(hw,-2.13)]);ln([v3(-hw,2.13),v3(hw,2.13)]); // kitchen
-        ln([v3(0,-hl),v3(0,-2.13)]);ln([v3(0,2.13),v3(0,hl)]); // center
-    }
-    else if(T==='volleyball'){
-        ln([v3(-hw,0),v3(hw,0)]); // net
-        ln([v3(-hw,-3),v3(hw,-3)]);ln([v3(-hw,3),v3(hw,3)]); // attack
-    }
-    else if(T==='multisport'){
-        ln([v3(-hw,0),v3(hw,0)]);circ(0,0,3);
-        rect(0,-hl+3,12,6);rect(0,hl-3,12,6);
-        // Penalty dots
-        circ(0,-hl+6,.15);circ(0,hl-6,.15);
-    }
-    else if(T==='futsal'){
-        ln([v3(-hw,0),v3(hw,0)]);circ(0,0,3);
-        rect(0,-hl+3,12,6);rect(0,hl-3,12,6);
-        // penalty arcs
-        circ(0,-hl+6,6,0xffffff,32,Math.PI*.3,Math.PI*.7);
-        circ(0,hl-6,6,0xffffff,32,Math.PI*1.3,Math.PI*1.7);
-    }
-    else if(T==='badminton'){
-        ln([v3(-hw,0),v3(hw,0)]); // net
-        ln([v3(-hw,-hl+1.98),v3(hw,-hl+1.98)]);ln([v3(-hw,hl-1.98),v3(hw,hl-1.98)]); // short svc
-        ln([v3(0,-hl+1.98),v3(0,hl-1.98)]); // center
-        ln([v3(-hw,-hl+.76),v3(hw,-hl+.76)]);ln([v3(-hw,hl-.76),v3(hw,hl-.76)]); // long svc doubles
-        // Singles sidelines
-        const ss=hw-.46;
-        ln([v3(-ss,-hl),v3(-ss,hl)]);ln([v3(ss,-hl),v3(ss,hl)]);
-    }
-    else if(T==='handball'){
-        ln([v3(-hw,0),v3(hw,0)]);circ(0,0,3);
-        // Goal area (6m arc)
-        circ(0,-hl,6,0xffffff,48,Math.PI*.2,Math.PI*.8);
-        circ(0,hl,6,0xffffff,48,Math.PI*1.2,Math.PI*1.8);
-        // 9m dashed concept - just arc
-        circ(0,-hl,9,0x888888,48,Math.PI*.15,Math.PI*.85);
-        circ(0,hl,9,0x888888,48,Math.PI*1.15,Math.PI*1.85);
-    }
-}
-
-/* ========== 3D EQUIPMENT ========== */
-const STEEL=()=>new THREE.MeshStandardMaterial({color:0x999999,metalness:.85,roughness:.25});
-const WHITE_M=()=>new THREE.MeshStandardMaterial({color:0xf0f0f0,roughness:.5});
-
-function drawEquip(hw,hl){
-    const T=S.type;
-    if(T.startsWith('basketball')){
-        addHoop(0,-hl,false);
-        if(T==='basketball-full') addHoop(0,hl,true);
-    }
-    if(['tennis','pickleball','volleyball','badminton'].includes(T)){
-        const nh=T==='volleyball'?2.43:T==='badminton'?1.55:T==='tennis'?1.07:.914;
-        addNet(0,0,S.w+.8,nh);
-    }
-    if(T==='futsal'||T==='multisport'||T==='handball'){
-        addGoal(0,-hl,T==='handball'?3:3,2);
-        addGoal(0,hl,T==='handball'?3:3,2,true);
-    }
-}
-
-function addHoop(x,z,flip=false){
-    const d=flip?-1:1;
-    const g=new THREE.Group();
-
-    // Main pole (round, tapered)
+function addHoop(x,z,flip){
+    const d=flip?-1:1,g=new THREE.Group();
     const pole=new THREE.Mesh(new THREE.CylinderGeometry(.075,.09,3.05,16),STEEL());
-    pole.position.set(0,3.05/2,d*-1.2);pole.castShadow=true;g.add(pole);
-
-    // Pole base plate
+    pole.position.set(0,1.525,d*-1.2);pole.castShadow=true;g.add(pole);
     const base=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.04,16),STEEL());
     base.position.set(0,.02,d*-1.2);g.add(base);
-
-    // Support arm (angled from pole top to backboard)
-    const armLen=1.05;
-    const arm=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,armLen),STEEL());
-    arm.position.set(0,3.0,d*(-.7));arm.castShadow=true;g.add(arm);
-
-    // Diagonal brace
-    const braceLen=1.5;
-    const brace=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,braceLen,8),STEEL());
-    brace.position.set(0,2.4,d*(-.9));
-    brace.rotation.x=d*-.45;brace.castShadow=true;g.add(brace);
-
-    // Backboard (glass-like)
-    const bb=new THREE.Mesh(
-        new THREE.BoxGeometry(1.8,1.05,.04),
-        new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:.3,roughness:.1,metalness:0,thickness:.04,clearcoat:1,clearcoatRoughness:.1,transparent:true,opacity:.75})
-    );
-    bb.position.set(0,2.9,d*(-.18));bb.castShadow=true;g.add(bb);
-
-    // Backboard frame
-    const frame=new THREE.Mesh(new THREE.BoxGeometry(1.84,1.09,.02),STEEL());
-    frame.position.set(0,2.9,d*(-.2));g.add(frame);
-
-    // Inner rectangle on backboard
-    const inner=new THREE.Mesh(new THREE.BoxGeometry(.59,.45,.001),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.3}));
-    inner.position.set(0,2.98,d*(-.155));g.add(inner);
-    // Inner rect outline - using edges
+    const arm=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,1.05),STEEL());
+    arm.position.set(0,3,d*-.7);arm.castShadow=true;g.add(arm);
+    const brace=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,1.5,8),STEEL());
+    brace.position.set(0,2.4,d*-.9);brace.rotation.x=d*-.45;g.add(brace);
+    const bb=new THREE.Mesh(new THREE.BoxGeometry(1.8,1.05,.04),
+        new THREE.MeshStandardMaterial({color:0xf5f7fa,roughness:.15,metalness:.05,transparent:true,opacity:.82,side:THREE.DoubleSide}));
+    bb.position.set(0,2.9,d*-.18);bb.castShadow=true;g.add(bb);
+    const fr=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.8,1.05,.04)),new THREE.LineBasicMaterial({color:0x6a707a}));
+    fr.position.set(0,2.9,d*-.18);g.add(fr);
     const ire=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.59,.45,.001)),new THREE.LineBasicMaterial({color:0xffffff}));
-    ire.position.copy(inner.position);g.add(ire);
-
-    // Rim
+    ire.position.set(0,2.98,d*-.155);g.add(ire);
     const rim=new THREE.Mesh(new THREE.TorusGeometry(.225,.015,12,32),new THREE.MeshStandardMaterial({color:0xff4400,metalness:.7,roughness:.35}));
     rim.rotation.x=Math.PI/2;rim.position.set(0,3.05,d*.08);rim.castShadow=true;g.add(rim);
-
-    // Rim connector plate
-    const plate=new THREE.Mesh(new THREE.BoxGeometry(.15,.04,.12),STEEL());
-    plate.position.set(0,3.04,d*(-.06));g.add(plate);
-
-    // Net (simple cone)
-    const netGeo=new THREE.CylinderGeometry(.22,.12,.4,16,1,true);
-    const netMat=new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.35,side:THREE.DoubleSide,wireframe:true});
-    const net=new THREE.Mesh(netGeo,netMat);
+    const net=new THREE.Mesh(new THREE.CylinderGeometry(.22,.12,.4,16,1,true),
+        new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.4,side:THREE.DoubleSide,wireframe:true}));
     net.position.set(0,2.85,d*.08);g.add(net);
-
-    g.position.set(x,0,z);
-    equipG.add(g);
+    g.position.set(x,0,z);equipG.add(g);
 }
 
-function addNet(x,z,width,height){
-    const g=new THREE.Group();
-    // Posts
-    const pH=height+.3;
-    const pGeo=new THREE.CylinderGeometry(.04,.04,pH,12);
-    const pL=new THREE.Mesh(pGeo,STEEL());pL.position.set(-width/2,pH/2,0);pL.castShadow=true;g.add(pL);
-    const pR=new THREE.Mesh(pGeo,STEEL());pR.position.set(width/2,pH/2,0);pR.castShadow=true;g.add(pR);
-
-    // Top cable
-    const cable=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,width,4),STEEL());
-    cable.rotation.z=Math.PI/2;cable.position.set(0,height,0);g.add(cable);
-
-    // Net mesh (grid of lines)
-    const netG=new THREE.Group();
-    const netMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.2});
-    const vLines=Math.ceil(width/.3);
-    const hLines=Math.ceil(height/.15);
-    for(let i=0;i<=vLines;i++){
-        const xp=-width/2+i*(width/vLines);
-        const pts=[new THREE.Vector3(xp,0,0),new THREE.Vector3(xp,height,0)];
-        netG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),netMat));
-    }
-    for(let i=0;i<=hLines;i++){
-        const yp=i*(height/hLines);
-        const pts=[new THREE.Vector3(-width/2,yp,0),new THREE.Vector3(width/2,yp,0)];
-        netG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),netMat));
-    }
-    g.add(netG);
-
-    g.position.set(x,0,z);
-    equipG.add(g);
-}
-
-function addGoal(x,z,goalW=3,goalH=2,flip=false){
-    const g=new THREE.Group();
-    const d=flip?-1:1;
-
-    // Posts
-    const pGeo=new THREE.CylinderGeometry(.04,.04,goalH,10);
-    const pL=new THREE.Mesh(pGeo,WHITE_M());pL.position.set(-goalW/2,goalH/2,0);pL.castShadow=true;g.add(pL);
-    const pR=new THREE.Mesh(pGeo,WHITE_M());pR.position.set(goalW/2,goalH/2,0);pR.castShadow=true;g.add(pR);
-
-    // Crossbar
-    const cb=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,goalW,10),WHITE_M());
-    cb.rotation.z=Math.PI/2;cb.position.set(0,goalH,0);cb.castShadow=true;g.add(cb);
-
-    // Depth bars
-    const depthL=1;
-    const db1=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,depthL,6),WHITE_M());
-    db1.rotation.x=Math.PI/2;db1.position.set(-goalW/2,goalH,d*depthL/2);g.add(db1);
-    const db2=db1.clone();db2.position.x=goalW/2;g.add(db2);
-    const db3=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,depthL,6),WHITE_M());
-    db3.rotation.x=Math.PI/2;db3.position.set(-goalW/2,0,d*depthL/2);g.add(db3);
-    const db4=db3.clone();db4.position.x=goalW/2;g.add(db4);
-
-    // Back crossbar
-    const bcb=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,goalW,6),WHITE_M());
-    bcb.rotation.z=Math.PI/2;bcb.position.set(0,goalH,d*depthL);g.add(bcb);
-
-    // Net
-    const netMat=new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.15,side:THREE.DoubleSide});
-    // Back
-    const back=new THREE.Mesh(new THREE.PlaneGeometry(goalW,goalH),netMat);
-    back.position.set(0,goalH/2,d*depthL);g.add(back);
-    // Top
-    const top=new THREE.Mesh(new THREE.PlaneGeometry(goalW,depthL),netMat);
-    top.rotation.x=Math.PI/2;top.position.set(0,goalH,d*depthL/2);g.add(top);
-
-    g.position.set(x,0,z);
-    equipG.add(g);
-}
-
-/* ========== CAMERA ========== */
-function fitCam(){
+let view2d=false;
+function fitCam(top){
     const mx=Math.max(S.w,S.l)+S.ro*2;
-    cam.position.set(0,mx*.8,mx*.65);
+    if(top){cam.position.set(0,mx*1.25,.01)}
+    else{cam.position.set(mx*.42,mx*.48,mx*.85)}
     ctrl.target.set(0,0,0);ctrl.update();
 }
 
-/* ========== UI ========== */
-// Tabs
-document.querySelectorAll('.tab').forEach(t=>{
-    t.onclick=()=>{
-        document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
-        document.querySelectorAll('.pnl').forEach(x=>x.classList.remove('on'));
-        t.classList.add('on');document.getElementById('p'+t.dataset.t).classList.add('on');
-        if(t.dataset.t==='5')updSum();
+/* ================== UI ================== */
+/* accordion */
+document.querySelectorAll('.acc').forEach(a=>{
+    a.querySelector('.acc-h').onclick=()=>{
+        document.querySelectorAll('.acc').forEach(x=>{if(x!==a)x.classList.remove('open')});
+        a.classList.toggle('open');
     };
 });
 
-// Court type cards
-function bTypes(){
-    const g=document.getElementById('g-type');g.innerHTML='';
-    TYPES.forEach(ct=>{
-        const d=document.createElement('div');d.className='cd'+(S.type===ct.id?' on':'');
-        d.innerHTML=`<div class="ic">${ct.ic}</div><div class="tt">${ct.t}</div><div class="ds">${ct.d}</div>${ct.bg?`<div class="bg">${ct.bg}</div>`:''}`;
-        d.onclick=()=>{S.type=ct.id;S.w=ct.w;S.l=ct.l;updSliders();bTypes();bPre();build()};
+/* --- 1 nawierzchnia --- */
+const selCat=document.getElementById('selCat'),selSurf=document.getElementById('selSurf');
+function fillSurfSel(){
+    selSurf.innerHTML='';
+    SURFS.filter(s=>s.cat===S.cat).forEach(s=>{
+        const o=document.createElement('option');o.value=s.id;o.textContent=s.t+(s.fiba?' — '+s.fiba:'');
+        selSurf.appendChild(o);
+    });
+    if(!SURFS.filter(s=>s.cat===S.cat).some(s=>s.id===S.surf)) S.surf=SURFS.find(s=>s.cat===S.cat).id;
+    selSurf.value=S.surf;
+    drawTilePreview();updTileMeta();
+}
+selCat.onchange=()=>{S.cat=selCat.value;fillSurfSel();rebuild()};
+selSurf.onchange=()=>{S.surf=selSurf.value;drawTilePreview();updTileMeta();rebuild()};
+
+function drawTilePreview(){
+    const cv=document.getElementById('tileCv'),c=cv.getContext('2d');
+    const n=4,ts=cv.width/n;
+    const base=hex2rgb(S.court);
+    for(let x=0;x<n;x++)for(let y=0;y<n;y++){
+        const v=(prand(x*31+y*57)-.5)*16;
+        c.fillStyle=`rgb(${cl(base.r+v)},${cl(base.g+v)},${cl(base.b+v)})`;
+        c.fillRect(x*ts,y*ts,ts,ts);
+    }
+    c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=2;
+    for(let i=0;i<=n;i++){c.beginPath();c.moveTo(i*ts,0);c.lineTo(i*ts,cv.height);c.stroke();c.beginPath();c.moveTo(0,i*ts);c.lineTo(cv.width,i*ts);c.stroke()}
+    // wypelnienie kratka drenazowa
+    c.fillStyle='rgba(0,0,0,.12)';
+    for(let x=0;x<n;x++)for(let y=0;y<n;y++){
+        for(let ix=1;ix<6;ix++)for(let iy=1;iy<6;iy++){
+            c.fillRect(x*ts+ix*ts/6-1.2,y*ts+iy*ts/6-1.2,2.4,2.4);
+        }
+    }
+}
+function updTileMeta(){
+    const s=surf();
+    document.getElementById('tileMeta').innerHTML=
+        `<b>${s.t}</b>${s.line}<br>${s.dim} · ${s.wgt}`+(s.fiba?`<br><span class="fib">${s.fiba}</span>`:'');
+}
+
+/* spec modal */
+function openSpec(){
+    const s=surf();
+    document.getElementById('specT').textContent=s.t;
+    document.getElementById('specL').textContent=s.line+' — dane z katalogu NS Pro 2026';
+    document.getElementById('specTable').innerHTML=s.specs.map(([l,v])=>`<tr><td>${l}</td><td>${v}</td></tr>`).join('');
+    document.getElementById('specPerf').innerHTML='<div class="lbl" style="margin-top:14px">Parametry</div>'+
+        s.perf.map(([l,p,v])=>`<div class="pbar"><div class="pl"><span>${l}</span><b>${v}</b></div><div class="tr"><div class="fl" style="width:${p}%"></div></div></div>`).join('');
+    document.getElementById('mSpec').classList.add('on');
+}
+document.getElementById('bInfo').onclick=openSpec;
+document.getElementById('bSpec').onclick=openSpec;
+
+/* compare modal */
+const CMP_ROWS=[
+    ['Kategoria',s=>s.cat==='outdoor'?'Outdoor':'Indoor'],
+    ['Linia',s=>s.line],
+    ['Wymiary płytki',s=>s.dim],
+    ['Masa płytki',s=>s.wgt],
+    ['Odbicie piłki',s=>({xcore:'95%',arena:'97%',grid:'92%'}[s.id]||'—')],
+    ['Amortyzacja / redukcja siły',s=>({xcore:'90% (32 poduszki)',arena:'64% (50 poduszek)',grid:'do 50%'}[s.id]||'—')],
+    ['Certyfikaty',s=>({xcore:'FIBA 3x3',grid:'FIBA, CE, ASTM'}[s.id]||'—')],
+    ['Zastosowanie',s=>s.specs.find(x=>x[0]==='Zastosowanie')?.[1]||'—']
+];
+document.getElementById('bCmp').onclick=()=>{
+    const t=document.getElementById('cmpTable');
+    let h='<tr><th>Parametr</th>'+SURFS.map(s=>`<th>${s.t.replace('NS Pro ','')}</th>`).join('')+'</tr>';
+    CMP_ROWS.forEach(([l,fn])=>{h+=`<tr><td>${l}</td>`+SURFS.map(s=>`<td>${fn(s)}</td>`).join('')+'</tr>'});
+    h+='<tr><td></td>'+SURFS.map(s=>`<td><button class="pick" data-s="${s.id}">Wybierz</button></td>`).join('')+'</tr>';
+    t.innerHTML=h;
+    t.querySelectorAll('.pick').forEach(b=>{b.onclick=()=>{
+        const ns=SURFS.find(x=>x.id===b.dataset.s);
+        S.cat=ns.cat;S.surf=ns.id;selCat.value=S.cat;fillSurfSel();rebuild();
+        document.getElementById('mCmp').classList.remove('on');
+    }});
+    document.getElementById('mCmp').classList.add('on');
+};
+
+/* --- 2 rozmiar --- */
+function bLay(){
+    const g=document.getElementById('gLay');g.innerHTML='';
+    LAYOUTS.forEach(lo=>{
+        const d=document.createElement('div');d.className='lc'+(S.layout===lo.id?' on':'');
+        d.innerHTML=laySvg(lo.id)+`<div class="t">${lo.t}</div><div class="d">${lo.d}</div>`;
+        d.onclick=()=>{S.layout=lo.id;S.w=lo.w;S.l=lo.l;applyLayoutRanges();bLay();rebuild()};
         g.appendChild(d);
     });
 }
-
-// Presets
-function bPre(){
-    const g=document.getElementById('g-pre');g.innerHTML='';
-    (PRESETS[S.type]||[]).forEach(p=>{
-        const d=document.createElement('div');d.className='cd';
-        d.innerHTML=`<div class="tt">${p.n}</div><div class="ds">${p.w} x ${p.l} m</div>`;
-        d.onclick=()=>{S.w=p.w;S.l=p.l;updSliders();build()};
-        g.appendChild(d);
-    });
+function laySvg(id){
+    const st='fill="none" stroke="#2020ff" stroke-width="2.4"';
+    if(id==='compact')return`<svg viewBox="0 0 100 44"><rect x="30" y="4" width="40" height="36" rx="2" ${st}/><path d="M40 4 a10 10 0 0 0 20 0" ${st}/></svg>`;
+    if(id==='half')return`<svg viewBox="0 0 100 44"><rect x="18" y="4" width="64" height="36" rx="2" ${st}/><path d="M34 4 a16 14 0 0 0 32 0" ${st}/><rect x="41" y="4" width="18" height="14" ${st}/></svg>`;
+    if(id==='x3')return`<svg viewBox="0 0 100 44"><rect x="14" y="4" width="72" height="36" rx="2" ${st}/><path d="M32 4 a18 16 0 0 0 36 0" ${st}/><rect x="42" y="4" width="16" height="13" ${st}/></svg>`;
+    return`<svg viewBox="0 0 100 44"><rect x="8" y="4" width="84" height="36" rx="2" ${st}/><line x1="50" y1="4" x2="50" y2="40" ${st}/><circle cx="50" cy="22" r="6" ${st}/><rect x="8" y="15" width="12" height="14" ${st}/><rect x="80" y="15" width="12" height="14" ${st}/></svg>`;
 }
-
-// Surfaces
-function bSurf(){
-    const g=document.getElementById('g-surf');g.innerHTML='';
-    SURFS.forEach(s=>{
-        const d=document.createElement('div');d.className='cd'+(S.surf===s.id?' on':'');
-        d.innerHTML=`<div class="tt">${s.t}</div><div class="ds">${s.d}</div>${s.bg?`<div class="bg">${s.bg}</div>`:''}`;
-        d.onclick=()=>{S.surf=s.id;bSurf()};
-        g.appendChild(d);
-    });
+function applyLayoutRanges(){
+    const lo=lay();
+    const sW=document.getElementById('sW'),sL=document.getElementById('sL');
+    sW.min=lo.wMin;sW.max=lo.wMax;sL.min=lo.lMin;sL.max=lo.lMax;
+    S.w=Math.min(Math.max(S.w,lo.wMin),lo.wMax);
+    S.l=Math.min(Math.max(S.l,lo.lMin),lo.lMax);
+    sW.value=S.w;sL.value=S.l;
+    document.getElementById('vW').textContent=S.w+' m';
+    document.getElementById('vL').textContent=S.l+' m';
 }
-
-// Colors
-function bSw(cid,key){
-    const c=document.getElementById(cid);c.innerHTML='';
-    COLORS.forEach(cl=>{
-        const d=document.createElement('div');d.className='sw'+(S[key]===cl.c?' on':'');
-        d.style.background=cl.c;d.title=cl.n;
-        d.onclick=()=>{S[key]=cl.c;bSw(cid,key);build()};
-        c.appendChild(d);
-    });
-}
-function bSch(){
-    const g=document.getElementById('g-sch');g.innerHTML='';
-    SCHEMES.forEach(s=>{
-        const d=document.createElement('div');d.className='cd';
-        d.innerHTML=`<div class="tt">${s.n}</div><div class="sch"><div class="sch-dot" style="background:${s.m}"></div><div class="sch-dot" style="background:${s.k}"></div><div class="sch-dot" style="background:${s.b}"></div></div>`;
-        d.onclick=()=>{S.cM=s.m;S.cK=s.k;S.cB=s.b;bSw('cM','cM');bSw('cK','cK');bSw('cB','cB');build()};
-        g.appendChild(d);
-    });
-}
-
-// Sliders
-function updSliders(){
-    document.getElementById('sW').value=S.w;document.getElementById('sL').value=S.l;document.getElementById('sR').value=S.ro;
-    document.getElementById('vW').textContent=S.w+' m';document.getElementById('vL').textContent=S.l+' m';document.getElementById('vR').textContent=S.ro+' m';
-}
-['W','L','R'].forEach(k=>{
-    const sl=document.getElementById('s'+k);
-    sl.addEventListener('input',()=>{
-        const v=parseFloat(sl.value);
-        if(k==='W')S.w=v;else if(k==='L')S.l=v;else S.ro=v;
-        document.getElementById('v'+k).textContent=v+' m';
-        build();
+[['sW','w','vW'],['sL','l','vL'],['sR','ro','vR']].forEach(([id,key,vid])=>{
+    document.getElementById(id).addEventListener('input',e=>{
+        S[key]=parseFloat(e.target.value);
+        document.getElementById(vid).textContent=S[key]+' m';
+        rebuild();
     });
 });
 
-// View buttons
-document.getElementById('b3d').onclick=()=>{
-    document.getElementById('b3d').classList.add('on');document.getElementById('b2d').classList.remove('on');
-    fitCam();
-};
-document.getElementById('b2d').onclick=()=>{
-    document.getElementById('b2d').classList.add('on');document.getElementById('b3d').classList.remove('on');
-    const mx=Math.max(S.w,S.l)+S.ro*2;
-    cam.position.set(0,mx*1.3,.01);ctrl.target.set(0,0,0);ctrl.update();
-};
-document.getElementById('brst').onclick=fitCam;
+/* --- 3 kolory --- */
+const ZONES=[['court','Pole gry'],['key','Strefa podkoszowa'],['runoff','Strefa wybiegu']];
+function bZones(){
+    const g=document.getElementById('zones');g.innerHTML='';
+    ZONES.forEach(([key,label])=>{
+        const z=document.createElement('div');z.className='zone';
+        z.innerHTML=`<div class="zl">${label} <i>${palName(S[key])}</i></div>`;
+        const sws=document.createElement('div');sws.className='sws';
+        PAL.forEach(p=>{
+            const d=document.createElement('div');d.className='sw'+(S[key]===p.c?' on':'');
+            d.style.background=p.c;d.title=p.n;
+            d.onclick=()=>{S[key]=p.c;bZones();drawTilePreview();rebuild()};
+            sws.appendChild(d);
+        });
+        z.appendChild(sws);g.appendChild(z);
+    });
+}
+function bCw(){
+    const g=document.getElementById('gCw');g.innerHTML='';
+    CWAYS.forEach(cw=>{
+        const d=document.createElement('div');d.className='cw';
+        d.innerHTML=`<div class="dots"><div class="dot" style="background:${cw.court}"></div><div class="dot" style="background:${cw.key}"></div><div class="dot" style="background:${cw.runoff}"></div></div><div class="n">${cw.n}</div>`;
+        d.onclick=()=>{S.court=cw.court;S.key=cw.key;S.runoff=cw.runoff;bZones();drawTilePreview();rebuild()};
+        g.appendChild(d);
+    });
+}
 
-// Screenshot
+/* --- 4 linie --- */
+document.querySelectorAll('#segStd button').forEach(b=>{
+    b.onclick=()=>{document.querySelectorAll('#segStd button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.lineStd=b.dataset.v;rebuild()};
+});
+function bLineSw(){
+    const g=document.getElementById('swLine');g.innerHTML='';
+    LINE_PAL.forEach(p=>{
+        const d=document.createElement('div');d.className='sw'+(S.lineC===p.c?' on':'');
+        d.style.background=p.c;d.title=p.n;
+        if(p.c==='#ffffff')d.style.borderColor='#c9cfdb';
+        d.onclick=()=>{S.lineC=p.c;bLineSw();rebuild()};
+        g.appendChild(d);
+    });
+}
+
+/* --- 5 extra sporty --- */
+function bExtras(){
+    const g=document.getElementById('extraBody');g.innerHTML='';
+    EXTRAS.forEach(e=>{
+        const st=S.extras[e.id];
+        const fits=e.w<=S.w&&e.l<=S.l;
+        const row=document.createElement('div');row.className='tgl-row';
+        row.innerHTML=`<div><div class="tn">${e.t}</div><div class="td">${e.d}${fits?'':' — <span style="color:var(--warn);font-weight:700">nie mieści się na boisku</span>'}</div>
+            <div class="mini-sws" id="msw-${e.id}" style="display:${st.on?'flex':'none'}"></div></div>
+            <label class="tgl"><input type="checkbox" ${st.on?'checked':''} id="tg-${e.id}"><span class="tk"></span></label>`;
+        g.appendChild(row);
+        row.querySelector(`#tg-${e.id}`).onchange=ev=>{st.on=ev.target.checked;bExtras();rebuild()};
+        const msw=row.querySelector(`#msw-${e.id}`);
+        LINE_PAL.concat([{c:'#7fb347',n:'Lime Green'}]).filter((v,i,a)=>a.findIndex(x=>x.c===v.c)===i).forEach(p=>{
+            const d=document.createElement('div');d.className='sw'+(st.c===p.c?' on':'');
+            d.style.background=p.c;d.title=p.n;
+            if(p.c==='#ffffff')d.style.borderColor='#c9cfdb';
+            d.onclick=()=>{st.c=p.c;bExtras();rebuild()};
+            msw.appendChild(d);
+        });
+    });
+    const note=document.createElement('div');note.className='note';
+    note.textContent='Linie dodatkowych sportów malowane są w osobnych kolorach na tej samej nawierzchni — jedno boisko, wiele dyscyplin.';
+    g.appendChild(note);
+}
+
+/* --- 6 kosze --- */
+document.querySelectorAll('#segHoop button').forEach(b=>{
+    b.onclick=()=>{document.querySelectorAll('#segHoop button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.hoops=b.dataset.v;rebuild()};
+});
+
+/* --- 7 logo --- */
+document.getElementById('logoTxt').addEventListener('input',e=>{S.logoTxt=e.target.value;logoBitmap=null;S.logoImg=null;rebuild()});
+document.getElementById('logoBtn').onclick=()=>document.getElementById('logoFile').click();
+document.getElementById('logoFile').addEventListener('change',e=>{
+    const f=e.target.files[0];if(!f)return;
+    const img=new Image();
+    img.onload=()=>{logoBitmap=img;S.logoTxt='';document.getElementById('logoTxt').value='';rebuild()};
+    img.src=URL.createObjectURL(f);
+});
+document.getElementById('sLg').addEventListener('input',e=>{S.logoScale=+e.target.value;document.getElementById('vLg').textContent=S.logoScale+'%';rebuild()});
+document.getElementById('logoClr').onclick=()=>{logoBitmap=null;S.logoTxt='';document.getElementById('logoTxt').value='';document.getElementById('logoFile').value='';rebuild()};
+
+/* --- widok --- */
+document.getElementById('b3d').onclick=()=>{view2d=false;tglView();fitCam(false)};
+document.getElementById('b2d').onclick=()=>{view2d=true;tglView();fitCam(true)};
+function tglView(){
+    document.getElementById('b3d').classList.toggle('on',!view2d);
+    document.getElementById('b2d').classList.toggle('on',view2d);
+}
+document.getElementById('brst').onclick=()=>fitCam(view2d);
+
+/* --- stopka: png / share / zapytanie --- */
 document.getElementById('bSnap').onclick=()=>{
     ren.render(scene,cam);
-    const a=document.createElement('a');a.download=`nspro-${S.type}-${S.w}x${S.l}m.png`;a.href=ren.domElement.toDataURL('image/png');a.click();
+    const a=document.createElement('a');
+    a.download=`nspro-projekt-${S.w}x${S.l}m.png`;
+    a.href=ren.domElement.toDataURL('image/png');a.click();
 };
-
-// Share
 document.getElementById('bShare').onclick=()=>{
-    const url=location.origin+location.pathname+'?c='+btoa(JSON.stringify(S));
+    const state={...S,logoImg:null};
+    const url=location.origin+location.pathname+'?c='+btoa(unescape(encodeURIComponent(JSON.stringify(state))));
     navigator.clipboard.writeText(url).then(()=>{
-        const b=document.getElementById('bShare');b.textContent='Skopiowano!';setTimeout(()=>b.textContent='Udostepnij projekt',2000);
+        const b=document.getElementById('bShare');const t=b.innerHTML;b.innerHTML='&#10003;';
+        setTimeout(()=>b.innerHTML=t,1600);
     });
 };
 
-// Summary
-function updSum(){
-    const tw=S.w+S.ro*2,tl=S.l+S.ro*2,ta=(tw*tl).toFixed(1),ca=(S.w*S.l).toFixed(1);
-    const ct=TYPES.find(c=>c.id===S.type),sf=SURFS.find(s=>s.id===S.surf);
-    const cn=c=>COLORS.find(x=>x.c===c)?.n||'';
-    document.getElementById('totalA').textContent=ta+' m\u00B2';
-    document.getElementById('sumD').innerHTML=
-        `<div class="sr"><span class="l">Typ boiska</span><span class="v">${ct?.t||''}</span></div>`+
-        `<div class="sr"><span class="l">Wymiary boiska</span><span class="v">${S.w} x ${S.l} m</span></div>`+
-        `<div class="sr"><span class="l">Powierzchnia boiska</span><span class="v">${ca} m\u00B2</span></div>`+
-        `<div class="sr"><span class="l">Strefa bezpieczenstwa</span><span class="v">${S.ro} m</span></div>`+
-        `<div class="sr"><span class="l">Calkowite wymiary</span><span class="v">${tw.toFixed(1)} x ${tl.toFixed(1)} m</span></div>`+
-        `<div class="sr"><span class="l">Calkowita powierzchnia</span><span class="v">${ta} m\u00B2</span></div>`+
-        `<div class="sr"><span class="l">Nawierzchnia</span><span class="v">${sf?.t||''}</span></div>`+
-        `<div class="sr"><span class="l">Kolor glowny</span><span class="v"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${S.cM};vertical-align:middle;margin-right:4px"></span>${cn(S.cM)}</span></div>`+
-        `<div class="sr"><span class="l">Kolor strefy</span><span class="v"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${S.cK};vertical-align:middle;margin-right:4px"></span>${cn(S.cK)}</span></div>`+
-        `<div class="sr"><span class="l">Kolor obrzeza</span><span class="v"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${S.cB};vertical-align:middle;margin-right:4px"></span>${cn(S.cB)}</span></div>`+
-        `<div class="sr"><span class="l">Szac. ilosc plytek 30x30cm</span><span class="v">~${Math.ceil(parseFloat(ta)/.09)} szt.</span></div>`;
-    // CTA mailto
-    const subj=encodeURIComponent(`Wycena konfiguratora 3D - ${ct?.t} ${S.w}x${S.l}m`);
-    const body=encodeURIComponent(
-        `Dzien dobry,\n\nProsze o wycene nawierzchni sportowej:\n\n`+
-        `Typ: ${ct?.t}\nWymiary: ${S.w} x ${S.l} m\nStrefa bezp.: ${S.ro} m\n`+
-        `Powierzchnia calkowita: ${ta} m2\nNawierzchnia: ${sf?.t}\n`+
-        `Kolor glowny: ${cn(S.cM)}\nKolor strefy: ${cn(S.cK)}\nKolor obrzeza: ${cn(S.cB)}\n\nPozdrawiam`
-    );
-    document.getElementById('cta').href=`mailto:biuro@nawierzchniesportowe.pro?subject=${subj}&body=${body}`;
+function quoteSummary(){
+    const s=surf(),lo=lay();
+    const tw=S.w+S.ro*2,tl=S.l+S.ro*2,ta=(tw*tl).toFixed(1);
+    const tiles=Math.ceil(parseFloat(ta)/(s.tile*s.tile));
+    const ex=EXTRAS.filter(e=>S.extras[e.id].on&&e.w<=S.w&&e.l<=S.l).map(e=>e.t).join(', ')||'brak';
+    return{
+        rows:[
+            ['Układ',lo.t],
+            ['Wymiary pola gry',`${S.w} × ${S.l} m`],
+            ['Strefa wybiegu',S.ro+' m'],
+            ['Wymiary całkowite',`${tw.toFixed(1)} × ${tl.toFixed(1)} m`],
+            ['Powierzchnia całkowita',ta+' m²'],
+            ['Nawierzchnia',`${s.t} (${s.dim})`],
+            ['Szacunkowa liczba płytek','~'+tiles.toLocaleString('pl-PL')+' szt.'],
+            ['Kolor pola gry',palName(S.court)],
+            ['Kolor strefy podkoszowej',palName(S.key)],
+            ['Kolor wybiegu',palName(S.runoff)],
+            ['Linie koszykówki',S.lineStd==='none'?'brak':S.lineStd.toUpperCase()+', kolor '+palName(S.lineC)],
+            ['Dodatkowe sporty',ex],
+            ['Kosze',String(hoopCount())],
+            ['Logo',logoBitmap?'własny plik graficzny':(S.logoTxt.trim()?('napis "'+S.logoTxt.trim()+'"'):'brak')]
+        ],ta,tiles,s
+    };
 }
+document.getElementById('bQuote').onclick=()=>{
+    const q=quoteSummary();
+    document.getElementById('qSum').innerHTML=q.rows.map(([l,v])=>`<div class="sumrow"><span class="l">${l}</span><span class="v">${v}</span></div>`).join('');
+    const body=`Dzien dobry,%0D%0A%0D%0AProsze o wycene boiska zaprojektowanego w konfiguratorze 3D:%0D%0A%0D%0A`+
+        q.rows.map(([l,v])=>encodeURIComponent(l+': '+v)).join('%0D%0A')+
+        `%0D%0A%0D%0ALink do projektu: ${encodeURIComponent(location.origin+location.pathname+'?c='+btoa(unescape(encodeURIComponent(JSON.stringify({...S,logoImg:null})))))}`+
+        `%0D%0A%0D%0APozdrawiam`;
+    document.getElementById('qMail').href=`mailto:biuro@nawierzchniesportowe.pro?subject=${encodeURIComponent('Zapytanie z projektanta 3D — '+lay().t+' '+S.w+'x'+S.l+' m — '+surf().t)}&body=${body}`;
+    document.getElementById('mQuote').classList.add('on');
+};
+document.getElementById('qCopy').onclick=()=>{
+    const q=quoteSummary();
+    const txt='ZAPYTANIE - PROJEKTANT BOISK 3D NS PRO\n\n'+q.rows.map(([l,v])=>l+': '+v).join('\n');
+    navigator.clipboard.writeText(txt).then(()=>{
+        const b=document.getElementById('qCopy');b.textContent='Skopiowano!';setTimeout(()=>b.textContent='Kopiuj podsumowanie',1800);
+    });
+};
 
-// Load URL config
+/* modale: zamykanie */
+document.querySelectorAll('.mod-wrap').forEach(m=>{
+    m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')});
+    m.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>m.classList.remove('on'));
+});
+
+/* ================== START ================== */
 const prm=new URLSearchParams(location.search).get('c');
-if(prm)try{Object.assign(S,JSON.parse(atob(prm)))}catch(e){}
+if(prm)try{const o=JSON.parse(decodeURIComponent(escape(atob(prm))));Object.assign(S,o);S.extras={...S.extras}}catch(e){}
+if(!SURFS.some(x=>x.id===S.surf))S.surf='arena';
+if(!LAYOUTS.some(x=>x.id===S.layout))S.layout='full';
 
-/* ========== INIT ========== */
-init();bTypes();bPre();bSurf();bSw('cM','cM');bSw('cK','cK');bSw('cB','cB');bSch();updSliders();build();
+init3d();
+selCat.value=S.cat;fillSurfSel();
+bLay();applyLayoutRanges();
+document.getElementById('sR').value=S.ro;document.getElementById('vR').textContent=S.ro+' m';
+bZones();bCw();bLineSw();bExtras();
+document.getElementById('logoTxt').value=S.logoTxt;
+rebuild();
 </script>
 </body>
 </html>

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "meta-social": {
+      "type": "stdio",
+      "command": "C:\\Users\\klimc\\Desktop\\Asystenci\\gamak\\narzedzia\\meta-social-mcp\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\Users\\klimc\\Desktop\\Asystenci\\gamak\\narzedzia\\meta-social-mcp\\server.py"
+      ]
+    }
+  }
+}

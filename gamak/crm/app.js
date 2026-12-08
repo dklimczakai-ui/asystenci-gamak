@@ -261,7 +261,10 @@ const ACTIVITY_TYPES = [
 
 // ---- Alpine component ----
 function app() {
+  let localTaskSplit,localTaskPeople;
+  let companyContactSource,companyContactIndex;
   return {
+    ...window.crmCentreMixin(),
     // === STATE ===
     ready: false,
     loadingMsg: 'Ładuję bazę danych...',
@@ -306,9 +309,12 @@ function app() {
     inlineEdit: null,  // { id, field }
     inlineValue: '',
 
+    dataConnectionError: '',
+
     // === INIT ===
     async init() {
       console.log('[CRM] init() START');
+      this.initCentre();
       try {
         console.log('[CRM] DB.open()...');
         await DB.open();
@@ -322,16 +328,16 @@ function app() {
         // Sprawdź czy enriched CSV jest nowszy niż last-import → auto-aktualizuj
         let enrichedHeaders = null;
         try {
-          const head = await fetch('../dane/crm/kontakty-enriched.csv', { method: 'HEAD' });
+          const head = await this.crmFetch('../dane/crm/kontakty-enriched.csv', { method: 'HEAD' });
           if (head.ok) enrichedHeaders = head.headers;
-        } catch (e) { /* offline/file:// */ }
+        } catch (e) { this.dataConnectionError = e.message; }
 
         const lastImport = await DB.get('settings', 'lastImportEnriched');
         const enrichedMtime = enrichedHeaders?.get('last-modified') || null;
         const needsImport = enrichedHeaders && (!lastImport || lastImport.value !== enrichedMtime);
 
         if (needsImport) {
-          this.loadingMsg = 'Aktualizuję kontakty (Bedrock-enriched)...';
+          this.loadingMsg = 'Wczytuję kontakty i firmy...';
           console.log('[CRM] Auto-import enriched (newer file detected)');
           try {
             await this.fetchAndImportEnriched();
@@ -353,10 +359,16 @@ function app() {
           await DB.put('settings', { key: 'initialized', value: true, at: nowISO() });
         }
 
+        await this.ensureContactCompanies();
+
         if (this.tenders.length === 0) {
           this.loadingMsg = 'Auto-import przetargów...';
-          try { await this.importDefaultTenders(true); } catch (e) { /* offline/file:// */ }
+          try { await this.importDefaultTenders(true); } catch (e) { this.dataConnectionError = e.message; }
         }
+
+        // Przy każdym starcie dołącz najnowszy raport radaru, jeśli jeszcze go nie ma
+        // w lokalnym IndexedDB. Zachowuje ręczne statusy, notatki i utworzone deale.
+        try { await this.importLatestRadarReport(); } catch (e) { /* CRM może działać bez lokalnego API */ }
 
         const dm = await DB.get('settings', 'darkMode');
         // v0.3: default = dark (Linear/Vercel DNA). Light mode tylko jeśli user świadomie wybrał.
@@ -376,10 +388,10 @@ function app() {
     },
 
     async fetchAndImportEnriched() {
-      const r = await fetch('../dane/crm/kontakty-enriched.csv');
+      const r = await this.crmFetch('../dane/crm/kontakty-enriched.csv');
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const text = await r.text();
-      await this.processCSVText(text, { forceReplaceFields: ['company', 'position', 'phones', 'location', 'firstName', 'lastName', 'fullName'] });
+      await this.processCSVText(text);
     },
 
     async ensureDefaults() {
@@ -439,6 +451,7 @@ function app() {
       ]);
       this.pipelines.sort((a, b) => (a.order || 0) - (b.order || 0));
       this.tenders.sort((a, b) => (new Date(b.publicationDate || 0)) - (new Date(a.publicationDate || 0)) || (b.score || 0) - (a.score || 0));
+      this.sendLocalTasks();
     },
 
     showToast(msg, type = 'ok') {
@@ -1320,11 +1333,25 @@ function app() {
       this.editing.documents = (this.editing.documents || []).filter(d => d.id !== docId);
     },
 
+    taskSaving: false,
     // === TASKS CRUD ===
+    mountLocalTaskSplit() {
+      this.$nextTick(()=>{
+        const labels={pending:'Do zrobienia',in_progress:'W toku',waiting:'Czeka',done:'Zrobione'};
+        localTaskPeople=TaskPeople.mount(document.querySelector('#crmTaskDialog select[x-model="editing.owner"]'),document.getElementById('localTaskPeople'),['Daniel','Basia','Wiesław','Paweł'],this.editing);
+        localTaskSplit=TaskSplit.mount(document.getElementById('localTaskSplit'),{
+          people:['Daniel','Basia','Wiesław','Paweł'],statuses:Object.entries(labels),defaultStatus:'pending',statusLabel:s=>labels[s],
+          defaults:()=>({owner:localTaskPeople.get()[0]||'',owners:localTaskPeople.get(),due:this.editing.dueDate}),
+          parent:this.tasks.find(t=>t.id===this.editing.parent_id),children:this.tasks.filter(t=>this.editing.id&&t.parent_id===this.editing.id),
+          open:child=>{if(confirm('Otworzyć podzadanie? Niezapisane zmiany formularza zostaną pominięte.'))this.editTask(child)}
+        });
+      });
+    },
     newTask() {
       this.editing = { id: '', title: '', dueDate: '', priority: 'med', status: 'pending', contactEmail: '', dealName: '', notes: '' };
       this.modalTab = 'info';
       this.modal = 'task';
+      this.mountLocalTaskSplit();
     },
     newTaskForContact(contact) {
       this.editing = {
@@ -1340,6 +1367,7 @@ function app() {
       };
       this.modalTab = 'info';
       this.modal = 'task';
+      this.mountLocalTaskSplit();
     },
     newTaskForDeal(deal) {
       const contact = (deal.contactIds || []).map(id => this.contacts.find(c => c.id === id)).find(Boolean);
@@ -1357,6 +1385,7 @@ function app() {
       };
       this.modalTab = 'info';
       this.modal = 'task';
+      this.mountLocalTaskSplit();
     },
     editTask(t) {
       const c = t.contactId ? this.contacts.find(c => c.id === t.contactId) : null;
@@ -1364,24 +1393,39 @@ function app() {
       this.editing = { ...t, contactEmail: c?.email || t.contactEmail || '', dealName: d?.name || '' };
       this.modalTab = 'info';
       this.modal = 'task';
+      this.mountLocalTaskSplit();
     },
     async saveTask() {
+      if(this.taskSaving)return;
+      this.taskSaving=true;
+      try {
+      const drafts=localTaskSplit?.getDrafts()||[];
       if (!this.editing.title) { this.showToast('Tytuł wymagany', 'error'); return; }
       const t = { ...this.editing };
+      t.owners=localTaskPeople.get();t.owner=t.owners[0]||'';
       if (t.contactEmail) {
         const c = this.contacts.find(c => c.email && c.email.toLowerCase() === t.contactEmail.toLowerCase());
         if (c) t.contactId = c.id;
       }
       delete t.contactEmail; delete t.dealName;
       if (!t.id) t.id = uuid();
+      const before=this.tasks.find(item=>item.id===t.id);
+      if(t.status==='done'&&before?.status!=='done') {
+        t.completedAt=nowISO();t.completedBy=this.centreActor;t.completedOwner=t.owner||'';t.completedOwners=t.owners;
+      } else if(t.status!=='done') {
+        t.completedAt=null;t.completedBy=null;t.completedOwner=null;t.completedOwners=null;
+      }
       t.updatedAt = nowISO();
       if (!t.createdAt) t.createdAt = nowISO();
-      await DB.put('tasks', t);
+      const children=drafts.map(d=>({id:uuid(),parent_id:t.id,title:d.title,owner:d.owner,owners:d.owners,dueDate:d.due,status:d.status,priority:t.priority||'med',contactId:t.contactId||'',dealId:t.dealId||'',notes:'',createdAt:nowISO(),updatedAt:nowISO(),...(d.status==='done'?{completedAt:nowISO(),completedBy:this.centreActor,completedOwner:d.owner,completedOwners:d.owners}:{})}));
+      await DB.bulkPut('tasks', [t,...children]);
       await this.loadAll();
       this.modal = null;
       this.showToast('Zapisano zadanie');
+      } catch(e){this.showToast(e.message,'error');} finally{this.taskSaving=false;}
     },
     async deleteTask(t) {
+      if(this.tasks.some(child=>child.parent_id===t.id)){this.showToast('Najpierw usuń podzadania tego zadania.','error');return;}
       if (!confirm(`Usunąć zadanie "${t.title}"?`)) return;
       await DB.delete('tasks', t.id);
       await this.loadAll();
@@ -1390,6 +1434,7 @@ function app() {
     },
     async toggleTask(t) {
       const upd = { ...t, status: t.status === 'done' ? 'pending' : 'done', updatedAt: nowISO() };
+      Object.assign(upd,upd.status==='done'?{completedAt:nowISO(),completedBy:this.centreActor,completedOwner:t.owner||'',completedOwners:TaskPeople.names(t)}:{completedAt:null,completedBy:null,completedOwner:null,completedOwners:null});
       await DB.put('tasks', upd);
       await this.loadAll();
     },
@@ -1587,6 +1632,45 @@ function app() {
     },
 
     // === COMPANIES CRUD ===
+    async ensureContactCompanies() {
+      const key=s=>String(s||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('pl');
+      const byName=new Map(this.companies.map(c=>[key(c.name),c]));
+      const knownIds=new Set(this.companies.map(c=>c.id));
+      const created=[],linked=[];
+      for(const contact of this.contacts){
+        if(knownIds.has(contact.companyId))continue;
+        const name=String(contact.company||'').trim().replace(/\s+/g,' '),normalized=key(name);
+        if(!normalized || ['-','—','brak','nieznana','unknown','n/a','null'].includes(normalized))continue;
+        let company=byName.get(normalized);
+        if(!company){
+          company={id:uuid(),name,type:contact.category||'B2B',region:'',website:'',address:'',notes:'',source:'contacts-import',createdAt:nowISO(),updatedAt:nowISO()};
+          byName.set(normalized,company);created.push(company);
+        }
+        linked.push({...contact,companyId:company.id});
+      }
+      if(created.length)await DB.bulkPut('companies',created);
+      if(linked.length)await DB.bulkPut('contacts',linked);
+      if(created.length||linked.length)await this.loadAll();
+    },
+    contactsForCompany(company) {
+      if(!company?.id)return [];
+      const name=String(company.name||'').trim().toLocaleLowerCase('pl');
+      // Budujemy indeks raz po wczytaniu kontaktów, zamiast przeszukiwać całą
+      // bazę osobno dla każdego wiersza firmy, również w ukrytym widoku.
+      if(companyContactSource!==this.contacts){
+        const index={byId:new Map(),byCompany:new Map(),byName:new Map()};
+        for(const contact of this.contacts){
+          index.byId.set(contact.id,contact);
+          const map=contact.companyId?index.byCompany:index.byName;
+          const key=contact.companyId||String(contact.company||'').trim().toLocaleLowerCase('pl');
+          if(key){if(!map.has(key))map.set(key,[]);map.get(key).push(contact);}
+        }
+        companyContactSource=this.contacts;companyContactIndex=index;
+      }
+      const index=companyContactIndex;
+      const matches=[...(index.byCompany.get(company.id)||[]),...(index.byName.get(name)||[]),...(company.contactIds||[]).map(id=>index.byId.get(id)).filter(Boolean)];
+      return [...new Map(matches.map(c=>[c.id,c])).values()];
+    },
     newCompany() {
       this.editing = { id: '', name: '', type: 'B2B', region: '', website: '', address: '', notes: '' };
       this.modalTab = 'info';
@@ -1710,7 +1794,7 @@ function app() {
     async importDefaultCSV(silent = false) {
       let text;
       try {
-        const r = await fetch('../dane/crm/kontakty.csv');
+        const r = await this.crmFetch('../dane/crm/kontakty.csv');
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         text = await r.text();
       } catch (e) {
@@ -1722,19 +1806,17 @@ function app() {
       if (!silent) this.showToast('Zaimportowano kontakty');
     },
     async importEnrichedCSV() {
-      // Re-import z kontakty-enriched.csv (po Bedrock Haiku) — FORCE REPLACE company/position/phones/location
-      // Zachowuje: status, tags, notes, customFields (ręczne edycje w CRM)
-      // ZERO CONFIRM — po prostu robi.
+      // Import uzupełnia brakujące pola i zachowuje istniejące poprawki.
       try {
         await this.fetchAndImportEnriched();
         // Update lastImportEnriched timestamp
         try {
-          const head = await fetch('../dane/crm/kontakty-enriched.csv', { method: 'HEAD' });
+          const head = await this.crmFetch('../dane/crm/kontakty-enriched.csv', { method: 'HEAD' });
           await DB.put('settings', { key: 'lastImportEnriched', value: head.headers.get('last-modified'), at: nowISO() });
         } catch (e) { /* noop */ }
-        this.showToast(`✅ Zaimportowano ${this.contacts.length} kontaktów (Bedrock-enriched)`);
+        this.showToast(`Wczytano ${this.contacts.length} kontaktów i ${this.companies.length} firm`);
       } catch (e) {
-        this.showToast('Nie znaleziono kontakty-enriched.csv. Uruchom node enrich-contacts.js', 'error');
+        this.showToast(e.message, 'error');
       }
     },
     async importContactsCSV(ev) {
@@ -1798,7 +1880,7 @@ function app() {
     },
     async importDefaultTenders(silent = false) {
       try {
-        const r = await fetch('/projekty/autofirma/przetargi/data/notices_2026.jsonl');
+        const r = await this.crmFetch('/projekty/autofirma/przetargi/data/notices_2026.jsonl');
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         const count = await this.importTendersFromText(await r.text());
         if (!silent) this.showToast(`Zaimportowano przetargi: ${count}`);
@@ -1808,15 +1890,37 @@ function app() {
         this.showToast('Nie znaleziono bazy przetargów. Uruchom CRM przez python -m http.server albo użyj importu z pliku.', 'error');
       }
     },
+    async getLatestRadarReport() {
+      const response = await this.crmFetch('/api/radar/latest', { cache: 'no-store' });
+      const meta = await response.json().catch(() => ({}));
+      if (!response.ok || !meta.ok || !meta.report_url || !meta.report_name) {
+        throw new Error(meta.error || `HTTP ${response.status}`);
+      }
+      const reportResponse = await this.crmFetch(`${meta.report_url}?t=${Date.now()}`, { cache: 'no-store' });
+      if (!reportResponse.ok) throw new Error(`Nie udało się pobrać raportu JSON: HTTP ${reportResponse.status}`);
+      return { ...meta, text: await reportResponse.text() };
+    },
+    async importLatestRadarReport(force = false) {
+      const report = await this.getLatestRadarReport();
+      const previous = await DB.get('settings', 'lastTenderRadarReport');
+      if (!force && previous?.value === report.report_name) {
+        return { imported: false, count: 0, report };
+      }
+      const count = await this.importTendersFromText(report.text);
+      await DB.put('settings', { key: 'lastTenderRadarReport', value: report.report_name, at: nowISO() });
+      return { imported: true, count, report };
+    },
     async forceLoadTenders() {
       this.tendersRefreshMsg = 'Laduje baze przetargow z pliku JSONL...';
       try {
-        await DB.clear('tenders');
-        const count = await this.importDefaultTenders(true);
+        const baseCount = await this.importDefaultTenders(true);
+        let latest = null;
+        try { latest = await this.importLatestRadarReport(true); } catch (e) { /* fallback do lokalnej bazy */ }
         this.resetTendersFilter();
         await this.loadAll();
-        this.tendersRefreshMsg = `Zaladowano baze przetargow: ${count}. Widoczne: ${this.filteredTenders.length}.`;
-        this.showToast(`Zaladowano przetargi: ${count}`);
+        const latestInfo = latest?.imported ? ` + najnowszy radar: ${latest.count}` : '';
+        this.tendersRefreshMsg = `Zaladowano baze przetargow: ${baseCount}${latestInfo}. Widoczne: ${this.filteredTenders.length}.`;
+        this.showToast(`Zaladowano przetargi: ${this.tenders.length}`);
       } catch (e) {
         this.tendersRefreshMsg = `Nie udalo sie zaladowac bazy: ${e.message || e}`;
         this.showToast('Nie udalo sie zaladowac bazy przetargow', 'error');
@@ -1833,7 +1937,7 @@ function app() {
         }
       }, 25000);
       try {
-        const r = await fetch(`/api/radar/refresh?days=${encodeURIComponent(days)}&min_score=${encodeURIComponent(minScore)}&limit=200`, {
+        const r = await this.crmFetch(`/api/radar/refresh?days=${encodeURIComponent(days)}&min_score=${encodeURIComponent(minScore)}&limit=200`, {
           method: 'POST',
         });
         const payload = await r.json().catch(() => ({}));
@@ -1843,11 +1947,12 @@ function app() {
         if (!payload.radar_json_url) {
           throw new Error('Radar nie zwrocil sciezki do raportu JSON.');
         }
-        const jsonResponse = await fetch(`${payload.radar_json_url}?t=${Date.now()}`);
+        const jsonResponse = await this.crmFetch(`${payload.radar_json_url}?t=${Date.now()}`);
         if (!jsonResponse.ok) {
           throw new Error(`Nie udalo sie pobrac raportu JSON: HTTP ${jsonResponse.status}`);
         }
         const count = await this.importTendersFromText(await jsonResponse.text());
+        await DB.put('settings', { key: 'lastTenderRadarReport', value: payload.radar_json_url.split('/').pop(), at: nowISO() });
         this.resetTendersFilter();
         this.tendersFilter.minScore = minScore;
         this.tendersSort = { field: 'publicationDate', dir: 'desc' };
@@ -1867,14 +1972,14 @@ function app() {
       this.tendersRefreshing = true;
       this.tendersRefreshMsg = `Pobieram najnowsze przetargi z ostatnich ${days} dni...`;
       try {
-        const r = await fetch(`/api/tenders/refresh?days=${encodeURIComponent(days)}&min_score=${encodeURIComponent(this.tendersFilter.minScore || 55)}`, {
+        const r = await this.crmFetch(`/api/tenders/refresh?days=${encodeURIComponent(days)}&min_score=${encodeURIComponent(this.tendersFilter.minScore || 55)}`, {
           method: 'POST',
         });
         const payload = await r.json().catch(() => ({}));
         if (!r.ok || !payload.ok) {
           throw new Error(payload.error || payload.stderr || `HTTP ${r.status}`);
         }
-        const count = await this.importTendersFromText(await (await fetch('../projekty/autofirma/przetargi/data/notices_2026.jsonl')).text());
+        const count = await this.importTendersFromText(await (await this.crmFetch('../projekty/autofirma/przetargi/data/notices_2026.jsonl')).text());
         this.tendersRefreshMsg = `Odświeżono. Baza lokalna: ${payload.dataset_count || count} przetargów.`;
         this.showToast(`Pobrano najnowsze przetargi. W CRM: ${this.tenders.length}`);
       } catch (e) {
@@ -1892,7 +1997,7 @@ function app() {
       tender.pfuChecking = true;
       this.tendersRefreshMsg = `Sprawdzam dokumenty PFU/SWZ: ${tender.noticeNumber || tender.bzpNumber || tender.tenderId}...`;
       try {
-        const r = await fetch(`/api/tenders/pfu-probe?tender_id=${encodeURIComponent(tender.tenderId)}&max_docs=8`, { method: 'POST' });
+        const r = await this.crmFetch(`/api/tenders/pfu-probe?tender_id=${encodeURIComponent(tender.tenderId)}&max_docs=8`, { method: 'POST' });
         const payload = await r.json().catch(() => ({}));
         if (!r.ok || !payload.ok) throw new Error(payload.error || payload.stderr || `HTTP ${r.status}`);
         const updated = {
@@ -2032,22 +2137,23 @@ function app() {
         for (let j = 0; j < headers.length; j++) obj[headers[j]] = row[j] || '';
         records.push(obj);
       }
-      const existing = this.contacts.reduce((m, c) => { if (c.email) m[c.email.toLowerCase()] = c; return m; }, {});
+      const existing = this.contacts.reduce((m, c) => { if (c.email) m[c.email.trim().toLowerCase()] = c; return m; }, {});
       const force = opts.forceReplaceFields || [];
       const isForced = (f) => force.includes(f);
-      // Smart merge: prefer new if not empty, OR force replace (even with empty)
+      // Zachowaj istniejące wartości i uzupełnij puste pola.
       const merge = (newVal, oldVal, fieldName) => {
         if (isForced(fieldName)) return (newVal !== undefined && newVal !== null) ? newVal : '';
-        return newVal || oldVal || '';
+        return oldVal || newVal || '';
       };
       const toSave = [];
       for (const r of records) {
         if (!r.email) continue;
-        const e = r.email.toLowerCase();
+        const e = r.email.trim().toLowerCase();
         const ex = existing[e] || {};
         const phones = (r.phones || '').split('/').map(s => s.trim()).filter(Boolean);
-        const phonesMerged = isForced('phones') ? phones : (phones.length > 0 ? phones : (ex.phones || []));
-        toSave.push({
+        const phonesMerged = isForced('phones') ? phones : (ex.phones?.length ? ex.phones : phones);
+        const record = {
+          ...ex,
           id: ex.id || uuid(),
           email: e,
           firstName: merge(r.firstName, ex.firstName, 'firstName'),
@@ -2057,7 +2163,7 @@ function app() {
           position: merge(r.position, ex.position, 'position'),
           company: merge(r.company, ex.company, 'company'),
           location: merge(r.location, ex.location, 'location'),
-          category: r.category || ex.category || 'B2B',
+          category: ex.category || r.category || 'B2B',
           status: ex.status || 'lead',  // never overwrite manual status
           tags: ex.tags || [],          // never overwrite manual tags
           notes: ex.notes || '',         // never overwrite manual notes
@@ -2070,10 +2176,13 @@ function app() {
           customFields: ex.customFields || {},
           createdAt: ex.createdAt || nowISO(),
           updatedAt: nowISO(),
-        });
+        };
+        existing[e] = record;
+        toSave.push(record);
       }
-      await DB.bulkPut('contacts', toSave);
+      await DB.bulkPut('contacts', [...new Map(toSave.map(c=>[c.email,c])).values()]);
       await this.loadAll();
+      await this.ensureContactCompanies();
     },
 
     // === EXPORT ===
@@ -2158,7 +2267,9 @@ function app() {
     },
 
     // === REPORTS (Chart.js) ===
-    chartInstances: {},
+    // Chart.js zarządza własnym stanem. Zamknięty kontener nie jest opakowywany
+    // w reaktywne Proxy Alpine, które koliduje z animacją i zmianą rozmiaru.
+    chartInstances: Object.seal({dashboardPipeline:null,dashboardStages:null,pipelineValue:null,winRate:null,categories:null,dealsTime:null}),
     initReports() {
       // Wywołaj po przejściu do view='reports'
       this.$nextTick(() => {
@@ -2171,6 +2282,7 @@ function app() {
 
     // === TOPBAR HELPERS (v0.3) ===
     viewLabel() {
+      if (this.view === 'realizations') return this.centreLabel;
       const labels = {
         today: 'Dzisiaj',
         dashboard: 'Dashboard',
@@ -2206,13 +2318,10 @@ function app() {
       if (!ctx || typeof Chart === 'undefined') return;
       this.destroyChart('dashboardPipeline');
 
-      // Build cumulative pipeline value over last 12 weeks (or mock if no historical data)
+      // Bieżące wartości zapisanych szans, bez symulowania historii.
       const openDeals = this.openDealsInActivePipeline;
-      const totalValue = openDeals.reduce((s, d) => s + (d.value || 0), 0);
-      // Mock progression: simulate growth to current value
-      const points = 12;
-      const data = Array.from({length: points}, (_, i) => Math.round(totalValue * (0.65 + (0.35 * i / (points - 1)))));
-      const labels = Array.from({length: points}, (_, i) => `T-${points - 1 - i}`);
+      const data = openDeals.map(d=>Number(d.value)||0);
+      const labels = openDeals.map(d=>d.name||'Bez nazwy');
 
       const c2d = ctx.getContext('2d');
       const gradient = c2d.createLinearGradient(0, 0, 0, 200);
@@ -2344,7 +2453,7 @@ function app() {
     destroyChart(key) {
       if (this.chartInstances[key]) {
         this.chartInstances[key].destroy();
-        delete this.chartInstances[key];
+        this.chartInstances[key] = null;
       }
     },
     renderChart_pipelineValue() {

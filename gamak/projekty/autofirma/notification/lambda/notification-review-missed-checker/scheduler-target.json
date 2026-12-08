@@ -1,0 +1,4 @@
+{
+  "Arn": "arn:aws:lambda:eu-central-1:098456445101:function:notification-review-missed-checker",
+  "RoleArn": "arn:aws:iam::098456445101:role/notification-review-missed-scheduler-role"
+}

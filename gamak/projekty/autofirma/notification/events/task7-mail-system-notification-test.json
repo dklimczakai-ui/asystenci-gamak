@@ -1,0 +1,38 @@
+[
+  {
+    "EventBusName": "autofirma-notification-hub-prod",
+    "Source": "autofirma.mail",
+    "DetailType": "notification.signal.received",
+    "Detail": "{\"source_system\":\"MAIL\",\"source_type\":\"system_notification\",\"title\":\"MAIL: alert kosztowy z maila-systemu\",\"summary\":\"Testowy sygnal bez PII: mail wyglada jak alert kosztowy wymagajacy przegladu wlasciciela.\",\"raw_payload_ref\":\"sample://mail-system-notification/aws-budget-forecast\",\"priority\":85,\"category\":\"ACTION\",\"suggested_action\":\"Sprawdz w MAIL, czy alert kosztowy wymaga ograniczenia uzycia albo decyzji budzetowej.\",\"owner\":\"CTO\",\"status\":\"NEW\",\"created_at\":\"2026-05-18T12:00:00Z\",\"dedup_key\":\"MAIL#system_notification#sample#aws-budget-forecast\",\"test\":true,\"mail_signal_class\":\"NOTIFICATION\",\"confidence\":0.94,\"mailbox_action\":\"LABEL_ONLY\",\"classifier_version\":\"mail_system_signal_v0.1\"}"
+  },
+  {
+    "EventBusName": "autofirma-notification-hub-prod",
+    "Source": "autofirma.mail",
+    "DetailType": "notification.signal.received",
+    "Detail": "{\"source_system\":\"MAIL\",\"source_type\":\"system_notification\",\"title\":\"MAIL: portal zakupowy zmienil termin\",\"summary\":\"Testowy sygnal bez PII: mail z portalu zakupowego wyglada jak zmiana terminu lub statusu postepowania.\",\"raw_payload_ref\":\"sample://mail-system-notification/procurement-deadline\",\"priority\":88,\"category\":\"ACTION\",\"suggested_action\":\"Sprawdz portal lub PWA MAIL i zdecyduj, czy temat wymaga reakcji dzisiaj.\",\"owner\":\"PM\",\"status\":\"NEW\",\"created_at\":\"2026-05-18T12:00:00Z\",\"dedup_key\":\"MAIL#system_notification#sample#procurement-deadline\",\"test\":true,\"mail_signal_class\":\"NOTIFICATION\",\"confidence\":0.93,\"mailbox_action\":\"LABEL_ONLY\",\"classifier_version\":\"mail_system_signal_v0.1\"}"
+  },
+  {
+    "EventBusName": "autofirma-notification-hub-prod",
+    "Source": "autofirma.mail",
+    "DetailType": "notification.signal.received",
+    "Detail": "{\"source_system\":\"MAIL\",\"source_type\":\"system_notification\",\"title\":\"MAIL: faktura lub proforma do kontroli\",\"summary\":\"Testowy sygnal bez PII: mail transakcyjny wyglada jak dokument kosztowy do zaksięgowania albo decyzji.\",\"raw_payload_ref\":\"sample://mail-system-notification/invoice-review\",\"priority\":78,\"category\":\"ACTION\",\"suggested_action\":\"Sprawdz dokument w MAIL. Nie archiwizuj automatycznie, jesli jest kwota, termin lub zalacznik.\",\"owner\":\"CEO\",\"status\":\"NEW\",\"created_at\":\"2026-05-18T12:00:00Z\",\"dedup_key\":\"MAIL#system_notification#sample#invoice-review\",\"test\":true,\"mail_signal_class\":\"TRANSACTIONAL\",\"confidence\":0.91,\"mailbox_action\":\"LABEL_ONLY\",\"classifier_version\":\"mail_system_signal_v0.1\"}"
+  },
+  {
+    "EventBusName": "autofirma-notification-hub-prod",
+    "Source": "autofirma.mail",
+    "DetailType": "notification.signal.received",
+    "Detail": "{\"source_system\":\"MAIL\",\"source_type\":\"system_notification_review\",\"title\":\"MAIL: powiadomienie z formularza kontaktowego\",\"summary\":\"Testowy sygnal bez PII: mail wyglada jak automatyczna notyfikacja formularza albo lead z portalu.\",\"raw_payload_ref\":\"sample://mail-system-notification/form-lead\",\"priority\":82,\"category\":\"ACTION\",\"suggested_action\":\"Sprawdz, czy to lead lub feedback strony. Mail zostaje w INBOX przy srednim confidence.\",\"owner\":\"CSO\",\"status\":\"NEW\",\"created_at\":\"2026-05-18T12:00:00Z\",\"dedup_key\":\"MAIL#system_notification_review#sample#form-lead\",\"test\":true,\"mail_signal_class\":\"NOTIFICATION\",\"confidence\":0.83,\"mailbox_action\":\"LABEL_ONLY\",\"classifier_version\":\"mail_system_signal_v0.1\"}"
+  },
+  {
+    "EventBusName": "autofirma-notification-hub-prod",
+    "Source": "autofirma.mail",
+    "DetailType": "notification.signal.received",
+    "Detail": "{\"source_system\":\"MAIL\",\"source_type\":\"transactional_notice\",\"title\":\"MAIL: awizo lub potwierdzenie bez decyzji\",\"summary\":\"Testowy sygnal bez PII: mail transakcyjny bez pilnej decyzji, dobry kandydat do label plus archive po teście.\",\"raw_payload_ref\":\"sample://mail-system-notification/transactional-info\",\"priority\":45,\"category\":\"INFO\",\"suggested_action\":\"Policz jako informację. Auto-archive dopiero po teście 20 maili i osobnym OK.\",\"owner\":\"MAIL\",\"status\":\"NEW\",\"created_at\":\"2026-05-18T12:00:00Z\",\"dedup_key\":\"MAIL#transactional_notice#sample#transactional-info\",\"test\":true,\"mail_signal_class\":\"TRANSACTIONAL\",\"confidence\":0.95,\"mailbox_action\":\"LABEL_AND_ARCHIVE_CANDIDATE\",\"classifier_version\":\"mail_system_signal_v0.1\"}"
+  },
+  {
+    "EventBusName": "autofirma-notification-hub-prod",
+    "Source": "autofirma.mail",
+    "DetailType": "notification.signal.received",
+    "Detail": "{\"source_system\":\"MAIL\",\"source_type\":\"classifier_unknown\",\"title\":\"MAIL: niejednoznaczna notyfikacja do poprawy regul\",\"summary\":\"Testowy sygnal bez PII: klasyfikator nie ma pewnosci, czy to notyfikacja, transakcja czy korespondencja.\",\"raw_payload_ref\":\"sample://mail-system-notification/unknown-review\",\"priority\":70,\"category\":\"ACTION\",\"suggested_action\":\"Zostaw mail w INBOX i dopisz regule klasyfikacji po review.\",\"owner\":\"CTO\",\"status\":\"NEW\",\"created_at\":\"2026-05-18T12:00:00Z\",\"dedup_key\":\"MAIL#classifier_unknown#sample#unknown-review\",\"test\":true,\"mail_signal_class\":\"UNKNOWN\",\"confidence\":0.61,\"mailbox_action\":\"KEEP_IN_INBOX\",\"classifier_version\":\"mail_system_signal_v0.1\"}"
+  }
+]

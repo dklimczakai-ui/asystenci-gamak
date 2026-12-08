@@ -1,0 +1,62 @@
+[
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"noise_digest\",\"title\":\"MAIL safe sample: AI tool newsletter\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=NOISE, confidence=0.88, mailbox_action=LABEL_NOISE. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/30076f4e327bdd31\",\"priority\":15,\"category\":\"NOISE\",\"suggested_action\":\"Oznacz jako szum, nie usuwaj.\",\"owner\":\"CTO\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#noise_digest#safe-sample#ai_tool_newsletter\",\"test\":true,\"detail\":{\"mail_signal_class\":\"NOISE\",\"confidence\":0.88,\"mailbox_action\":\"LABEL_NOISE\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":11,\"source_kind\":\"ai_tool_newsletter\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"noise_digest\",\"title\":\"MAIL safe sample: LinkedIn digest\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=NOISE, confidence=0.91, mailbox_action=LABEL_NOISE. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/a2f3e65f69b55a17\",\"priority\":15,\"category\":\"NOISE\",\"suggested_action\":\"Oznacz jako szum, nie usuwaj.\",\"owner\":\"CTO\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#noise_digest#safe-sample#linkedin_digest\",\"test\":true,\"detail\":{\"mail_signal_class\":\"NOISE\",\"confidence\":0.91,\"mailbox_action\":\"LABEL_NOISE\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":12,\"source_kind\":\"linkedin_digest\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"system_notification\",\"title\":\"MAIL safe sample: Contact form lead\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=NOTIFICATION, confidence=0.92, mailbox_action=LABEL_ONLY. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/46fab127f1a7716e\",\"priority\":75,\"category\":\"ACTION\",\"suggested_action\":\"Oznacz etykieta review, mail zostaje w inboxie.\",\"owner\":\"Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#system_notification#safe-sample#contact_form_lead\",\"test\":true,\"detail\":{\"mail_signal_class\":\"NOTIFICATION\",\"confidence\":0.92,\"mailbox_action\":\"LABEL_ONLY\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":13,\"source_kind\":\"contact_form_lead\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"classifier_unknown\",\"title\":\"MAIL safe sample: Automatic customer portal reply\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=UNKNOWN, confidence=0.62, mailbox_action=KEEP_IN_INBOX. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/c0d5f5f61cd8f59e\",\"priority\":75,\"category\":\"ACTION\",\"suggested_action\":\"Zostaw w inboxie i uzyj do poprawy regul klasyfikacji.\",\"owner\":\"CTO\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#classifier_unknown#safe-sample#portal_auto_reply\",\"test\":true,\"detail\":{\"mail_signal_class\":\"UNKNOWN\",\"confidence\":0.62,\"mailbox_action\":\"KEEP_IN_INBOX\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":14,\"source_kind\":\"portal_auto_reply\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"human_message_guard\",\"title\":\"MAIL safe sample: VIP sender mail\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=HUMAN_MESSAGE, confidence=0.99, mailbox_action=KEEP_IN_INBOX. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/1304d18b0b2519fb\",\"priority\":75,\"category\":\"ACTION\",\"suggested_action\":\"Zostaw w inboxie. Nie archiwizuj automatycznie.\",\"owner\":\"Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#human_message_guard#safe-sample#vip_mail\",\"test\":true,\"detail\":{\"mail_signal_class\":\"HUMAN_MESSAGE\",\"confidence\":0.99,\"mailbox_action\":\"KEEP_IN_INBOX\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":15,\"source_kind\":\"vip_mail\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"human_message_guard\",\"title\":\"MAIL safe sample: Customer thread reply\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=HUMAN_MESSAGE, confidence=0.91, mailbox_action=KEEP_IN_INBOX. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/c72bb99b5b15fb23\",\"priority\":75,\"category\":\"ACTION\",\"suggested_action\":\"Zostaw w inboxie. Nie archiwizuj automatycznie.\",\"owner\":\"Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#human_message_guard#safe-sample#customer_thread_reply\",\"test\":true,\"detail\":{\"mail_signal_class\":\"HUMAN_MESSAGE\",\"confidence\":0.91,\"mailbox_action\":\"KEEP_IN_INBOX\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":16,\"source_kind\":\"customer_thread_reply\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"human_message_guard\",\"title\":\"MAIL safe sample: JST offer request\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=HUMAN_MESSAGE, confidence=0.78, mailbox_action=KEEP_IN_INBOX. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/4a8bf1fabfc1301d\",\"priority\":75,\"category\":\"ACTION\",\"suggested_action\":\"Zostaw w inboxie. Nie archiwizuj automatycznie.\",\"owner\":\"Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#human_message_guard#safe-sample#jst_offer_request\",\"test\":true,\"detail\":{\"mail_signal_class\":\"HUMAN_MESSAGE\",\"confidence\":0.78,\"mailbox_action\":\"KEEP_IN_INBOX\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":17,\"source_kind\":\"jst_offer_request\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"transactional_notice\",\"title\":\"MAIL safe sample: Payment confirmation\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=TRANSACTIONAL, confidence=0.94, mailbox_action=LABEL_AND_ARCHIVE. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/49bcd881c911c16a\",\"priority\":45,\"category\":\"INFO\",\"suggested_action\":\"Kandydat do etykiety i archive dopiero po osobnym OK wlasciciela.\",\"owner\":\"Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#transactional_notice#safe-sample#payment_confirmation\",\"test\":true,\"detail\":{\"mail_signal_class\":\"TRANSACTIONAL\",\"confidence\":0.94,\"mailbox_action\":\"LABEL_AND_ARCHIVE\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":18,\"source_kind\":\"payment_confirmation\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"system_notification_review\",\"title\":\"MAIL safe sample: SaaS login alert\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=NOTIFICATION, confidence=0.90, mailbox_action=LABEL_ONLY. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/13f14dcdf37e4e8c\",\"priority\":75,\"category\":\"ACTION\",\"suggested_action\":\"Oznacz etykieta review, mail zostaje w inboxie.\",\"owner\":\"Daniel\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#system_notification_review#safe-sample#saas_login_alert\",\"test\":true,\"detail\":{\"mail_signal_class\":\"NOTIFICATION\",\"confidence\":0.9,\"mailbox_action\":\"LABEL_ONLY\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":19,\"source_kind\":\"saas_login_alert\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    },
+    {
+        "Detail":  "{\"source_system\":\"MAIL\",\"source_type\":\"classifier_unknown\",\"title\":\"MAIL safe sample: Ambiguous mail\",\"summary\":\"Syntetyczny test klasyfikatora maili-systemowych. mail_signal_class=UNKNOWN, confidence=0.55, mailbox_action=KEEP_IN_INBOX. Bez PII i bez tresci maila.\",\"raw_payload_ref\":\"sample://mail-system-notification/48f00493da75950d\",\"priority\":75,\"category\":\"ACTION\",\"suggested_action\":\"Zostaw w inboxie i uzyj do poprawy regul klasyfikacji.\",\"owner\":\"CTO\",\"status\":\"NEW\",\"created_at\":\"2026-05-20T07:44:35.016052+00:00\",\"dedup_key\":\"MAIL#classifier_unknown#safe-sample#ambiguous_mail\",\"test\":true,\"detail\":{\"mail_signal_class\":\"UNKNOWN\",\"confidence\":0.55,\"mailbox_action\":\"KEEP_IN_INBOX\",\"classifier_version\":\"mail_system_signal_safe_sample_v0.1\",\"sample_index\":20,\"source_kind\":\"ambiguous_mail\"}}",
+        "EventBusName":  "autofirma-notification-hub-prod",
+        "Source":  "autofirma.mail",
+        "DetailType":  "notification.signal.received"
+    }
+]

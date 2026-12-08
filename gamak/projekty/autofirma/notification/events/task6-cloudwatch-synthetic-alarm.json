@@ -1,0 +1,8 @@
+[
+  {
+    "EventBusName": "default",
+    "Source": "aws.cloudwatch",
+    "DetailType": "CloudWatch Alarm State Change",
+    "Detail": "{\"alarmName\":\"notification-ingest-signal-errors\",\"state\":{\"value\":\"ALARM\",\"reason\":\"[TEST] synthetic alarm state change for Notification Hub CloudWatch adapter\"},\"previousState\":{\"value\":\"OK\",\"reason\":\"Synthetic previous state\"},\"configuration\":{\"metrics\":[{\"metricStat\":{\"metric\":{\"namespace\":\"AWS/Lambda\",\"name\":\"Errors\",\"dimensions\":{\"FunctionName\":\"notification-ingest-signal\"}}}}]}}"
+  }
+]

@@ -7,7 +7,7 @@
         <loc>https://gamak.eu/</loc>
         <xhtml:link rel="alternate" hreflang="pl" href="https://gamak.eu/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://gamak.eu/en/"/>
-        <lastmod>2026-03-10</lastmod>
+        <lastmod>2026-10-06</lastmod>
         <changefreq>monthly</changefreq>
         <priority>1.0</priority>
     </url>
@@ -15,7 +15,7 @@
         <loc>https://gamak.eu/lodowiska</loc>
         <xhtml:link rel="alternate" hreflang="pl" href="https://gamak.eu/lodowiska"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://gamak.eu/en/ice-rinks"/>
-        <lastmod>2026-03-10</lastmod>
+        <lastmod>2026-05-21</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -23,7 +23,7 @@
         <loc>https://gamak.eu/lodowiska-hokejowe</loc>
         <xhtml:link rel="alternate" hreflang="pl" href="https://gamak.eu/lodowiska-hokejowe"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://gamak.eu/en/hockey-rinks"/>
-        <lastmod>2026-03-10</lastmod>
+        <lastmod>2026-05-21</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -31,7 +31,7 @@
         <loc>https://gamak.eu/boisko-lodowisko-2w1</loc>
         <xhtml:link rel="alternate" hreflang="pl" href="https://gamak.eu/boisko-lodowisko-2w1"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://gamak.eu/en/field-rink-2in1"/>
-        <lastmod>2026-03-10</lastmod>
+        <lastmod>2026-05-21</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -40,6 +40,14 @@
         <xhtml:link rel="alternate" hreflang="pl" href="https://gamak.eu/rolby"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://gamak.eu/en/ice-resurfacers"/>
         <lastmod>2026-03-10</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://gamak.eu/rolby-sport-ice</loc>
+        <xhtml:link rel="alternate" hreflang="pl" href="https://gamak.eu/rolby-sport-ice"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://gamak.eu/en/ice-resurfacers-sport-ice"/>
+        <lastmod>2026-10-20</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -131,14 +139,6 @@
         <changefreq>yearly</changefreq>
         <priority>0.7</priority>
     </url>
-    <url>
-        <loc>https://gamak.eu/polityka-prywatnosci</loc>
-        <xhtml:link rel="alternate" hreflang="pl" href="https://gamak.eu/polityka-prywatnosci"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://gamak.eu/en/privacy-policy"/>
-        <lastmod>2026-03-10</lastmod>
-        <changefreq>yearly</changefreq>
-        <priority>0.3</priority>
-    </url>
 
     <!-- ===== ENGLISH PAGES ===== -->
     <url>
@@ -178,6 +178,14 @@
         <xhtml:link rel="alternate" hreflang="pl" href="https://gamak.eu/rolby"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://gamak.eu/en/ice-resurfacers"/>
         <lastmod>2026-03-10</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://gamak.eu/en/ice-resurfacers-sport-ice</loc>
+        <xhtml:link rel="alternate" hreflang="pl" href="https://gamak.eu/rolby-sport-ice"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://gamak.eu/en/ice-resurfacers-sport-ice"/>
+        <lastmod>2026-10-20</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -269,27 +277,19 @@
         <changefreq>yearly</changefreq>
         <priority>0.7</priority>
     </url>
-    <url>
-        <loc>https://gamak.eu/en/privacy-policy</loc>
-        <xhtml:link rel="alternate" hreflang="pl" href="https://gamak.eu/polityka-prywatnosci"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://gamak.eu/en/privacy-policy"/>
-        <lastmod>2026-03-10</lastmod>
-        <changefreq>yearly</changefreq>
-        <priority>0.3</priority>
-    </url>
 
     <!-- ===== BLOG ===== -->
     <url>
         <loc>https://gamak.eu/blog/</loc>
-        <lastmod>2026-03-24</lastmod>
+        <lastmod>2026-10-06</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://gamak.eu/blog/lodowisko-dla-gminy-koszt-budowa</loc>
-        <lastmod>2026-03-24</lastmod>
+        <lastmod>2026-05-21</lastmod>
         <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://gamak.eu/blog/lodowisko-syntetyczne-vs-tradycyjne</loc>
@@ -348,6 +348,12 @@
     <url>
         <loc>https://gamak.eu/blog/agregat-chlodniczy-lodowiska-r290-kompendium</loc>
         <lastmod>2026-05-05</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://gamak.eu/blog/dofinansowanie-infrastruktura-sportowa-2026-koszty-kwalifikowane</loc>
+        <lastmod>2026-05-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>

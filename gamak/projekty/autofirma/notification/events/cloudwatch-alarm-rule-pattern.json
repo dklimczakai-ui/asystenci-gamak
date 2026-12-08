@@ -1,0 +1,7 @@
+{
+  "source": ["aws.cloudwatch"],
+  "detail-type": ["CloudWatch Alarm State Change"],
+  "detail": {
+    "alarmName": ["notification-ingest-signal-errors"]
+  }
+}

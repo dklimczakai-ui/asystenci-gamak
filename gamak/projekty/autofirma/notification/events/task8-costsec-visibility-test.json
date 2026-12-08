@@ -1,0 +1,8 @@
+[
+  {
+    "Source": "autofirma.costsec",
+    "DetailType": "notification.signal.received",
+    "EventBusName": "autofirma-notification-hub-prod",
+    "Detail": "{\"source_system\":\"COSTSEC\",\"source_type\":\"costsec_registry_drift\",\"title\":\"COSTSEC widzi Notification Hub\",\"summary\":\"Test integracji COSTSEC z Notification Hub po aktualizacji karty systemu, alarmow i reguly CloudWatch adaptera. Bez sekretow i bez prywatnych payloadow.\",\"raw_payload_ref\":\"costsec://SYSTEMY.md#KARTA-4-NOTIFICATION\",\"priority\":70,\"category\":\"ACTION\",\"suggested_action\":\"Sprawdz, czy karta COSTSEC i alarmy Notification Hub sa kompletne po wdrozeniu.\",\"owner\":\"CTO\",\"status\":\"NEW\",\"created_at\":\"2026-05-18T12:00:00Z\",\"dedup_key\":\"COSTSEC#costsec_registry_drift#NOTIFICATION#2026-05-18-task8\",\"test\":true}"
+  }
+]

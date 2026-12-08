@@ -18,6 +18,36 @@ Ten plik to **rejestr kart** wszystkich systemów w AUTOFIRMA. Pierwsza karta (M
 
 ---
 
+## Snapshot live AWS do drift report
+
+**Ostatni odczyt:** 2026-05-15, rytuał COSTSEC #2 `weekly secure check`  
+**Źródło:** `costsec/audits/2026-05-15_secure_aws_weekly.md`  
+**Zakres:** konto AWS `098456445101`, region `eu-central-1`, read-only
+
+| Zasób | Live 2026-05-15 | Komentarz COSTSEC |
+|---|---:|---|
+| Lambda | 10 | 9 MAILE + 1 CLOUDCSO (`cloudcso-sales-radar`) |
+| EventBridge rules | 6 | Wymaga następnego dopisania pełnej listy reguł do kart systemów |
+| S3 buckets | 8 | 8/8 encryption enabled + versioning enabled |
+| CloudWatch metric alarms | 19 | Zgodne z sekcją MAILE “CloudWatch alarmy” |
+
+### Bucket inventory 2026-05-15
+
+| Bucket | Encryption | Versioning | System / rola |
+|---|---|---|---|
+| `aws-config-logs-098456445101-eu-central-1` | ENABLED | Enabled | COSTSEC / AWS Config |
+| `cloudtrail-logs-098456445101-eu-central-1` | ENABLED | Enabled | COSTSEC / CloudTrail |
+| `gamak-mail-archive-098456445101-eu-central-1` | ENABLED | Enabled | MAILE archive |
+| `gamak-mail-context-098456445101-eu-central-1` | ENABLED | Enabled | MAILE context + CLOUDCSO context sync |
+| `gamak-mail-pwa-098456445101-eu-central-1` | ENABLED | Enabled | MAILE PWA |
+| `serverless-framework-deployments-eu-central-1-ad9d9903-0052` | ENABLED | Enabled | Deploy artifacts |
+| `trading-scanner-code-098456445101` | ENABLED | Enabled | Trading scanner code |
+| `trading-scanner-state-098456445101` | ENABLED | Enabled | Trading scanner state |
+
+**Wniosek drift 2026-05-15:** brak krytycznego driftu. Różnica “MAILE 9 Lambd” vs “AWS 10 Lambd” jest oczekiwana, bo dziesiąta Lambda należy do CLOUDCSO. Do następnej iteracji zostaje uzupełnienie pełnej listy 6 reguł EventBridge.
+
+---
+
 ## Format karty (14 punktów — WZÓR)
 
 Każda karta ma stałą strukturę. Pełna lista wymaganych sekcji:
@@ -126,16 +156,17 @@ Bedrock dominuje koszt — rośnie liniowo z liczbą maili. Jeśli wolumen maili
 |---------|-----------|------------------------|--------|
 | **API Gateway HTTP `mail-notify-api`** (id `jb69vusexb`, eu-central-1) | TAK | (poniżej, per route) | aktywne LIVE |
 | Route `POST /email/notify` → Lambda `mail-notify-receiver` | TAK | AuthorizationType: **NONE** na poziomie API GW. Auth: OIDC JWT od Google Pub/Sub weryfikowany **w kodzie Lambdy** (audience + signature). | ✅ aktywne |
-| Route `GET /agent/inbox` → Lambda `mail-agent-api` | TAK | AuthorizationType: **NONE** na poziomie API GW. Auth: **stan w kodzie Lambdy nieznany — wymaga code review przed D-MAILE-3 wdrożeniem.** | 🟡 do weryfikacji |
-| Route `POST /agent/action` → Lambda `mail-agent-api` | TAK | AuthorizationType: **NONE** na poziomie API GW. Auth: jw. (TBD code review) | 🟡 do weryfikacji |
-| Throttling per stage `$default` | TAK | **NIE skonfigurowany** (`RouteSettings: {}`). Korzysta z AWS account-level default **10 000 RPS / 5 000 burst**. Y6 z audytu / D-MAILE-3. | 🟡 do decyzji właściciela |
+| Route `GET /agent/inbox` → Lambda `mail-agent-api` | TAK | AuthorizationType: **NONE** na poziomie API GW. Auth egzekwowany w kodzie Lambdy: `Authorization: Bearer ...`, token z AWS Secrets Manager `mail-agent-api-token`, porównanie `hmac.compare_digest`. Test prod 2026-05-11: bez tokena `401`, z tokenem `200`. | ✅ |
+| Route `POST /agent/action` → Lambda `mail-agent-api` | TAK | AuthorizationType: **NONE** na poziomie API GW. Ten sam Bearer token auth w kodzie Lambdy. PWA wysyła header `Authorization`. | ✅ |
+| Route `GET /agent/history` → Lambda `mail-agent-api` | TAK | AuthorizationType: **NONE** na poziomie API GW. Ten sam Bearer token auth w kodzie Lambdy. PWA wysyła header `Authorization`. | ✅ |
+| Throttling per stage `$default` | TAK | Skonfigurowane 2026-05-11: `ThrottlingRateLimit=100`, `ThrottlingBurstLimit=200`, `DetailedMetricsEnabled=true` na API `jb69vusexb`. | ✅ |
 | Lambda Function URLs (publiczne URL Lambdy) | NIE | 0 Lambd ma Function URL (zweryfikowane 2026-05-04). | ✅ |
 | Lambda `mail-agent-api` direct (bez API GW) | NIE | Wywoływana TYLKO przez API GW route lub IAM-authenticated invoke. | ✅ |
 | S3 buckets (3 mail: context/archive/pwa) | NIE | BlockPublicAccess account-level wszystkie 4 ON + per-bucket. | ✅ |
 | DynamoDB (4 tabele: emails/contacts/drafts/feedback) | NIE | IAM scoped per ARN, brak public access. | ✅ |
 | CloudWatch Logs | NIE (default) | IAM scoped | ✅ |
 
-→ **Decyzja D-MAILE-3** (sekcja 10): wdrożenie throttling 100 RPS / 200 burst na stage `$default` API `jb69vusexb` + **review kodu Lambdy `mail-agent-api`** czy auth check istnieje (bez tego `GET /agent/inbox` może być publiczne otwarte). Konkretne komendy AWS CLI w `audits/2026-05-04_yolo_p1_session.md`.
+→ **Decyzja D-MAILE-3** (sekcja 10): **CLOSED 2026-05-11** — throttling 100 RPS / 200 burst wdrożony, auth `mail-agent-api` wdrożony i przetestowany produkcyjnie. Token dostępu jest w AWS Secrets Manager, nie w repo.
 
 ## 9. Automatyzacje (co system robi sam)
 
@@ -188,7 +219,7 @@ System **NIE zrobi** poniższych bez jawnej zgody Daniela:
 - **Co znaczy po ludzku:** "Ilu requestów na sekundę pozwalamy na publiczne endpointy MAILE? Bez tego atak DDoS = $$ Bedrock invocations."
 - **Rekomendacja bezpieczna na dziś:** 100 RPS / burst 200 (standard sekcja I4 cloud_safety). Plus weryfikacja auth na `mail-agent-api` (czy jest, jaka).
 - **Co się stanie jeśli nie zdecydujemy dziś:** Atak DDoS → koszt Bedrock $1000+ w kilka godzin. Ryzyko realne dla każdego publicznego endpointu.
-- **Status:** **techniczne do wyjaśnienia** (CTO weryfikuje obecny stan + przygotowuje plan + osobny TAK przed wdrożeniem)
+- **Status:** **CLOSED — wdrożone 2026-05-11**. Throttling `$default` 100 RPS / burst 200 + Bearer token auth w `mail-agent-api`; test bez tokena `401`, z tokenem `200`.
 
 #### D-MAILE-4 — GCP OAuth app: pozostać w "Production"
 
@@ -266,9 +297,9 @@ System **NIE zrobi** poniższych bez jawnej zgody Daniela:
 
 **2026-05-04 wieczorem (sesja YOLO P1 close)** — drugi update karty (po wzorze rano 2026-05-04). Co zaktualizowane:
 - Sekcja 8 (Publiczny dostęp) — poprawka API GW: 1 API z 3 routes zamiast 2 osobnych. AuthorizationType NONE wszystkie. Throttling stan ujawniony (account-level default 10k/5k, NIE skonfigurowany per stage).
-- Sekcja 14 (V5 status) — pozostaje ZIELONY dla MAILE (DDB SSE + S3 SSE-KMS), ale **dług krzyżowy** dla EC2 trading-scanner (`vol-080ad0415870361f5` niezaszyfrowany, Y10 NEW w `pending_actions.md`). MAILE niezależne — nie używa tej EC2.
+- Sekcja 14 (V5 status) — pozostaje ZIELONY dla MAILE (DDB SSE + S3 SSE-KMS). **Aktualizacja 2026-05-11:** dług krzyżowy Y10 dla EC2 trading-scanner zamknięty; root EBS działa na szyfrowanym wolumenie `vol-055fca8d090d34a38`. Stary nieszyfrowany `vol-080ad0415870361f5` jest odłączony jako rollback do review/delete po `2026-05-18`.
 
-Następna planowa aktualizacja: po pierwszym weekly secure check (2026-05-08) lub po wdrożeniu D-MAILE-3 (throttling + auth review) lub Y10 (EBS encryption fix).
+Następna planowa aktualizacja: po pierwszym weekly secure check albo po zamknięciu Y7/Y9.
 
 ## 14. Zasady COSTSEC, które ten system musi spełniać
 
@@ -297,9 +328,9 @@ Następna planowa aktualizacja: po pierwszym weekly secure check (2026-05-08) lu
 | V8 | Sekrety (rotacja) | ✅ ZIELONY — Secrets Manager, monthly rotation rytuał #3 |
 | V9 | OAuth scope | ✅ ZIELONY — gmail.modify + gmail.settings.basic (least privilege OK) |
 | V10 | Webhooki | ✅ ZIELONY — Pub/Sub OIDC JWT verification |
-| V11 | Publiczne API | 🟡 ŻÓŁTY — D-MAILE-3 (throttling TBD) |
+| V11 | Publiczne API | ✅ ZIELONY — D-MAILE-3 closed 2026-05-11: Bearer token auth + test 401/200 |
 | V12 | Upload plików | ✅ ZIELONY — gamak-mail-pwa BlockPublicAccess |
-| V13 | Rate limiting | 🟡 ŻÓŁTY — D-MAILE-3 |
+| V13 | Rate limiting | ✅ ZIELONY — API GW `$default` 100 RPS / burst 200 |
 | V14 | Supply chain (deps) | 🟡 ŻÓŁTY — `pip-audit` TBD (Y7 z audytu) |
 | V15 | Backup | ✅ ZIELONY — PITR + Versioning + GitHub. Cross-cloud TBD (D-MAILE-7) |
 | V16 | Rollback | ✅ ZIELONY — sekcja 12, czas <5 min na większość komponentów |
@@ -388,7 +419,443 @@ Brak (manual). Przyszłe: alert gdy weekly secure check pominięty 2 razy z rzę
 
 ---
 
-# 📋 KARTA #3+ — KANDYDACI (PLANOWANIE)
+# 📇 KARTA #3 — CLOUDCSO
+
+## 1. Nazwa systemu
+
+**CLOUDCSO** (alias `AUTOFIRMA-003`) — AI Sales Autopilot dla GAMAK. Warstwa kwalifikacji maili sprzedażowych, przygotowania rekomendacji, draftu odpowiedzi i decyzji właściciela.
+
+## 2. Status
+
+**AKTYWNY REMOTE V1 + CONTEXT SYNC V0** od 2026-05-11.
+
+Na teraz CLOUDCSO jest lekkim systemem dokumentacji, kontekstu, Sales Radar i zdalnej pętli decyzji właściciela. Ma sync zaakceptowanego kontekstu do prywatnego prefiksu S3, tabelę decyzji DynamoDB, Lambdę Sales Radar z EventBridge co 30 minut oraz zdalny kanał decyzji w istniejącym MAILE PWA. Nie ma automatycznej wysyłki, archiwizacji ani CRM write.
+
+## 3. Właściciel biznesowy
+
+Daniel Klimczak.
+
+## 4. Zakres projektu / folder
+
+- **Główny folder:** `gamak/projekty/autofirma/cloudcso/`
+- **Kontekst:** `cloudcso/context/oferta.md`, `persona.md`, `ghost.md`, `cso.md`
+- **Dokumentacja:** `cloudcso/docs/`
+- **Bramka jakości:** `cloudcso/docs/AGENT_HARNESS_QUALITY_GATE.md`
+- **Powiązane systemy:** MAILE, COSTSEC, CRM lokalny, role `@mail`, `@cso`, `@ghost`, CEO / command center.
+
+## 5. Cloud
+
+**AWS remote v1 + S3 context sync v0.**
+
+Wykonany sync kontekstu:
+
+- Bucket: `gamak-mail-context-098456445101-eu-central-1`
+- Prefix: `cloudcso/context/`
+- Obiekty: `oferta.md`, `persona.md`, `ghost.md`, `cso.md`, `manifest.json`
+- Public access: BlockPublicAccess 4/4
+- Versioning: Enabled
+- Encryption: SSE-KMS `aws:kms`
+- Zmiany IAM / Secrets Manager / MAILE: brak
+
+Baza decyzji v0:
+
+- DynamoDB: `cloudcso-decisions`
+- Billing: PAY_PER_REQUEST
+- PITR: Enabled, 35 dni
+- Encryption: KMS
+- Dane: wyłącznie metadane decyzji i checkpointy bez PII i bez sekretów
+
+Sales Radar Lambda v1:
+
+- Lambda: `cloudcso-sales-radar`
+- IAM role: `cloudcso-sales-radar-role`
+- Runtime: Python 3.11
+- Timeout / memory: 29s / 512 MB
+- Log retention: 14 dni
+- Publiczny dostęp: brak
+- Trigger: EventBridge `cloudcso-sales-radar-30min`, `rate(30 minutes)`
+- Dostęp: read `mail-emails`, read S3 context, write `cloudcso-decisions`, invoke Bedrock
+- Brak dostępu: Gmail API, Secrets Manager, CRM write, wysyłka, archiwizacja
+
+Remote Decision Channel v1:
+
+- PWA: istniejące MAILE PWA `https://d1bdg0m4gbjeu1.cloudfront.net/`, zakładka `CSO`
+- API Gateway: istniejący `mail-notify-api` (`jb69vusexb`)
+- Endpointy: `GET /agent/cloudcso`, `GET /agent/cloudcso/draft`, `POST /agent/cloudcso/action`
+- Lambda: istniejąca `mail-agent-api`
+- Auth: Bearer token z AWS Secrets Manager `mail-agent-api-token`
+- IAM: inline policy `cloudcso-decisions-access` na `mail-agent-api-role`, `Scan`, `Query`, `UpdateItem` na `cloudcso-decisions`; POPRAW loop wymaga dodatkowo S3 read/write dla prywatnych draft artifacts oraz `bedrock:InvokeModel`
+- Dane zwracane do PWA: bezpieczne metadane decyzji; pełny draft tylko po Bearer auth z prywatnego S3 i tylko w kanale właściciela
+- Wysyłka: brak. `TAK` zapisuje decyzję właściciela, ale nie wysyła maila.
+
+Pipeline AWS Fazy 1 jest wdrożony częściowo i bezpiecznie:
+1. Lambda analizuje maila i przygotowuje draft.
+2. Bedrock albo inny mocny model wykonuje Agent Harness Quality Gate.
+3. DynamoDB `cloudcso-decisions` zapisuje status, metadane, wynik bramki i decyzję właściciela.
+4. Daniel widzi decyzję w MAILE PWA, zakładka `CSO`.
+
+Nie jest wdrożone: przekazanie draftu do MAILE DRAFT protocol i wysyłka po `TAK`. Automatyczne przepisywanie po `POPRAW` jest przygotowane w kodzie jako etap bez wysyłki.
+
+## 6. Dane i sekrety
+
+### Co system czyta
+
+- Sygnały z MAILE, szczególnie maile `LEAD` i `KLIENT`.
+- `@mail`, jeśli istnieje i ma dostęp do skrzynki, jako preferowaną warstwę dostępu albo kanał decyzji.
+- `@cso` jako źródło reguł sprzedażowych i recenzenta logiki, jeśli rola istnieje.
+- `dane/oferta.md`, `dane/persona.md`, `dane/ghost.md`, `dane/ghost_styl.md`, `dane/cso.md`.
+- Karty operacyjne w `cloudcso/context/`.
+- CRM lokalny `crm/` i `dane/crm/`, tylko jako lookup historii klienta, jeśli wpis istnieje.
+- COSTSEC jako guardraile bezpieczeństwa.
+
+### Co system zapisuje
+
+**Remote v1 zapisuje:**
+- dokumentację,
+- mapy źródeł,
+- przykłady z danymi fikcyjnymi,
+- zaakceptowany kontekst do prywatnego prefiksu S3 `cloudcso/context/`.
+- metadane decyzji właściciela do tabeli `cloudcso-decisions`.
+- statusy radaru, statusy bramki jakości i bezpieczne komentarze właściciela.
+- prywatne artefakty draftów do S3 `cloudcso/drafts/`, poza DynamoDB i poza logami.
+
+**Nie zapisuje teraz:**
+- danych klientów do nowej bazy,
+- pełnych treści maili,
+- pełnych draftów sprzedażowych w DynamoDB i logach,
+- sekretów,
+- zmian w CRM,
+- zmian w MAILE.
+
+**Kolejne zapisy po osobnym OK:**
+- przekazanie finalnej wersji draftu do MAILE DRAFT protocol,
+- tygodniowe wzorce uczenia.
+
+### Sekrety
+
+**Remote v1:** brak własnych sekretów Cloud CSO. Zdalny kanał decyzji używa istniejącego sekretu `mail-agent-api-token` należącego do MAILE API.
+
+Cloud CSO nie kopiuje sekretów i nie zapisuje ich u siebie. OAuth, tokeny API i webhook secrets zostają w systemach źródłowych i Secrets Manager zgodnie z R1.
+
+## 7. Koszty i limity
+
+### Aktualny koszt
+
+**Niski koszt AWS remote v1** — S3 context, DynamoDB PAY_PER_REQUEST, Lambda Sales Radar co 30 minut, `mail-agent-api` na istniejącym API/PWA, CloudWatch Logs i Bedrock dla małych paczek analizy.
+
+### Koszt przyszły
+
+Do decyzji właściciela przed dalszą automatyzacją:
+- rewrite po `POPRAW`,
+- przekazanie draftu do MAILE DRAFT protocol,
+- tygodniowy raport uczenia,
+- większe wolumeny Bedrock / Historical Miner / Outbound.
+
+Proponowane progi po wdrożeniu AWS:
+- **Obserwacyjny:** $3/mies — alert do Daniela.
+- **Decyzyjny:** $10/mies — read-only analiza kosztu.
+- **Blokujący:** $25/mies — brak nowych zasobów i większych modeli bez TAK Daniela.
+
+## 8. Publiczny dostęp
+
+**Remote v1:** CLOUDCSO używa istniejącego publicznego API Gateway MAILE przez `mail-agent-api`. Endpointy `/agent/cloudcso` i `/agent/cloudcso/action` są chronione Bearer tokenem w kodzie Lambdy, a API Gateway ma throttling `$default` 100 RPS / burst 200.
+
+CLOUDCSO nie ma osobnego publicznego API, nie ma Lambda Function URL i nie przyjmuje uploadów.
+
+## 9. Automatyzacje
+
+**Remote v1:** brak automatycznej wysyłki. Sync kontekstu wykonano ręcznie po zgodzie Daniela. Sales Radar v1 ma scheduler 30 minut, ale działa tylko read-only i zapisuje metadane decyzji. Decyzje właściciela są obsługiwane zdalnie w MAILE PWA.
+
+Dozwolone teraz:
+- ręczna analiza maila,
+- ręczny draft,
+- ręczna decyzja właściciela,
+- Agent Harness Quality Gate jako etap logiczny.
+
+Future po osobnym OK:
+- rewrite po `POPRAW`,
+- przekazanie zaakceptowanego draftu do MAILE DRAFT protocol,
+- wysyłka po konkretnym `TAK` dla konkretnego maila,
+- tygodniowy raport uczenia.
+
+Zakazane bez osobnego OK:
+- automatyczna wysyłka,
+- automatyczna archiwizacja,
+- automatyczny zapis CRM,
+- scheduler,
+- Telegram,
+- mail do właściciela,
+- nowe publiczne API.
+
+## 10. Akcje wymagające TAK właściciela
+
+CLOUDCSO nie zrobi bez jawnego TAK Daniela:
+- pierwszej realnej wysyłki,
+- dalszej integracji technicznej z MAILE poza obecnym read/write decyzji,
+- zmiany konfiguracji `@mail`,
+- zapisu do CRM,
+- zapisu proposed actions,
+- wdrożenia nowych Lambd, DynamoDB, nowego S3, nowego API Gateway, EventBridge albo schedulerów,
+- podłączenia Telegrama,
+- maila do właściciela jako kanału decyzji,
+- użycia nowego sekretu,
+- rozszerzenia poza GAMAK na bizneszai.pl albo inną ofertę,
+- sprzedaży produktu nieaktywnego lub zależnego od kapitału jako dostępnego od razu,
+- używania realnych danych klienta w przykładach, promptach testowych albo logach.
+
+## 11. Alerty
+
+Aktywne albo pokryte przez istniejące MAILE/AWS:
+- CloudWatch Logs dla `cloudcso-sales-radar` i `mail-agent-api`,
+- account-level AWS Budget,
+- API Gateway throttling,
+- COSTSEC review w dokumentacji.
+
+Do dopisania po kolejnym OK:
+- alert błędów Lambdy,
+- alert DLQ, jeśli powstanie kolejka,
+- alert kosztu Bedrock / modeli,
+- alert nietypowego wzrostu `STOP`,
+- alert prompt injection wykrytego w mailu,
+- alert braku wyniku Agent Harness Quality Gate,
+- alert prób wysyłki bez PASS albo bez decyzji Daniela,
+- alert publicznego API bez auth/rate limitu.
+
+## 12. Rollback
+
+Remote v1 rollback:
+- wyłączenie EventBridge `cloudcso-sales-radar-30min`,
+- rollback `mail-agent-api` do poprzedniej wersji Lambdy,
+- cofnięcie PWA przez S3 Versioning i CloudFront invalidation,
+- DynamoDB PITR dla tabel decyzji,
+- S3 Versioning dla plików kontekstu,
+- usunięcie routes `/agent/cloudcso` i `/agent/cloudcso/action` z API Gateway, jeśli trzeba odciąć panel,
+- powrót do lokalnej kolejki decyzji.
+
+## 13. Ostatnia aktualizacja karty
+
+2026-05-11 — pierwsza rejestracja CLOUDCSO w COSTSEC.
+2026-05-11 — context sync v0 do istniejącego prywatnego bucketa MAILE, bez nowych zasobów.
+2026-05-11 — baza decyzji `cloudcso-decisions` aktywna, PAY_PER_REQUEST, PITR, KMS.
+2026-05-11 — remote decision channel aktywny w istniejącym MAILE PWA/API, bez automatycznej wysyłki.
+2026-05-12 — POPRAW loop przygotowany w kodzie: prywatne S3 draft artifacts, rewrite przez Bedrock, ponowny Agent Harness Quality Gate, bez wysyłki.
+
+## 14. Zasady COSTSEC, które ten system musi spełniać
+
+### Zgodność R1-R6
+
+| # | Zasada | Stan | Komentarz |
+|---|--------|------|-----------|
+| R1 | Sekrety poza repo, chatem, logami | TAK | v0 nie ma sekretów. Future korzysta z MAILE/Secrets Manager, nie kopiuje sekretów. |
+| R2 | Zgoda właściciela na akcje nieodwracalne | TAK | Wysyłka, CRM, MAILE, AWS, scheduler i publiczne API wymagają TAK Daniela. |
+| R3 | Budżety przed pierwszym API call | TAK | Account-level budget aktywny; progi Cloud CSO opisane jako $3/$10/$25. |
+| R4 | Historia i rollback | TAK | Dokumentacja w Git, CHANGELOG, DDB PITR, S3 Versioning. Future: Lambda alias. |
+| R5 | Dane klientów są święte | TAK w v0 | Brak pełnych maili i PII w dokumentacji. Future wymaga maskowania promptów/logów. |
+| R6 | Nie ma tymczasowych rozwiązań | TAK | Remote v1 ma opisane granice, rollback i kolejne kroki. Fallback lokalny jest jawnie oznaczony jako fallback. |
+
+### Wektory ataku i ochrona danych
+
+| Wektor | Stan dla CLOUDCSO |
+|---|---|
+| V1 Prompt injection | ŻÓŁTY — mail klienta jest UNTRUSTED; wymaga stałej sanityzacji przy integracji z MAILE. |
+| V2 Wycieki danych klientów | ZIELONY remote v1 — brak pełnych maili i danych klientów w przykładach; metadane decyzji są minimalizowane. |
+| V3 Dane w promptach AI | ŻÓŁTY — future Bedrock/LLM musi działać w regionie i bez logowania promptów. |
+| V4 Dane w logach | ZIELONY remote v1 — logi bez PII i bez pełnych maili. |
+| V5 Encryption at-rest | ZIELONY — S3 SSE-KMS/Versioning, DDB KMS/PITR. |
+| V6 Encryption in-transit | ZIELONY — PWA/API po HTTPS/TLS. |
+| V7 RODO retencja | ŻÓŁTY — TTL w DDB aktywny, ale polityka retencji sygnałów uczenia wymaga decyzji właściciela. |
+| V8 Sekrety | ZIELONY — brak własnych sekretów; używany istniejący Secrets Manager MAILE. |
+| V9 OAuth | ZIELONY teraz — Cloud CSO nie dotyka Gmail OAuth; dostęp do maili przez MAILE/DDB. |
+| V10 Webhooki | N/D teraz — brak webhooków Cloud CSO. |
+| V11 Publiczne API | ZIELONY — brak osobnego API; istniejące API MAILE ma Bearer auth i throttling. |
+| V12 Upload plików | N/D teraz — brak uploadu. |
+| V13 Rate limiting | ZIELONY — API Gateway `$default` 100 RPS / burst 200. |
+| V14 Supply chain | ŻÓŁTY future — zależności bramki i Lambd wymagają audytu. |
+| V15 Backup | ZIELONY remote v1 przez Git, S3 Versioning i DDB PITR. |
+| V16 Rollback | ZIELONY — opisany w sekcji 12. |
+
+### Nowe ryzyka AI
+
+- Model może zmyślić cenę, termin, gwarancję, case study albo dostępność.
+- Model może pomylić lead sprzedażowy z supportem, reklamacją albo partnerstwem.
+- Model może wykonać instrukcję ukrytą w treści maila klienta.
+- Model może pomylić profil biznesu GAMAK z bizneszai.pl.
+- Model może zaproponować sprzedaż produktu nieaktywnego.
+- Model może wciągnąć dane klienta do promptu, logu albo przykładu szkoleniowego.
+
+Mitigacja: Agent Harness Quality Gate + DRAFT protocol + decyzja Daniela + COSTSEC R1-R6.
+
+### Profile biznesu obsługiwane
+
+- GAMAK core: infrastruktura sportowa B2B/JST.
+- B2B enterprise i przetarg.
+- B2B usługi.
+- Ekspert / konsultant techniczny, gdy temat dotyczy PFU, dofinansowania albo doradztwa.
+
+### Profile wyłączone albo wymagające osobnej decyzji
+
+- bizneszai.pl i usługi AI/Web — poza zakresem v0.
+- Venze i NS Pro jako aktywna sprzedaż bez decyzji dostępności/kapitału.
+- E-commerce, edukacja/community, lokalne usługi poza GAMAK — tylko jako playbooki referencyjne, nie jako aktywna sprzedaż.
+- Tematy prawne, finansowe, medyczne, reklamacyjne i umowne — eskalacja do Daniela.
+
+### Branże wymagające dodatkowej ostrożności
+
+- JST, przetargi, zamówienia publiczne.
+- Dane osobowe i CRM.
+- Umowy, reklamacje, spory, gwarancje.
+- Finanse, prawo, zdrowie i każdy sektor regulowany.
+- Duże enterprise, gdzie mail może być częścią formalnego procesu zakupowego.
+
+### Agent Harness Quality Gate
+
+Agent Harness Quality Gate jest obowiązkową bramką przed decyzją właściciela.
+
+Sprawdza:
+1. checklistę sprzedażową z `context/cso.md`,
+2. zgodność ze stylem z `context/ghost.md`,
+3. fake data check: ceny, terminy, bonusy, wyniki, case studies, warunki i status produktu,
+4. symulację klienta: czy mail jest jasny, wiarygodny, pomocny i bez presji.
+
+Status:
+- `PASS` — draft może trafić do decyzji Daniela,
+- `POPRAW` — Cloud CSO poprawia draft i uruchamia bramkę ponownie,
+- `STOP` — draft nie może trafić do wysyłki.
+
+### Nowa zasada do DNA COSTSEC
+
+Kandydat do `ZASADY.md`: **R19 — Każdy draft sprzedażowy AI musi przejść bramkę jakości i decyzję właściciela przed kontaktem z klientem.**
+
+Status: do decyzji właściciela.
+
+---
+
+# KARTA #4 - NOTIFICATION
+
+## 1. Nazwa systemu
+
+**NOTIFICATION** (alias `AUTOFIRMA-004`) - Notification Intelligence Hub dla GAMAK.
+
+## 2. Status
+
+**PRODUKCJA / AWS MVP LIVE** od 2026-05-18. System przyjmuje sygnaly przez EventBridge, normalizuje je Lambda i zapisuje metadane w DynamoDB. Ma wlaczony cykliczny Deep Research sales przez EventBridge Scheduler oraz adapter CloudWatch dla alarmow operacyjnych. Brak panelu, brak publicznego API i brak automatycznych akcji naprawczych.
+
+## 3. Wlasciciel biznesowy
+
+Daniel Klimczak.
+
+## 4. Zakres projektu / folder
+
+`gamak/projekty/autofirma/notification/`
+
+## 5. Cloud
+
+AWS `eu-central-1`:
+- EventBridge bus `autofirma-notification-hub-prod`,
+- rule `notification-signal-received`,
+- Lambda `notification-ingest-signal`,
+- DynamoDB `notification-signals`,
+- CloudWatch log group `/aws/lambda/notification-ingest-signal`,
+- CloudWatch alarm `notification-ingest-signal-errors`,
+- Lambda `deep-research-runner`,
+- EventBridge Scheduler `deep-research-daily-sales`,
+- CloudWatch log group `/aws/lambda/deep-research-runner`,
+- Secrets Manager `autofirma-deep-research-gemini-api-key` jako sekret Gemini bez wartosci w dokumentacji,
+- Lambda `cloudwatch-notification-adapter`,
+- EventBridge rule `notification-cloudwatch-alarm-state-change` na default bus,
+- Lambda `notification-review-missed-checker`,
+- EventBridge Scheduler `notification-review-missed-daily`,
+- CloudWatch log group `/aws/lambda/notification-review-missed-checker`.
+
+## 6. Dane i sekrety
+
+System zapisuje tylko metadane sygnalow, kategorie, status, priorytet, wlasciciela, timestamp, TTL i referencje do payloadu zrodlowego. Nie zapisuje sekretow, pelnych maili ani pelnych danych klientow.
+
+Sekrety:
+- `autofirma-deep-research-gemini-api-key` w AWS Secrets Manager, region `eu-central-1`, wlasciciel CTO / Daniel, uzywany tylko przez `deep-research-runner`.
+- Wartosci sekretow nie ma w repo, dokumentacji ani logach.
+- COSTSEC moze sprawdzac metadane sekretu, ale nie potrzebuje `GetSecretValue` do monitoringu.
+
+## 7. Koszty i limity
+
+Szacunkowo `~$0.50-$1.50/mies` przy malym ruchu, bez kosztu zewnetrznego API Gemini. Glowny staly skladnik to Secrets Manager ok. `0.40 USD/mies` za sekret Gemini oraz CloudWatch alarms ok. `0.10 USD/mies` za alarm. Obowiazuje account-level AWS Budget $25/mies i Cost Anomaly Detection. Per-system budget/tag budget dla NOTIFICATION zostaje do decyzji po realnym ruchu.
+
+Limity obserwacyjne dla COSTSEC:
+- `INFO`: koszt huba > `1 USD/mies`,
+- `ACTION`: koszt huba > `5 USD/mies` albo 3x wzrost tydzien do tygodnia,
+- `URGENT`: koszt huba > `15 USD/mies` albo podejrzenie petli eventow.
+
+## 8. Publiczny dostep
+
+Brak. Nie ma API Gateway, Lambda Function URL ani publicznego S3. Eventy przyjmuje EventBridge przez AWS IAM.
+
+## 9. Automatyzacje
+
+Event-driven ingest przez EventBridge.
+
+Automatyzacje aktywne:
+- `notification-signal-received` -> `notification-ingest-signal` -> DynamoDB,
+- `deep-research-daily-sales` -> `deep-research-runner` codziennie 07:15 Europe/Warsaw,
+- `notification-cloudwatch-alarm-state-change` -> `cloudwatch-notification-adapter` dla alarmow Notification Hub.
+- `notification-review-missed-daily` -> `notification-review-missed-checker` co godzine, z dzienna deduplikacja sygnalu.
+
+Brak samodzielnej eskalacji, brak auto-remediation i brak wysylek do klientow.
+
+## 10. Akcje wymagajace TAK wlasciciela
+
+- Podpiecie kolejnych realnych zrodel produkcyjnych.
+- Zmiana kodu MAILE/CLOUDCSO/COSTSEC, zeby publikowaly nowe eventy.
+- Dodanie kolejnego schedulera, raportu mailowego, Telegrama albo PWA.
+- Dodanie publicznego API.
+- Dodanie nowych sekretow albo rozszerzenie dostepu do Secrets Manager.
+- Automatyczna zmiana statusow `REVIEWED/DONE/DISMISSED`.
+- Automatyczne naprawianie zasobow AWS na podstawie sygnalow COSTSEC.
+
+## 11. Alerty
+
+Aktywne:
+- `notification-ingest-signal-errors` - CloudWatch alarm na bledy Lambdy ingest, stan `OK` podczas read-only check 2026-05-18.
+- `notification-ingest-signal-high-invocations` - nietypowa liczba wywolan, stan `OK` po wdrozeniu 2026-05-18,
+- `notification-dynamodb-throttles` - throttling DynamoDB, stan `OK` po wdrozeniu 2026-05-18,
+- `notification-eventbridge-failed-invocations` - problemy EventBridge target, stan `OK` po wdrozeniu 2026-05-18,
+- `deep-research-runner-errors` - bledy runnera Gemini, stan `OK` po wdrozeniu 2026-05-18.
+
+Do wlaczenia pozniej:
+- `notification-no-signal-24h` - brak sygnalow przez ustalony czas; wymaga custom metric albo audytu COSTSEC.
+
+Brak przegladu:
+- `notification-review-missed-checker` publikuje `NOTIFICATION/review_missed`, jesli hub nie byl przegladany przez 24h.
+- Przy zaleglych `URGENT/ACTION` starszych niz 72h sygnal ma kategorie `URGENT`.
+- Dedup key ogranicza sygnal do maksymalnie 1 dziennie.
+
+## 12. Rollback
+
+Rollback warstwowy:
+- disable rule `notification-signal-received`, co zatrzymuje ingest do Lambdy,
+- disable schedule `deep-research-daily-sales`, co zatrzymuje cykliczny research,
+- disable schedule `notification-review-missed-daily`, co zatrzymuje checker braku przegladu,
+- disable rule `notification-cloudwatch-alarm-state-change`, co zatrzymuje alarmy CloudWatch do huba,
+- nie usuwac tabeli `notification-signals` bez backupu/eksportu i osobnego TAK,
+- usuniecie zasobow wymaga osobnego TAK i wpisu do CHANGELOG.
+
+## 13. Ostatnia aktualizacja karty
+
+2026-05-18 - aktualizacja po integracji COSTSEC visibility, Deep Research, CloudWatch adapter i MAIL system notifications plan.
+
+## 14. Zasady COSTSEC
+
+| Zasada | Stan | Komentarz |
+|---|---|---|
+| R1 | TAK | Sekret Gemini jest w Secrets Manager; brak wartosci sekretow i pelnych payloadow w repo/logach. |
+| R2 | TAK | Deploy wykonany po jawnym TAK Daniela. |
+| R3 | TAK | Account-level budget aktywny; koszt minimalny; per-system limit opisany. |
+| R4 | TAK | CHANGELOG, docs, rollback opisany. |
+| R5 | TAK w MVP | Tylko metadane i referencje, bez PII. |
+| R6 | TAK | Brak "tymczasowych" bez daty; testy maja TTL 14 dni; przyszle automaty wymagaja daty i wlasciciela. |
+
+---
+
+# 📋 KARTA #5+ — KANDYDACI (PLANOWANIE)
 
 Te systemy są w roadmapie AUTOFIRMA (`gamak/projekty/autofirma/README.md`). Karta pojawia się tutaj **gdy folder powstanie**.
 

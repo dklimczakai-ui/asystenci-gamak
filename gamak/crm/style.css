@@ -1751,3 +1751,19 @@ html:not(.dark) .pill-violet { color: #6d28d9; }
   }
   .app-main { padding: 0 !important; }
 }
+
+/* Centrum realizacji w głównym CRM. */
+.centre-host {min-width:0}
+.centre-toolbar {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px;padding:0 8px;color:var(--text-muted);font-size:12px}
+.centre-shortcuts {display:flex;gap:8px;flex-wrap:wrap}
+.centre-toolbar label {display:flex;align-items:center;gap:10px}
+.centre-toolbar select {background:var(--panel);color:var(--text);border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:8px 12px}
+.centre-frame {display:block;width:100%;height:calc(100vh - 160px);min-height:540px;border:0;border-radius:var(--r);background:var(--bg)}
+.centre-connection {margin:16px 0}
+.centre-connection p {margin:12px 0;color:var(--text-muted)}
+.centre-shortcuts button {padding:7px 12px;background:var(--panel);color:var(--text-muted);border:1px solid var(--border);border-radius:var(--r-sm);cursor:pointer}
+.centre-shortcuts button:hover {color:var(--cyan);border-color:var(--cyan)}
+body.centre-modal-open {overflow:hidden}
+iframe.centre-frame.centre-frame-modal {position:fixed;inset:0;width:100vw;height:100dvh;min-height:0;max-width:none;z-index:100;border-radius:0}
+.app-main {min-width:0}
+@media(max-width:720px){.centre-frame{height:calc(100svh - 150px);min-height:580px}.centre-toolbar{padding:0}}
