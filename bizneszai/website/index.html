@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiznesZAI — praca, która zajmuje tydzień, w godzinę | Daniel Klimczak</title>
+<meta name="description" content="Buduję dla firm asystentów AI, generatory dokumentów i proste systemy szyte na miarę. Oferty, dokumenty, maile i przetargi robią się szybciej. Bezpłatna rozmowa 30 minut.">
+<link rel="canonical" href="https://bizneszai.pl/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F6F4EE">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="BiznesZAI">
+<meta property="og:url" content="https://bizneszai.pl/">
+<meta property="og:title" content="Praca, która zajmuje Twojej firmie tydzień, może zajmować godzinę">
+<meta property="og:description" content="Asystenci AI, generatory dokumentów i proste systemy szyte na miarę — dla firmy każdej wielkości.">
+<meta property="og:image" content="https://bizneszai.pl/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312130F'/%3E%3Cpath d='M18 18h28v7L28 39h18v7H18v-7l18-14H18z' fill='%23C8FF00'/%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://bizneszai.pl/#website",
+      "url": "https://bizneszai.pl/",
+      "name": "BiznesZAI",
+      "inLanguage": "pl-PL"
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://bizneszai.pl/#firma",
+      "name": "BiznesZAI",
+      "url": "https://bizneszai.pl/",
+      "description": "Asystenci AI, generatory dokumentów, systemy CRM, automatyzacja ofert, maili i przetargów oraz budowa marek i stron internetowych dla firm każdej wielkości.",
+      "email": "kontakt@bizneszai.pl",
+      "telephone": "+48534550590",
+      "areaServed": { "@type": "Country", "name": "Polska" },
+      "founder": { "@id": "https://bizneszai.pl/#daniel" },
+      "knowsAbout": ["asystenci AI dla firm", "automatyzacja dokumentów", "generatory ofert", "CRM dla małej firmy", "monitoring przetargów publicznych", "budowa marki", "strony internetowe", "SEO", "widoczność w wyszukiwarkach AI"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://bizneszai.pl/#daniel",
+      "name": "Daniel Klimczak",
+      "jobTitle": "Przedsiębiorca, twórca systemów AI dla firm",
+      "worksFor": { "@id": "https://bizneszai.pl/#firma" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bizneszai.pl/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "Nie znam się na AI. Czy to dla mnie?", "acceptedAnswer": { "@type": "Answer", "text": "Tak. Nie musisz niczego się uczyć ani instalować. Opowiadasz, co w firmie zabiera najwięcej czasu, a ja pokazuję, jak to skrócić. Gotowe narzędzie obsługujesz zwykłym językiem." } },
+        { "@type": "Question", "name": "Ile to kosztuje?", "acceptedAnswer": { "@type": "Answer", "text": "Pierwsza rozmowa jest bezpłatna. Pojedyncze usprawnienie ma stałą cenę, którą znasz przed startem. Stała opieka to miesięczny abonament. Zakres dopasowuję do budżetu." } },
+        { "@type": "Question", "name": "Ile trwa wdrożenie?", "acceptedAnswer": { "@type": "Answer", "text": "To zależy od zakresu. Termin i cenę dostajesz na piśmie, zanim zacznę pracę." } },
+        { "@type": "Question", "name": "Czy muszę zmieniać programy, z których korzystam?", "acceptedAnswer": { "@type": "Answer", "text": "Nie. Zaczynam od tego, co już masz: poczty, Worda, Excela, Twoich szablonów i plików." } },
+        { "@type": "Question", "name": "Czy moje dane są bezpieczne?", "acceptedAnswer": { "@type": "Answer", "text": "Pracuję tylko na plikach, które mi udostępnisz, i tylko w ustalonym zakresie. Nic nie jest wysyłane do Twoich klientów ani publikowane bez Twojej decyzji." } },
+        { "@type": "Question", "name": "Dla jak dużych firm pracujesz?", "acceptedAnswer": { "@type": "Answer", "text": "Od jednoosobowej działalności po dużą firmę. Zaczynamy od jednej rzeczy, która boli najbardziej." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#F6F4EE; --card:#FFFFFF; --ink:#12130F; --muted:#575A50; --line:#DDD9CC;
+  --accent:#C8FF00; --accent-deep:#3F5200; --dark:#12130F; --dark-2:#1C1E18; --on-dark:#F2F0E8; --on-dark-muted:#A9AC9F;
+  --radius:20px; --radius-sm:12px; --wrap:1180px;
+  --font:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",system-ui,-apple-system,"SF Pro Display","Helvetica Neue",Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.2vw,4.75rem);letter-spacing:-.04em;line-height:1}
+h2{font-size:clamp(1.9rem,3.8vw,3rem)}
+h3{font-size:1.3rem;letter-spacing:-.015em;line-height:1.2}
+p{margin:0}
+.wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
+.mark{background:linear-gradient(transparent 56%,var(--accent) 56%,var(--accent) 94%,transparent 94%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.82rem;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(18,19,15,.9)}
+.lead{font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--muted);max-width:60ch}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.7rem 1rem;z-index:100;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+
+/* przyciski */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:1rem 1.5rem;border-radius:999px;font-weight:650;font-size:1.02rem;text-decoration:none;border:2px solid var(--ink);cursor:pointer;font-family:inherit;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;line-height:1.1}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:0 6px 0 var(--accent)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--accent)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-accent{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.btn-accent:hover{transform:translateY(-2px)}
+.btn .arr{transition:transform .18s ease}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* nawigacja */
+.nav{position:sticky;top:0;z-index:50;background:rgba(246,244,238,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:72px}
+.logo{font-weight:800;font-size:1.35rem;letter-spacing:-.04em;text-decoration:none}
+.logo b{background:var(--ink);color:var(--accent);padding:.02em .22em;border-radius:6px;margin:0 .04em;font-weight:800}
+.nav-links{display:flex;gap:1.8rem;list-style:none;margin:0;padding:0;font-size:.98rem;font-weight:550}
+.nav-links a{text-decoration:none;color:var(--muted);transition:color .15s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:1.1rem}
+.nav-tel{font-weight:650;text-decoration:none;font-size:.98rem;white-space:nowrap}
+.nav .btn{padding:.7rem 1.15rem;font-size:.95rem;box-shadow:0 4px 0 var(--accent)}
+
+/* hero */
+.hero{padding:clamp(3rem,7vw,6rem) 0 clamp(3rem,6vw,5rem)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero h1{margin:1.3rem 0 1.5rem}
+.hero .lead{margin-bottom:2.2rem}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.9rem 1rem;align-items:center}
+.hero-note{margin-top:1.4rem;font-size:.95rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+.hero-note span::before{content:"✓";font-weight:800;color:var(--accent-deep);margin-right:.4rem}
+
+.board{background:var(--dark);color:var(--on-dark);border-radius:28px;padding:1.6rem;box-shadow:0 30px 60px -30px rgba(18,19,15,.5);position:relative}
+.board::after{content:"";position:absolute;inset:auto -14px -14px auto;width:120px;height:120px;background:var(--accent);border-radius:28px;z-index:-1}
+.board-head{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-muted);padding:0 .3rem 1rem;font-weight:600}
+.board-head i{font-style:normal;display:inline-flex;align-items:center;gap:.45rem;color:var(--accent)}
+.board-head i::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
+.task{display:grid;grid-template-columns:6.6rem 1fr;gap:.15rem 1.1rem;align-items:center;background:var(--dark-2);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:1rem 1.1rem}
+.task + .task{margin-top:.7rem}
+.task .fig{grid-row:span 2;font-size:1.7rem;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--accent);white-space:nowrap}
+.task .fig i{font-style:normal;font-size:.95rem;font-weight:650;letter-spacing:0;color:var(--on-dark-muted)}
+.task strong{font-size:1.02rem;font-weight:650;line-height:1.3}
+.task small{color:var(--on-dark-muted);font-size:.9rem;line-height:1.4}
+.task small em{font-style:normal;color:var(--accent);font-weight:650}
+
+/* pasek haseł */
+.band{background:var(--accent);color:var(--ink);overflow:hidden;border-block:2px solid var(--ink);padding:.95rem 0;font-weight:750;font-size:clamp(1.05rem,2vw,1.45rem);letter-spacing:-.02em;white-space:nowrap}
+.band-track{display:inline-flex;animation:slide 36s linear infinite}
+.band-track span{padding:0 1.4rem}
+.band-track span::after{content:"✦";margin-left:2.8rem;font-size:.8em}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.band-track{animation:none}}
+
+/* liczby */
+.stats{background:var(--dark);color:var(--on-dark)}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(255,255,255,.1)}
+.stat{background:var(--dark);padding:2.2rem 1.2rem;text-align:center}
+.stat b{display:block;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;line-height:1;color:var(--accent)}
+.stat span{display:block;margin-top:.6rem;font-size:.95rem;color:var(--on-dark-muted);line-height:1.35}
+
+/* sekcje */
+section{padding:clamp(4rem,8vw,7rem) 0}
+.sec-head{max-width:760px;margin-bottom:clamp(2rem,4vw,3.2rem)}
+.sec-head h2{margin:1rem 0 1rem}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.cardx{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem;display:flex;flex-direction:column;gap:.8rem;transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
+.cardx:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(18,19,15,.35);border-color:var(--ink)}
+.cardx p{color:var(--muted);font-size:1rem}
+.cardx .ico{width:3rem;height:3rem;border-radius:14px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}
+.cardx .ico svg{width:1.5rem;height:1.5rem;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cardx .eg{margin-top:auto;padding-top:1rem;border-top:1px dashed var(--line);font-size:.92rem;color:var(--ink)}
+.cardx .eg b{font-weight:650}
+.c3{grid-column:span 3}.c2{grid-column:span 2}
+.cardx.dark{background:var(--dark);color:var(--on-dark);border-color:var(--dark)}
+.cardx.dark p{color:var(--on-dark-muted)}
+.cardx.dark .ico{background:var(--accent);border-color:var(--accent)}
+.cardx.dark .eg{border-top-color:rgba(255,255,255,.18);color:var(--on-dark)}
+
+/* przykłady */
+.alt{background:#EDEAE0}
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.case{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);padding:1.8rem;display:grid;gap:1.1rem}
+.case .tag{justify-self:start;font-size:.78rem;font-weight:650;letter-spacing:.07em;text-transform:uppercase;background:var(--ink);color:var(--accent);padding:.35rem .7rem;border-radius:999px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.ba div{border-radius:var(--radius-sm);padding:1rem;font-size:.95rem;line-height:1.45}
+.ba .was{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.ba .now{background:var(--accent);color:var(--ink);font-weight:550}
+.ba span{display:block;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;margin-bottom:.35rem;opacity:.75}
+
+/* kroki */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:s}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--ink);color:var(--accent);font-weight:800;font-size:1.15rem;margin-bottom:1.1rem}
+.step p{color:var(--muted);margin-top:.6rem;font-size:1rem}
+
+/* cennik */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-items:stretch}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:2rem 1.8rem;display:flex;flex-direction:column;gap:1rem}
+.tier.hot{background:var(--dark);color:var(--on-dark);border-color:var(--dark);box-shadow:0 10px 0 var(--accent)}
+.tier .price{font-size:1.6rem;font-weight:750;letter-spacing:-.03em;line-height:1.1}
+.tier.hot .price{color:var(--accent)}
+.tier p{color:var(--muted);font-size:1rem}
+.tier.hot p{color:var(--on-dark-muted)}
+.tier ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem;font-size:.98rem}
+.tier li{padding-left:1.6rem;position:relative}
+.tier li::before{content:"✓";position:absolute;left:0;font-weight:800;color:var(--accent-deep)}
+.tier.hot li::before{color:var(--accent)}
+.tier .btn{margin-top:auto}
+
+/* ożywienie (18.10.2026) */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(18,19,15,.14) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 30% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 80% at 30% 40%,#000 20%,transparent 75%);pointer-events:none}
+.hero::after{content:"";position:absolute;right:-8%;top:4%;width:min(46vw,640px);aspect-ratio:1;background:radial-gradient(closest-side,rgba(200,255,0,.5),rgba(200,255,0,0));filter:blur(28px);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+@keyframes sweep{from{background-size:0 100%}to{background-size:100% 100%}}
+.mark{background-repeat:no-repeat;background-size:100% 100%}
+.js .hero h1 .mark{animation:sweep .9s cubic-bezier(.2,.7,.2,1) .35s both}
+.js .rv .mark{background-size:0 100%;transition:background-size .8s cubic-bezier(.2,.7,.2,1) .25s}
+.js .rv.in .mark{background-size:100% 100%}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,255,0,.6)}70%{box-shadow:0 0 0 .55rem rgba(200,255,0,0)}}
+.board-head i::before{animation:pulse 1.8s ease-out infinite}
+.js .board .task{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+.js .board.in .task{opacity:1;transform:none}
+.js .board.in .task:nth-child(2){transition-delay:.15s}.js .board.in .task:nth-child(3){transition-delay:.3s}.js .board.in .task:nth-child(4){transition-delay:.45s}.js .board.in .task:nth-child(5){transition-delay:.6s}
+.task:hover .fig{color:#fff;transition:color .2s}
+.stat b{font-variant-numeric:tabular-nums}
+.case,.tier,.step{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.case:hover,.tier:hover,.step:hover{transform:translateY(-4px);box-shadow:0 22px 44px -26px rgba(18,19,15,.4);border-color:var(--ink)}
+.case.wide:hover{border-color:var(--accent)}
+.tier.hot:hover{box-shadow:0 12px 0 var(--accent),0 22px 44px -26px rgba(18,19,15,.5)}
+.ba .now{position:relative}
+.ba .now::after{content:"→";position:absolute;left:-1.15rem;top:50%;transform:translateY(-50%);font-weight:800;color:var(--ink);opacity:0;transition:opacity .25s,transform .25s}
+.case:hover .now::after{opacity:1;transform:translate(.15rem,-50%)}
+.js .step.rv::before{transform:scale(.5) rotate(-12deg);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1.3) .25s,opacity .3s .25s}
+.js .step.rv.in::before{transform:none;opacity:1}
+.step::before{box-shadow:0 6px 0 var(--accent)}
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;top:-40%;left:-60%;width:40%;height:180%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);transition:left .6s ease}
+.btn-primary:hover::after{left:120%}
+
+/* o mnie */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:28px;background:var(--dark);position:relative;overflow:hidden;display:grid;place-items:center}
+.portrait::before{content:"DK";font-size:clamp(5rem,12vw,9rem);font-weight:800;letter-spacing:-.06em;color:var(--accent)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.case.wide{grid-column:1/-1;background:var(--dark);color:var(--on-dark);border-color:var(--dark)}
+.case.wide .tag{background:var(--accent);color:var(--ink)}
+.case.wide .was{background:var(--dark-2);color:var(--on-dark-muted);border-color:rgba(255,255,255,.12)}
+.about p + p{margin-top:1rem}
+.about p{color:var(--muted)}
+.about p strong{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+.chips span{border:1px solid var(--ink);border-radius:999px;padding:.35rem .85rem;font-size:.9rem;font-weight:550}
+
+/* faq */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:1.35rem 3rem 1.35rem 0;font-weight:650;font-size:1.15rem;position:relative;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:.2rem;top:50%;transform:translateY(-50%);width:2.1rem;height:2.1rem;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:1.3rem;font-weight:500;line-height:1;transition:transform .2s,background .2s}
+.faq details[open] summary::after{content:"–";background:var(--accent)}
+.faq details p{padding:0 3rem 1.5rem 0;color:var(--muted)}
+
+/* kontakt */
+.contact{background:var(--dark);color:var(--on-dark)}
+.contact .eyebrow{color:var(--on-dark-muted)}
+.contact .eyebrow::before{box-shadow:none}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.contact h2{margin:1rem 0 1.2rem}
+.contact .lead{color:var(--on-dark-muted)}
+.direct{display:grid;gap:.9rem;margin-top:2.2rem}
+.direct a{display:flex;align-items:center;gap:1rem;text-decoration:none;font-size:1.25rem;font-weight:650;letter-spacing:-.01em}
+.direct a i{font-style:normal;width:3rem;height:3rem;border-radius:50%;background:var(--dark-2);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+.direct a i svg{width:1.3rem;height:1.3rem;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.direct a:hover{color:var(--accent)}
+form{background:var(--dark-2);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:clamp(1.4rem,3vw,2.2rem);display:grid;gap:1.1rem}
+label{display:grid;gap:.45rem;font-size:.95rem;font-weight:600}
+input,textarea{font:inherit;font-size:1.02rem;color:var(--on-dark);background:var(--dark);border:1.5px solid rgba(255,255,255,.18);border-radius:12px;padding:.9rem 1rem;width:100%}
+input::placeholder,textarea::placeholder{color:#7C7F73}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,255,0,.2)}
+textarea{min-height:130px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-note{font-size:.84rem;color:var(--on-dark-muted);line-height:1.5}
+.form-msg{display:none;border-radius:12px;padding:1rem 1.1rem;font-weight:600;font-size:1rem}
+.form-msg.ok{display:block;background:var(--accent);color:var(--ink)}
+.form-msg.err{display:block;background:#3A1512;color:#FFD9D4;border:1px solid #7A2A22}
+form .btn{width:100%}
+
+/* stopka */
+footer{background:var(--dark);color:var(--on-dark-muted);border-top:1px solid rgba(255,255,255,.1);padding:2rem 0 5.5rem;font-size:.92rem}
+.foot{display:flex;flex-wrap:wrap;gap:.8rem 2rem;justify-content:space-between;align-items:center}
+.foot .logo{color:var(--on-dark)}
+.foot .logo b{background:var(--accent);color:var(--ink)}
+.foot a{color:var(--on-dark-muted)}
+
+/* pasek mobilny */
+.mbar{display:none;position:fixed;inset:auto 0 0 0;z-index:60;background:rgba(18,19,15,.96);padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));gap:.6rem;border-top:1px solid rgba(255,255,255,.12)}
+.mbar a{flex:1;text-align:center;padding:.85rem .5rem;border-radius:999px;font-weight:650;text-decoration:none;font-size:1rem}
+.mbar .call{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.mbar .write{background:var(--accent);color:var(--ink)}
+
+/* animacja wejścia — tylko gdy JS działa */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .btn,.cardx,.case,.tier,.step{transition:none}
+  .js .hero h1 .mark,.board-head i::before{animation:none}
+  .js .rv .mark{background-size:100% 100%}
+  .js .board .task,.js .step.rv::before{opacity:1;transform:none}
+}
+
+@media (max-width:1000px){
+  .nav-links{display:none}
+  .hero-grid,.about,.contact-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat:last-child{grid-column:span 2}
+  .c3,.c2{grid-column:span 3}
+  .steps,.tiers{grid-template-columns:1fr}
+  .portrait{max-width:340px}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .nav-tel{display:none}
+  .c3,.c2{grid-column:span 6}
+  .cases{grid-template-columns:1fr}
+  .ba{grid-template-columns:1fr}
+  .mbar{display:flex}
+  .board::after{display:none}
+  .hero-btns .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+
+<nav class="nav" id="nav" aria-label="Główna nawigacja">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="BiznesZAI — strona główna">Biznes<b>Z</b>AI</a>
+    <ul class="nav-links">
+      <li><a href="#pomagam">W czym pomagam</a></li>
+      <li><a href="#przyklady">Przykłady</a></li>
+      <li><a href="#wspolpraca">Jak pracuję</a></li>
+      <li><a href="#ceny">Ceny</a></li>
+      <li><a href="#pytania">Pytania</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="nav-tel" href="tel:+48534550590">534 550 590</a>
+      <a class="btn btn-primary" href="#kontakt">Porozmawiajmy</a>
+    </div>
+  </div>
+</nav>
+
+<main id="tresc">
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">AI w praktyce · dla firmy każdej wielkości</span>
+      <h1>Praca, która zajmuje Twojej firmie <span class="mark">tydzień</span>, może zajmować <span class="mark">godzinę</span>.</h1>
+      <p class="lead">Buduję asystentów AI, generatory dokumentów i proste systemy szyte na miarę. Oferty, dokumenty, maile i przetargi przestają zjadać Twój czas — a Ty zajmujesz się klientami.</p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#kontakt">Umów bezpłatną rozmowę <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#przyklady">Zobacz przykłady</a>
+      </div>
+      <p class="hero-note"><span>30 minut, bez zobowiązań</span><span>Bez żargonu</span><span>Cena znana przed startem</span></p>
+    </div>
+
+    <aside class="board rv" aria-label="Przykłady zadań, które już działają automatycznie">
+      <div class="board-head"><span>Zrobione w praktyce</span><i>działa</i></div>
+      <div class="task"><b class="fig">1 dzień</b><strong>i 300 stron dokumentów leży na biurku</strong><small>komplet na odbiór inwestycji — bez tygodni składania</small></div>
+      <div class="task"><b class="fig">2 dni</b><strong>i firma ma stronę, która łapie klientów</strong><small>z osobną podstroną dla każdej miejscowości</small></div>
+      <div class="task"><b class="fig">495</b><strong>ogłoszeń, których nikt nie musiał czytać</strong><small>system sam wyłowił 119 przetargów wartych uwagi</small></div>
+      <div class="task"><b class="fig">59 tys.</b><strong>maili zamienione w gotową bazę klientów</strong><small>1783 kontakty — zero przepisywania</small></div>
+    </aside>
+  </div>
+</header>
+
+<div class="band">
+  <div class="band-track">
+    <span>Zamiast tygodni — godziny</span><span>Zamiast godzin — minuty</span><span>Dokumenty, które piszą się same</span><span>Przetargi bez szukania</span><span>Maile pod kontrolą</span><span>Asystent, który zna Twoją firmę</span>
+    <span aria-hidden="true">Zamiast tygodni — godziny</span><span aria-hidden="true">Zamiast godzin — minuty</span><span aria-hidden="true">Dokumenty, które piszą się same</span><span aria-hidden="true">Przetargi bez szukania</span><span aria-hidden="true">Maile pod kontrolą</span><span aria-hidden="true">Asystent, który zna Twoją firmę</span>
+  </div>
+</div>
+
+<div class="stats" aria-label="Doświadczenie w liczbach">
+  <div class="wrap stats-grid">
+    <div class="stat"><b>16 lat</b><span>prowadzenia własnych firm</span></div>
+    <div class="stat"><b>6</b><span>marek zbudowanych od zera</span></div>
+    <div class="stat"><b>16</b><span>asystentów AI w codziennej pracy</span></div>
+    <div class="stat"><b>40+</b><span>generatorów dokumentów</span></div>
+    <div class="stat"><b>10</b><span>stron internetowych</span></div>
+  </div>
+</div>
+
+<section id="pomagam">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">W czym pomagam</span>
+      <h2>Powiedz, co zabiera Ci najwięcej czasu. <span class="mark">Resztę zbuduję.</span></h2>
+      <p class="lead">Nie sprzedaję gotowego programu. Patrzę, jak pracuje Twoja firma, i dopasowuję rozwiązanie do Twoich dokumentów, klientów i budżetu.</p>
+    </div>
+
+    <div class="bento">
+      <article class="cardx c3 dark rv">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
+        <h3>Dokumenty i oferty z szablonu</h3>
+        <p>Oferty, umowy, protokoły, instrukcje, katalogi. Raz ustalamy wzór — potem dokument powstaje sam z Twoich danych, zawsze w tym samym wyglądzie i bez literówek.</p>
+        <p class="eg"><b>Przykład:</b> oferta w kilku językach, komplet dokumentów na odbiór, katalog produktów w PDF.</p>
+      </article>
+
+      <article class="cardx c3 rv">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/><path d="M18 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg></div>
+        <h3>Asystenci AI dla Ciebie i zespołu</h3>
+        <p>Asystent, który zna Twoją firmę: ofertę, klientów, ceny, sposób pisania. Przygotuje odpowiedź na maila, plan tygodnia, analizę albo ofertę — a Ty tylko zatwierdzasz.</p>
+        <p class="eg"><b>Przykład:</b> asystent sprzedaży, asystent do dokumentacji technicznej, asystent do poczty.</p>
+      </article>
+
+      <article class="cardx c2 rv">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <h3>Maile i baza klientów</h3>
+        <p>Poczta posegregowana, szkice odpowiedzi w Twoim stylu, a kontakty z lat korespondencji zebrane w jednym miejscu.</p>
+        <p class="eg"><b>Przykład:</b> własny CRM zbudowany z firmowej skrzynki.</p>
+      </article>
+
+      <article class="cardx c2 rv">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></div>
+        <h3>Przetargi i zlecenia</h3>
+        <p>System codziennie przegląda ogłoszenia i pokazuje tylko te, które pasują do Twojej firmy. Koniec z ręcznym szukaniem.</p>
+        <p class="eg"><b>Przykład:</b> radar przetargów publicznych.</p>
+      </article>
+
+      <article class="cardx c2 rv">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z"/></svg></div>
+        <h3>Marka i strona internetowa</h3>
+        <p>Nazwa, wygląd, strona, cennik, oferta. Strona, którą znajduje Google — i którą polecają ChatGPT oraz inne wyszukiwarki AI.</p>
+        <p class="eg"><b>Przykład:</b> marka od zera ze stronami w trzech krajach.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="przyklady">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Przykłady z życia</span>
+      <h2>Nie teoria. <span class="mark">Rzeczy, które już działają.</span></h2>
+      <p class="lead">Wszystko poniżej zbudowałem sam i działa w prawdziwych firmach. Żadnych prezentacji — gotowe narzędzia.</p>
+    </div>
+
+    <div class="cases">
+      <article class="case rv">
+        <span class="tag">Dokumentacja budowlana</span>
+        <h3>Komplet na odbiór inwestycji — prawie 300 stron w jeden dzień</h3>
+        <div class="ba">
+          <div class="was"><span>Było</span>Dziesiątki plików, skanów i certyfikatów zbieranych ręcznie z maili i folderów.</div>
+          <div class="now"><span>Jest</span>Jeden gotowy komplet do druku z wykazem dokumentów i listą braków.</div>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <span class="tag">Sprzedaż zagraniczna</span>
+        <h3>Oferty handlowe w pięciu językach z jednego szablonu</h3>
+        <div class="ba">
+          <div class="was"><span>Było</span>Każda wersja językowa pisana i składana osobno.</div>
+          <div class="now"><span>Jest</span>Ta sama oferta po polsku, angielsku, czesku, słowacku i węgiersku — w spójnej szacie.</div>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <span class="tag">Przetargi publiczne</span>
+        <h3>Radar przetargów: z 614 ogłoszeń sam wyłowił 119 wartych uwagi</h3>
+        <div class="ba">
+          <div class="was"><span>Było</span>Codzienne ręczne przeglądanie portali z ogłoszeniami.</div>
+          <div class="now"><span>Jest</span>Lista pasujących ogłoszeń z oceną i terminami w jednym panelu.</div>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <span class="tag">Baza klientów</span>
+        <h3>Własny CRM: 59 tysięcy maili zamienione w 1783 kontakty</h3>
+        <div class="ba">
+          <div class="was"><span>Było</span>Kontakty rozsiane po mailach, telefonach i głowach pracowników.</div>
+          <div class="now"><span>Jest</span>Jedna baza z historią rozmów, sygnałami sprzedażowymi i szansami.</div>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <span class="tag">Budowa marki</span>
+        <h3>Marka od zera: nazwa, strony w trzech krajach, cenniki, katalog</h3>
+        <div class="ba">
+          <div class="was"><span>Było</span>Produkt bez nazwy, strony i materiałów sprzedażowych.</div>
+          <div class="now"><span>Jest</span>Rozpoznawalna marka z kompletem materiałów dla klientów i dystrybutorów.</div>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <span class="tag">Transport</span>
+        <h3>Strona firmy taksówkowej z podstronami dla okolicznych miejscowości — w dwa dni</h3>
+        <div class="ba">
+          <div class="was"><span>Było</span>Potrzeba: klient z każdej miejscowości ma od razu znaleźć numer i zamówić kurs.</div>
+          <div class="now"><span>Jest</span>Szybka strona z osobną podstroną dla każdej miejscowości, cennikiem i flotą.</div>
+        </div>
+      </article>
+
+      <article class="case wide rv">
+        <span class="tag">Zespół asystentów</span>
+        <h3>16 asystentów AI, każdy od innej roboty</h3>
+        <div class="ba">
+          <div class="was"><span>Było</span>Jedna osoba od sprzedaży, marketingu, dokumentów i planowania.</div>
+          <div class="now"><span>Jest</span>Zespół asystentów: sprzedaż, marketing, poczta, dokumentacja, finanse.</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="wspolpraca">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Jak pracuję</span>
+      <h2>Trzy kroki. <span class="mark">Zero ryzyka na start.</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Rozmowa</h3><p>30 minut przez telefon lub wideo. Opowiadasz, co w firmie trwa za długo. Mówię wprost, czy i jak da się to skrócić.</p></div>
+      <div class="step rv"><h3>Pokaz na Twoim przykładzie</h3><p>Biorę jeden Twój dokument albo proces i pokazuję, jak wygląda po zmianie. Widzisz efekt, zanim zapłacisz za całość.</p></div>
+      <div class="step rv"><h3>Wdrożenie i opieka</h3><p>Buduję rozwiązanie, uczę Cię z niego korzystać i zostaję pod telefonem. Kolejne usprawnienia dokładamy krok po kroku.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="ceny">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Ceny</span>
+      <h2>Na każdą kieszeń. <span class="mark">Bez niespodzianek.</span></h2>
+      <p class="lead">Zaczynamy od małej rzeczy i sprawdzamy, czy się opłaca. Cenę znasz zawsze przed startem.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier rv">
+        <h3>Rozmowa</h3>
+        <div class="price">Bezpłatnie</div>
+        <p>Dla każdego, kto chce sprawdzić, co da się przyspieszyć w jego firmie.</p>
+        <ul><li>30 minut konkretów</li><li>Wskazanie, od czego zacząć</li><li>Bez zobowiązań</li></ul>
+        <a class="btn btn-ghost" href="#kontakt">Umów rozmowę</a>
+      </div>
+      <div class="tier hot rv">
+        <h3>Jedno usprawnienie</h3>
+        <div class="price">Stała cena</div>
+        <p>Jedna konkretna rzecz, która od razu oszczędza czas — np. generator ofert albo asystent do poczty.</p>
+        <ul><li>Cena i termin na piśmie</li><li>Dopasowane do Twoich plików</li><li>Krótkie szkolenie w cenie</li></ul>
+        <a class="btn btn-accent" href="#kontakt">Zapytaj o wycenę</a>
+      </div>
+      <div class="tier rv">
+        <h3>Stała opieka</h3>
+        <div class="price">Abonament</div>
+        <p>Dla firm, które chcą usprawniać się co miesiąc i mieć kogoś pod telefonem.</p>
+        <ul><li>Kolejne usprawnienia co miesiąc</li><li>Utrzymanie i poprawki</li><li>Stały kontakt</li></ul>
+        <a class="btn btn-ghost" href="#kontakt">Zapytaj o szczegóły</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="o-mnie">
+  <div class="wrap about">
+    <div class="portrait rv"><img src="img/profile.jpg" alt="Daniel Klimczak" width="800" height="800" loading="lazy"></div>
+    <div class="rv">
+      <span class="eyebrow">Kto to robi</span>
+      <h2 style="margin:1rem 0 1.4rem">Daniel Klimczak. <span class="mark">Przedsiębiorca, nie teoretyk.</span></h2>
+      <p><strong>Od 16 lat prowadzę i buduję firmy.</strong> Stworzyłem od zera 6 marek, sprowadzałem towar z drugiego końca świata, startowałem w przetargach, pisałem oferty po nocach. Wiem, ile czasu firma traci na papiery, maile i powtarzalną robotę — bo sam go traciłem.</p>
+      <p>Dziś tę robotę wykonują u mnie asystenci AI i systemy, które zbudowałem. <strong>To samo mogę zbudować dla Ciebie</strong> — prostym językiem, bez informatycznego żargonu i w rozsądnym budżecie.</p>
+      <div class="chips" aria-label="Branże, w których pracowałem">
+        <span>Handel i dystrybucja</span><span>Handel międzynarodowy</span><span>Sport i rekreacja</span><span>Beauty</span><span>Przetargi publiczne</span><span>Technologia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="pytania">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Częste pytania</span>
+      <h2>Zanim <span class="mark">zadzwonisz</span></h2>
+    </div>
+    <div class="faq rv">
+      <details open><summary>Nie znam się na AI. Czy to dla mnie?</summary><p>Tak. Nie musisz niczego się uczyć ani instalować. Opowiadasz, co w firmie zabiera najwięcej czasu, a ja pokazuję, jak to skrócić. Gotowe narzędzie obsługujesz zwykłym językiem.</p></details>
+      <details><summary>Ile to kosztuje?</summary><p>Pierwsza rozmowa jest bezpłatna. Pojedyncze usprawnienie ma stałą cenę, którą znasz przed startem. Stała opieka to miesięczny abonament. Zakres dopasowuję do budżetu.</p></details>
+      <details><summary>Ile trwa wdrożenie?</summary><p>To zależy od zakresu. Termin i cenę dostajesz na piśmie, zanim zacznę pracę.</p></details>
+      <details><summary>Czy muszę zmieniać programy, z których korzystam?</summary><p>Nie. Zaczynam od tego, co już masz: poczty, Worda, Excela, Twoich szablonów i plików.</p></details>
+      <details><summary>Czy moje dane są bezpieczne?</summary><p>Pracuję tylko na plikach, które mi udostępnisz, i tylko w ustalonym zakresie. Nic nie jest wysyłane do Twoich klientów ani publikowane bez Twojej decyzji.</p></details>
+      <details><summary>Dla jak dużych firm pracujesz?</summary><p>Od jednoosobowej działalności po dużą firmę. Zaczynamy od jednej rzeczy, która boli najbardziej.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <span class="eyebrow">Kontakt</span>
+      <h2>Powiedz, co Cię <span style="color:var(--accent)">spowalnia</span>.</h2>
+      <p class="lead">Napisz dwa zdania albo po prostu zadzwoń. Odpowiadam osobiście, zwykle w ciągu jednego dnia roboczego.</p>
+      <div class="direct">
+        <a href="tel:+48534550590"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i>+48 534 550 590</a>
+        <a href="mailto:kontakt@bizneszai.pl"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i>kontakt@bizneszai.pl</a>
+      </div>
+    </div>
+
+    <form class="rv" id="form" action="kontakt.php" method="POST" novalidate>
+      <label>Imię<input type="text" name="imie" autocomplete="given-name" placeholder="Jak mam się do Ciebie zwracać?" required maxlength="80"></label>
+      <label>Telefon lub e-mail<input type="text" name="kontakt" autocomplete="email" placeholder="Gdzie mam odpowiedzieć?" required maxlength="120"></label>
+      <label>Co chcesz przyspieszyć?<textarea name="wiadomosc" placeholder="Np. pisanie ofert zajmuje nam pół dnia…" maxlength="3000"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Strona www<input type="text" name="strona_www" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-accent" type="submit">Wyślij wiadomość <span class="arr" aria-hidden="true">→</span></button>
+      <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+      <p class="form-note">Administratorem danych jest Daniel Klimczak. Dane z formularza wykorzystam wyłącznie do odpowiedzi na Twoją wiadomość. Żadnego newslettera, żadnego przekazywania dalej.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#top">Biznes<b>Z</b>AI</a>
+    <span>© 2026 BiznesZAI · Daniel Klimczak</span>
+    <span><a href="mailto:kontakt@bizneszai.pl">kontakt@bizneszai.pl</a> · <a href="tel:+48534550590">+48 534 550 590</a></span>
+  </div>
+</footer>
+
+<div class="mbar" aria-label="Szybki kontakt">
+  <a class="call" href="tel:+48534550590">Zadzwoń</a>
+  <a class="write" href="#kontakt">Napisz</a>
+</div>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>8)},{passive:true});
+
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
+
+  var stats=document.querySelectorAll('.stat b');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function countUp(el){
+    var m=el.textContent.match(/^(\d+)(.*)$/);if(!m)return;
+    var target=+m[1],rest=m[2],start=null,dur=1300;
+    function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/dur,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(target*e)+rest;if(p<1)requestAnimationFrame(step)}
+    el.textContent='0'+rest;requestAnimationFrame(step);
+  }
+  if(stats.length&&!reduce&&'IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);so.unobserve(e.target)}})},{threshold:.6});
+    stats.forEach(function(el){so.observe(el)});
+  }
+
+  var form=document.getElementById('form'),msg=document.getElementById('formMsg');
+  function show(cls,text){msg.className='form-msg '+cls;msg.textContent=text}
+  if(new URLSearchParams(location.search).get('wyslano')==='1'){show('ok','Dziękuję! Wiadomość dotarła. Odezwę się najszybciej, jak to możliwe.')}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var imie=form.imie.value.trim(),kontakt=form.kontakt.value.trim();
+    if(!imie||!kontakt){show('err','Podaj imię oraz telefon lub e-mail, żebym mógł odpowiedzieć.');return}
+    var btn=form.querySelector('button');btn.disabled=true;
+    fetch(form.action,{method:'POST',body:new FormData(form),headers:{'X-Requested-With':'fetch'}})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok&&j.ok}})})
+      .then(function(r){
+        if(r.ok){form.reset();show('ok','Dziękuję! Wiadomość dotarła. Odezwę się najszybciej, jak to możliwe.')}
+        else{show('err','Nie udało się wysłać. Zadzwoń: 534 550 590 albo napisz na kontakt@bizneszai.pl.')}
+      })
+      .catch(function(){show('err','Nie udało się wysłać. Zadzwoń: 534 550 590 albo napisz na kontakt@bizneszai.pl.')})
+      .finally(function(){btn.disabled=false});
+  });
+})();
+</script>
+</body>
+</html>

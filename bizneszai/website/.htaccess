@@ -1,0 +1,4 @@
+AddHandler application/x-httpd-php84 php
+
+# Stare podstrony (wersja z 05.2026) -> nowa strona główna
+RedirectMatch 301 ^/(audyt|architektura|wdrozenie|o-mnie|kontakt)\.html$ https://bizneszai.pl/

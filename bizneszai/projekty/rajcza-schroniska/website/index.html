@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ═══ SEO META ═══ -->
+<title>Dom w Beskidach — Zielone Szkoły · Wycieczki · Obozy Harcerskie</title>
+<meta name="description" content="Trzy schroniska młodzieżowe w sercu Beskidów. Zielone szkoły, wycieczki szkolne, obozy harcerskie. Cena od 100 zł/dziecko/dzień. Pełne wyżywienie, przewodnicy górscy, programy edukacyjne. Karty kwalifikacyjne, ubezpieczenie, profesjonalna opieka. Rezerwuj sezon 2026/2027.">
+<meta name="keywords" content="zielona szkoła Beskidy, wycieczka szkolna Beskidy, schronisko młodzieżowe Rajcza, obozy harcerskie, kolonie dla dzieci, schronisko Soblówka, Rycerka, klasa w górach">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://domwbeskidach.pl/">
+
+<!-- GEO -->
+<meta name="geo.region" content="PL-SL">
+<meta name="geo.placename" content="Rajcza, Soblówka, Rycerka">
+<meta name="geo.position" content="49.5181;19.1067">
+<meta name="ICBM" content="49.5181, 19.1067">
+
+<!-- Open Graph -->
+<meta property="og:locale" content="pl_PL">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dom w Beskidach — gdzie klasa staje się drużyną">
+<meta property="og:description" content="3 ośrodki w sercu Beskidów. Programy edukacyjne, góry, ogniska. Cena od 100 zł/dziecko/dzień.">
+<meta property="og:url" content="https://domwbeskidach.pl/">
+<meta property="og:site_name" content="Dom w Beskidach">
+<meta property="og:image" content="https://domwbeskidach.pl/og-cover.jpg">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- LEO -->
+<link rel="alternate" type="text/markdown" href="/llms.txt">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@graph":[
+    {"@type":"Organization","@id":"https://domwbeskidach.pl/#org","name":"Dom w Beskidach","url":"https://domwbeskidach.pl","logo":"https://domwbeskidach.pl/logo.png","telephone":"+48-33-864-33-55","email":"biuro@domwbeskidach.pl","parentOrganization":{"@type":"Organization","name":"Fundacja Edukacji Przyrodniczej POZNAJ BESKIDY"},"address":{"@type":"PostalAddress","streetAddress":"Rajcza 374","addressLocality":"Rajcza","postalCode":"34-370","addressCountry":"PL"}},
+    {"@type":"LodgingBusiness","@id":"https://domwbeskidach.pl/#rajcza","name":"Schronisko Młodzieżowe Rajcza","telephone":"+48-33-864-33-55","priceRange":"$","address":{"@type":"PostalAddress","streetAddress":"Rajcza 374","addressLocality":"Rajcza","postalCode":"34-370","addressCountry":"PL"},"geo":{"@type":"GeoCoordinates","latitude":"49.5181","longitude":"19.1067"}},
+    {"@type":"LodgingBusiness","@id":"https://domwbeskidach.pl/#soblowka","name":"Schronisko Młodzieżowe Soblówka","telephone":"+48-33-862-22-24","priceRange":"$","address":{"@type":"PostalAddress","addressLocality":"Soblówka","addressCountry":"PL"}},
+    {"@type":"LodgingBusiness","@id":"https://domwbeskidach.pl/#rycerka","name":"Schronisko Młodzieżowe Rycerka","telephone":"+48-33-864-33-55","priceRange":"$","address":{"@type":"PostalAddress","addressLocality":"Rycerka Kolonia","addressCountry":"PL"}},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Ile kosztuje zielona szkoła?","acceptedAnswer":{"@type":"Answer","text":"Standardowy 5-dniowy turnus to ok. 500-615 zł/dziecko z pełnym programem."}},
+      {"@type":"Question","name":"Jaką grupę przyjmujecie?","acceptedAnswer":{"@type":"Answer","text":"Min. 15 osób, max ~130 osób (trzy obiekty razem)."}},
+      {"@type":"Question","name":"Czy wystawiacie karty kwalifikacyjne?","acceptedAnswer":{"@type":"Answer","text":"Tak — niepubliczna placówka oświatowa + schronisko PTSM."}}
+    ]}
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🏔️</text></svg>">
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVIGATION (floating, glass)
+     ═══════════════════════════════════════════════ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <span class="logo-mark"></span>
+      <span>Dom w Beskidach</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#obiekty">Ośrodki</a>
+      <a href="#program">Program</a>
+      <a href="#cennik">Cennik</a>
+      <a href="#opinie">Opinie</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#kontakt" class="nav-cta">
+      <span>Zarezerwuj</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <button class="nav-burger" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════
+     HERO (dark, aurora, oversized typography)
+     ═══════════════════════════════════════════════ -->
+<section class="hero">
+
+  <!-- aurora background -->
+  <div class="aurora">
+    <div class="aurora-blob aurora-1"></div>
+    <div class="aurora-blob aurora-2"></div>
+    <div class="aurora-blob aurora-3"></div>
+  </div>
+
+  <!-- grid noise -->
+  <div class="grid-overlay"></div>
+
+  <div class="hero-inner">
+
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Trzy ośrodki · sezon 2026/2027 otwarty
+    </div>
+
+    <h1 class="hero-title">
+      Gdzie klasa<br>
+      staje się <em>drużyną</em>.<br>
+      <span class="hero-title-accent">A Beskidy domem.</span>
+    </h1>
+
+    <p class="hero-lede">
+      Zielone szkoły, wycieczki, obozy harcerskie. Pełen pakiet w 5 dni: góry,
+      warsztaty, ogniska, opieka. Bez ukrytych kosztów. <strong>Od 100 zł / dziecko / dzień.</strong>
+    </p>
+
+    <div class="hero-actions">
+      <a href="#kontakt" class="btn btn-lg btn-primary">
+        Sprawdź wolne terminy
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#cennik" class="btn btn-lg btn-ghost">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Cennik · kalkulator
+      </a>
+    </div>
+
+    <!-- Floating stats - WSZYSTKIE liczby prawdziwe -->
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-lbl">ośrodki w Beskidach</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">20<sup>+lat</sup></div>
+        <div class="stat-lbl">działamy w regionie</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">365</div>
+        <div class="stat-lbl">dni w roku otwarci</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">od 100<sup>zł</sup></div>
+        <div class="stat-lbl">dziecko / dzień</div>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="scroll-hint">
+      <span>Poznaj</span>
+      <div class="scroll-line"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SOCIAL PROOF — marquee szkół
+     ═══════════════════════════════════════════════ -->
+<section class="marquee-section">
+  <div class="marquee-label">Specjalizujemy się w grupach zorganizowanych</div>
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Szkoły podstawowe</span><span>·</span>
+      <span>Licea i technika</span><span>·</span>
+      <span>Drużyny harcerskie ZHP / ZHR</span><span>·</span>
+      <span>Grupy parafialne · Caritas · Oaza</span><span>·</span>
+      <span>Domy kultury</span><span>·</span>
+      <span>Kółka zainteresowań</span><span>·</span>
+      <span>Klasy mundurowe</span><span>·</span>
+      <span>Grupy turystyczne PTSM</span><span>·</span>
+      <span>Szkoły podstawowe</span><span>·</span>
+      <span>Licea i technika</span><span>·</span>
+      <span>Drużyny harcerskie ZHP / ZHR</span><span>·</span>
+      <span>Grupy parafialne · Caritas · Oaza</span><span>·</span>
+      <span>Domy kultury</span><span>·</span>
+      <span>Kółka zainteresowań</span><span>·</span>
+      <span>Klasy mundurowe</span><span>·</span>
+      <span>Grupy turystyczne PTSM</span><span>·</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     OBIEKTY (bento grid - 1 duży + 2 mniejsze)
+     ═══════════════════════════════════════════════ -->
+<section id="obiekty" class="section">
+  <div class="container">
+
+    <div class="section-head">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> 01 — Ośrodki</span>
+      <h2 class="section-h">Trzy domy.<br><em>Jeden klimat Beskidów.</em></h2>
+      <p class="section-sub">Każdy ośrodek ma własny charakter. Podpowiadamy który najlepiej pasuje do Waszej grupy.</p>
+    </div>
+
+    <div class="bento">
+
+      <!-- Główny - duży -->
+      <article class="bento-card bento-main" data-color="forest">
+        <div class="bento-gradient"></div>
+        <div class="bento-content">
+          <div class="bento-tag">Główna baza</div>
+          <h3 class="bento-title">Rajcza</h3>
+          <p class="bento-loc">Rajcza 374, 34-370 Rajcza · 33 864 33 55</p>
+          <p class="bento-desc">Największy ośrodek. Sala warsztatowa, stołówka, pokoje 4-6 os., opieka nocna. Sprawdzony przez setki klas — idealny na klasyczną zieloną szkołę.</p>
+          <div class="bento-features">
+            <div class="feat"><span>Pojemność</span><strong>~60 osób</strong></div>
+            <div class="feat"><span>Sala warsztatowa</span><strong>✓</strong></div>
+            <div class="feat"><span>Stołówka</span><strong>✓</strong></div>
+            <div class="feat"><span>Szlaki PTTK</span><strong>500 m</strong></div>
+          </div>
+        </div>
+        <div class="bento-icon">🏠</div>
+      </article>
+
+      <!-- Soblówka -->
+      <article class="bento-card bento-side" data-color="mountain">
+        <div class="bento-gradient"></div>
+        <div class="bento-content">
+          <div class="bento-tag">Kameralnie</div>
+          <h3 class="bento-title">Soblówka</h3>
+          <p class="bento-loc">Soblówka · 33 862 22 24</p>
+          <p class="bento-desc">Mniejszy, spokojniejszy. Dla młodszych klas i drużyn harcerskich. Cisza, natura, ognisko.</p>
+          <div class="bento-features compact">
+            <div class="feat"><span>Pojemność</span><strong>~40 os.</strong></div>
+            <div class="feat"><span>Boisko terenowe</span><strong>✓</strong></div>
+          </div>
+        </div>
+        <div class="bento-icon">🌲</div>
+      </article>
+
+      <!-- Rycerka -->
+      <article class="bento-card bento-side" data-color="dawn">
+        <div class="bento-gradient"></div>
+        <div class="bento-content">
+          <div class="bento-tag">Blisko szlaków</div>
+          <h3 class="bento-title">Rycerka</h3>
+          <p class="bento-loc">Rycerka Kolonia · 33 864 33 55</p>
+          <p class="bento-desc">Bezpośredni start kilku szlaków PTTK. Świetna baza dla podchodów harcerskich i grup chcących codziennie ruszać w góry.</p>
+          <div class="bento-features compact">
+            <div class="feat"><span>Pojemność</span><strong>~30 os.</strong></div>
+            <div class="feat"><span>Szlaki w 0 min</span><strong>✓</strong></div>
+          </div>
+        </div>
+        <div class="bento-icon">⛺</div>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CZEMU MY — 4 filary USP z konkretami (po deep research)
+     ═══════════════════════════════════════════════ -->
+<section id="czemu-my" class="section section-tint">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> Czemu My</span>
+      <h2 class="section-h">4 powody dla których szkoły<br><em>wracają do nas rok po roku.</em></h2>
+      <p class="section-sub">Bez marketingowego lania wody — same liczby i fakty z naszej codziennej pracy.</p>
+    </div>
+
+    <div class="reasons">
+      <div class="reason-card">
+        <div class="reason-num">01</div>
+        <h3>Najtaniej w regionie</h3>
+        <p class="reason-fact">615 zł / dziecko / 5 dni</p>
+        <p>Pełen pakiet (nocleg + 3 posiłki + warsztaty + przewodnik górski + ogniska). Porównywalne ośrodki w Beskidach: 760-980 zł. <strong>Oszczędzasz 150-365 zł na każde dziecko.</strong></p>
+      </div>
+      <div class="reason-card">
+        <div class="reason-num">02</div>
+        <h3>3 obiekty = elastyczność</h3>
+        <p class="reason-fact">130 miejsc w 3 lokalizacjach</p>
+        <p>Klasa 25? Drużyna 40? Trzy klasy łącznie 130? Mamy. Dopasujemy obiekt do wielkości grupy. <strong>Większość konkurencji ma albo poniżej 50, albo powyżej 200 miejsc.</strong></p>
+      </div>
+      <div class="reason-card">
+        <div class="reason-num">03</div>
+        <h3>Pełna dokumentacja</h3>
+        <p class="reason-fact">Oświatowa + PTSM + OC</p>
+        <p>Niepubliczna placówka oświatowa (DWD) + Szkolne Schronisko Młodzieżowe PTSM. Karty kwalifikacyjne, standardy ochrony małoletnich, pełne ubezpieczenie OC, licencjonowani przewodnicy PTTK.</p>
+      </div>
+      <div class="reason-card">
+        <div class="reason-num">04</div>
+        <h3>20+ lat doświadczenia</h3>
+        <p class="reason-fact">Setki klas / drużyn / grup</p>
+        <p>Działamy w tym samym miejscu od ponad dwóch dekad. Wiemy co działa, jakie atrakcje przyciągają dzieci, jak ułożyć program żeby nauczyciel <strong>spał spokojnie</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PROGRAM — horizontal scroll
+     ═══════════════════════════════════════════════ -->
+<section id="program" class="section section-dark">
+
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> 02 — Program</span>
+      <h2 class="section-h section-h-light">5 dni programu,<br><em>którego dzieci nie zapomną.</em></h2>
+      <p class="section-sub section-sub-light">Każdy turnus dostosowujemy do wieku grupy. Poniżej co standardowo dzieje się w 5-dniowym pobycie.</p>
+    </div>
+  </div>
+
+  <div class="scroll-cards">
+    <div class="scroll-cards-track">
+
+      <div class="scroll-card">
+        <div class="card-glow"></div>
+        <div class="card-emoji">🥾</div>
+        <div class="card-num">DZIEŃ 1</div>
+        <h3>Wyjście rozpoznawcze</h3>
+        <p>Spacer aklimatyzacyjny z przewodnikiem, poznanie okolicy, integracja grupy. Wieczorem ognisko powitalne.</p>
+      </div>
+
+      <div class="scroll-card">
+        <div class="card-glow"></div>
+        <div class="card-emoji">🌲</div>
+        <div class="card-num">DZIEŃ 2</div>
+        <h3>Warsztaty ekologiczne</h3>
+        <p>Przyroda Beskidów na żywo. Rozpoznawanie roślin, ścieżki edukacyjne, gry przyrodnicze. Wpisuje się w podstawę programową.</p>
+      </div>
+
+      <div class="scroll-card">
+        <div class="card-glow"></div>
+        <div class="card-emoji">⛰️</div>
+        <div class="card-num">DZIEŃ 3</div>
+        <h3>Szczyt!</h3>
+        <p>Duża wycieczka z licencjonowanym przewodnikiem PTTK. Realne zdobywanie wierzchołka — dzieci wracają dumne jak alpiniści.</p>
+      </div>
+
+      <div class="scroll-card">
+        <div class="card-glow"></div>
+        <div class="card-emoji">🎨</div>
+        <div class="card-num">DZIEŃ 4</div>
+        <h3>Warsztat plastyczny</h3>
+        <p>Linoryt, malowanie na drewnie, świece. Dziecko zabiera własnoręczną pamiątkę. Wieczorem dyskoteka albo gry terenowe.</p>
+      </div>
+
+      <div class="scroll-card">
+        <div class="card-glow"></div>
+        <div class="card-emoji">🔥</div>
+        <div class="card-num">DZIEŃ 5</div>
+        <h3>Ognisko pożegnalne</h3>
+        <p>Kiełbaski, piosenki, podsumowanie. Spotkanie z lokalnym gościem (pasterz / leśniczy / ratownik górski). Pamiątki, łzy, obietnice powrotu.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="program-note">
+      <p>Program <em>elastyczny</em> — dostosujemy do wieku, kondycji i celów Państwa klasy.<br>Wszystkie atrakcje, przewodnicy i warsztaty <strong>wliczone w cenę</strong>.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     DLA KOGO — 3 kolumny z hover effect
+     ═══════════════════════════════════════════════ -->
+<section id="dla-kogo" class="section">
+  <div class="container">
+
+    <div class="section-head">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> 03 — Dla kogo</span>
+      <h2 class="section-h">Trzy światy.<br><em>Jedno miejsce.</em></h2>
+    </div>
+
+    <div class="audience-grid">
+
+      <a href="#kontakt" class="aud-card">
+        <div class="aud-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l8 4v6c0 5-3 9-8 10-5-1-8-5-8-10V6l8-4z"/><path d="M12 8v8M8 12h8"/></svg>
+        </div>
+        <h3>Szkoły</h3>
+        <p>Klasy 1–8 podstawowej i liceum. Zielone szkoły 3–7 dni, wycieczki klasowe. Karty kwalifikacyjne, regulamin, standardy ochrony małoletnich, ubezpieczenie — wszystko mamy gotowe.</p>
+        <span class="aud-link">Wycena dla klasy <span class="arrow">→</span></span>
+      </a>
+
+      <a href="#kontakt" class="aud-card aud-card-accent">
+        <div class="aud-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M3 7l9 5 9-5M12 22V12"/></svg>
+        </div>
+        <h3>Harcerstwo</h3>
+        <p>Hufce ZHP/ZHR, drużyny parafialne, Caritas, Oaza. Specjalne pakiety obozowe z polem na obrzędy, ogniskiem i programem nocnym. Zniżki PTSM do <strong>-50%</strong>.</p>
+        <span class="aud-link">Oferta dla drużyny <span class="arrow">→</span></span>
+      </a>
+
+      <a href="#kontakt" class="aud-card">
+        <div class="aud-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c2.5 3 4 7 4 10s-1.5 7-4 10c-2.5-3-4-7-4-10s1.5-7 4-10z"/></svg>
+        </div>
+        <h3>Domy kultury</h3>
+        <p>Półkolonie letnie i zimowe, kółka zainteresowań, grupy taneczne/teatralne. Elastyczne programy w lipcu/sierpniu i ferie zimowe.</p>
+        <span class="aud-link">Pakiet kolonijny <span class="arrow">→</span></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CENNIK — pricing cards
+     ═══════════════════════════════════════════════ -->
+<section id="cennik" class="section section-tint">
+  <div class="container">
+
+    <div class="section-head">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> 04 — Cennik</span>
+      <h2 class="section-h">Najniższe ceny w regionie.<br><em>Zero ukrytych kosztów.</em></h2>
+      <p class="section-sub">Ceny brutto, na osobę. Wszystkie zniżki łączymy automatycznie.</p>
+    </div>
+
+    <div class="price-grid">
+
+      <div class="price-card">
+        <div class="price-head">
+          <div class="price-icon">🛏️</div>
+          <h3>Nocleg</h3>
+          <p class="price-meta">na dobę</p>
+        </div>
+        <div class="price-rows">
+          <div class="price-row"><span>Uczeń / student</span><strong>40 zł</strong></div>
+          <div class="price-row"><span>Pozostali</span><strong>50 zł</strong></div>
+          <div class="price-row"><span>Dziecko &lt;3 lat</span><strong class="discount">−50%</strong></div>
+        </div>
+      </div>
+
+      <div class="price-card price-card-featured">
+        <div class="featured-badge">Najczęściej wybierane</div>
+        <div class="price-head">
+          <div class="price-icon">🍽️</div>
+          <h3>Wyżywienie</h3>
+          <p class="price-meta">na dzień</p>
+        </div>
+        <div class="price-rows">
+          <div class="price-row"><span>3 posiłki + drugie śniadanie</span><strong>75 zł</strong></div>
+          <div class="price-row"><span>Diety specjalne</span><strong>+5 zł</strong></div>
+          <div class="price-row"><span>Drugie śniadanie do plecaka</span><strong class="discount">w cenie</strong></div>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <div class="price-head">
+          <div class="price-icon">🎨</div>
+          <h3>Warsztaty</h3>
+          <p class="price-meta">pakiet kompleksowy</p>
+        </div>
+        <div class="price-rows">
+          <div class="price-row"><span>Warsztaty edukacyjne</span><strong>200 zł</strong></div>
+          <div class="price-row"><span>Wycieczka z przewodnikiem</span><strong class="discount">w pakiecie</strong></div>
+          <div class="price-row"><span>Ognisko + animator</span><strong class="discount">w pakiecie</strong></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Kalkulator -->
+    <div class="calculator">
+      <div class="calc-left">
+        <div class="calc-eyebrow">Konkret zamiast obietnic</div>
+        <h3>Klasa 25 osób · 5 dni z pełnym programem</h3>
+        <p>Tak wygląda finalna faktura. Nic więcej. Bez dopłat.</p>
+        <a href="#kontakt" class="btn btn-primary">Wycena dla mojej grupy →</a>
+      </div>
+      <div class="calc-right">
+        <div class="calc-line"><span>Nocleg · 25 × 40 zł × 4 noce</span><span>4 000 zł</span></div>
+        <div class="calc-line"><span>Wyżywienie · 25 × 75 zł × 5 dni</span><span>9 375 zł</span></div>
+        <div class="calc-line"><span>Warsztaty · pakiet kompleksowy</span><span>2 000 zł</span></div>
+        <div class="calc-line calc-total"><span>Razem brutto</span><span>15 375 zł</span></div>
+        <div class="calc-perchild">
+          <span>= </span><strong>615 zł / dziecko</strong><span> za 5 dni</span>
+        </div>
+        <div class="calc-discounts">
+          Możliwe rabaty: grupa &gt;50 os. <strong>−5%</strong> · PTSM <strong>−20%</strong> · off-season <strong>−15%</strong>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     KTO TĘ STRONĘ ZBUDOWAŁ — realne realizacje Daniela
+     ═══════════════════════════════════════════════ -->
+<section id="opinie" class="section">
+  <div class="container">
+
+    <div class="section-head">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> 05 — Wcześniejsze projekty</span>
+      <h2 class="section-h">Tę stronę zbudował zespół,<br><em>który stoi też za tymi markami.</em></h2>
+      <p class="section-sub">Każda zbudowana w tym samym proven stack: HTML statyczny, SEO/LEO/GEO, asystenci AI.</p>
+    </div>
+
+    <div class="cases">
+
+      <a href="https://gamak.eu" target="_blank" rel="noopener" class="case-card">
+        <div class="case-tag">Producent lodowisk</div>
+        <h3>gamak.eu</h3>
+        <p>12 podstron produktowych, blog SEO z 6 artykułami, 39 URL-i w sitemap, schema.org Organization. Generuje ruch organiczny i pierwsze leady.</p>
+        <div class="case-meta">
+          <span>B2B sport infrastructure</span>
+          <span class="case-link">Zobacz live <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a href="https://nspro.pl" target="_blank" rel="noopener" class="case-card case-card-accent">
+        <div class="case-tag">Nawierzchnie sportowe</div>
+        <h3>nspro.pl</h3>
+        <p>21 podstron w 3 językach (PL/EN/SK), pełen redesign WordPress → statyczna strona. Premium look dla marki własnej.</p>
+        <div class="case-meta">
+          <span>B2B własna marka</span>
+          <span class="case-link">Zobacz live <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a href="https://padelraze.com" target="_blank" rel="noopener" class="case-card">
+        <div class="case-tag">Marka międzynarodowa</div>
+        <h3>padelraze.com / .sk / .hu</h3>
+        <p>Trzy strony w trzech krajach pod jednym brandem. Dystrybutor CEE. Pierwsza oferta przetargowa złożona w 3 miesiące.</p>
+        <div class="case-meta">
+          <span>Korty padel</span>
+          <span class="case-link">Zobacz live <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a href="https://stilmat.pl" target="_blank" rel="noopener" class="case-card">
+        <div class="case-tag">Redesign</div>
+        <h3>stilmat.pl</h3>
+        <p>WordPress (11 729 plików, wolny) → single-page HTML 51KB ładujący się w 125ms.</p>
+        <div class="case-meta">
+          <span>Dystrybucja PL</span>
+          <span class="case-link">Zobacz live <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a href="https://bizneszai.pl" target="_blank" rel="noopener" class="case-card">
+        <div class="case-tag">Portfolio osobiste</div>
+        <h3>bizneszai.pl</h3>
+        <p>Portfolio Daniela Klimczaka. Schema.org, llms.txt, FAQ, animowana sieć agentów AI. Stack identyczny jak ten dla Was.</p>
+        <div class="case-meta">
+          <span>Fractional AI CTO</span>
+          <span class="case-link">Zobacz live <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <div class="case-card case-card-cta">
+        <div class="case-tag">Wasza strona</div>
+        <h3>Następna może być Wasza.</h3>
+        <p>Ten sam proven stack. Te same techniki SEO/LEO/GEO. Ten sam zespół. Tylko inny temat: zielone szkoły zamiast lodowisk.</p>
+        <a href="#kontakt" class="case-link case-link-strong">Zacznijmy <span class="arrow">→</span></a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FAQ
+     ═══════════════════════════════════════════════ -->
+<section id="faq" class="section section-tint">
+  <div class="container container-narrow">
+
+    <div class="section-head">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> 06 — FAQ</span>
+      <h2 class="section-h">Pytania,<br><em>które najczęściej zadają nauczyciele.</em></h2>
+    </div>
+
+    <div class="faq">
+
+      <details class="faq-item">
+        <summary>Czy mogę zarezerwować termin online?</summary>
+        <p>Tak — wypełnij formularz na dole strony lub zadzwoń 33 864 33 55. Odpowiadamy w godzinę z konkretną wyceną i informacją czy termin jest wolny.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Jakie dokumenty muszę dostarczyć przed turnusem?</summary>
+        <p>Tylko karty kwalifikacyjne uczestników (wzór do pobrania) i listę PESEL-i do ubezpieczenia. Resztę — regulamin, standardy, programy — dostarczamy my.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Co jeśli część dzieci się rozchoruje przed wyjazdem?</summary>
+        <p>Zmiana liczby uczestników do 7 dni przed turnusem — bez kosztów. W dniu przyjazdu rozliczamy wg faktycznej liczby.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Czy są diety specjalne?</summary>
+        <p>Wege, bezglutenowe, bezlaktozowe, koszerne — z wyprzedzeniem 7 dni. Diety standardowe bez doliczeń. Wymagające osobnych produktów: +5 zł/dzień/os.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Czy macie WiFi?</summary>
+        <p>Bezpłatne WiFi w częściach wspólnych. W pokojach świadomie nie zapewniamy — żeby dzieci spędzały czas z grupą, nie z telefonami. U starszych grup negocjowalne.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>A jeśli będzie zła pogoda?</summary>
+        <p>Plan B zawsze gotowy: gry sportowe w sali, warsztaty rękodzielnicze, projekcje, prelekcje z gośćmi. Program jest elastyczny.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Jak dojechać autokarem?</summary>
+        <p>Każdy obiekt ma podjazd dla autokaru. Najbliższy zjazd z DK 945. Możemy zarekomendować przewoźnika z dobrą ceną dla grup szkolnych.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Ile wcześniej trzeba rezerwować?</summary>
+        <p>Sezon szczytowy (kwiecień-czerwiec, wrzesień-październik): 6-9 miesięcy. Ferie zimowe: 3-4 miesiące. Pozostałe terminy: elastycznie.</p>
+      </details>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CTA / KONTAKT — split dark layout
+     ═══════════════════════════════════════════════ -->
+<section id="kontakt" class="section-cta">
+
+  <div class="cta-bg">
+    <div class="aurora-blob aurora-cta-1"></div>
+    <div class="aurora-blob aurora-cta-2"></div>
+  </div>
+
+  <div class="container">
+
+    <div class="cta-grid">
+
+      <div class="cta-info">
+        <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> 07 — Rezerwacja</span>
+        <h2 class="cta-title">Wycena w godzinę.<br><em>Bez zobowiązań.</em></h2>
+        <p class="cta-lede">Wypełnij formularz albo zadzwoń. Odpowiemy z konkretną wyceną dla Państwa grupy, propozycją obiektu i wolnymi terminami.</p>
+
+        <div class="cta-channels">
+          <a href="tel:+48338643355" class="channel">
+            <div class="channel-icon">📞</div>
+            <div>
+              <strong>33 864 33 55</strong>
+              <span>Pon–Pt · 9:00–15:00</span>
+            </div>
+          </a>
+          <a href="mailto:biuro@domwbeskidach.pl" class="channel">
+            <div class="channel-icon">📧</div>
+            <div>
+              <strong>biuro@domwbeskidach.pl</strong>
+              <span>odpowiedź &lt; 1h</span>
+            </div>
+          </a>
+          <div class="channel">
+            <div class="channel-icon">📍</div>
+            <div>
+              <strong>Rajcza 374, 34-370</strong>
+              <span>Beskid Żywiecki</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-list">
+          <div class="trust-tag">✓ Niepubliczna placówka oświatowa</div>
+          <div class="trust-tag">✓ Schronisko PTSM</div>
+          <div class="trust-tag">✓ Ubezpieczenie OC</div>
+          <div class="trust-tag">✓ Ochrona małoletnich</div>
+          <div class="trust-tag">✓ Licencjonowani przewodnicy</div>
+        </div>
+      </div>
+
+      <form class="cta-form" action="https://api.domwbeskidach.pl/quote" method="POST">
+
+        <div class="form-grid">
+          <label>
+            <span>Imię i nazwisko</span>
+            <input type="text" name="imie" required placeholder="Anna Kowalska">
+          </label>
+          <label>
+            <span>Funkcja</span>
+            <select name="funkcja" required>
+              <option value="">Wybierz…</option>
+              <option>Nauczyciel / Wychowawca</option>
+              <option>Dyrektor szkoły</option>
+              <option>Drużynowy / Komendant</option>
+              <option>Koordynator wycieczki</option>
+              <option>Rodzic</option>
+              <option>Inne</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Szkoła / Organizacja</span>
+            <input type="text" name="szkola" required placeholder="SP nr 2 w...">
+          </label>
+          <label>
+            <span>Miejscowość</span>
+            <input type="text" name="miasto" required placeholder="Bielsko-Biała">
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" required placeholder="anna@szkola.pl">
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input type="tel" name="tel" required placeholder="500 100 200">
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Liczba osób</span>
+            <input type="number" name="osoby" min="15" max="150" required placeholder="25">
+          </label>
+          <label>
+            <span>Wiek / klasa</span>
+            <input type="text" name="wiek" placeholder="klasa 5, 11–12 lat">
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Preferowany termin</span>
+            <input type="text" name="termin" placeholder="14–18 października 2026" required>
+          </label>
+          <label>
+            <span>Obiekt</span>
+            <select name="obiekt">
+              <option value="dowolny">Dopasujcie</option>
+              <option>Rajcza</option>
+              <option>Soblówka</option>
+              <option>Rycerka</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="full">
+          <span>Uwagi (diety, niepełnosprawności, życzenia)</span>
+          <textarea name="uwagi" rows="3" placeholder="Np. dwoje dzieci na diecie bezglutenowej, jeden uczestnik na wózku…"></textarea>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" name="rodo" required>
+          <span>Zgoda na przetwarzanie danych w celu udzielenia odpowiedzi. <a href="/polityka-prywatnosci">Polityka prywatności</a>.</span>
+        </label>
+
+        <button type="submit" class="btn btn-lg btn-primary btn-full">
+          Wyślij — otrzymasz wycenę w godzinę
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="logo-mark"></span>
+          <span>Dom w Beskidach</span>
+        </div>
+        <p>Trzy schroniska młodzieżowe w sercu Beskidów. Od 20+ lat gościmy klasy, drużyny i grupy młodzieżowe.</p>
+      </div>
+      <div>
+        <h4>Ośrodki</h4>
+        <ul>
+          <li><a href="#obiekty">Rajcza</a></li>
+          <li><a href="#obiekty">Soblówka</a></li>
+          <li><a href="#obiekty">Rycerka</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Dla kogo</h4>
+        <ul>
+          <li><a href="#dla-kogo">Szkoły</a></li>
+          <li><a href="#dla-kogo">Harcerstwo</a></li>
+          <li><a href="#dla-kogo">Domy kultury</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li>33 864 33 55</li>
+          <li>biuro@domwbeskidach.pl</li>
+          <li>Rajcza 374, 34-370</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Dom w Beskidach · Fundacja Edukacji Przyrodniczej „POZNAJ BESKIDY"</p>
+      <div class="footer-links">
+        <a href="/polityka-prywatnosci">Polityka prywatności</a>
+        <a href="/regulamin">Regulamin</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
