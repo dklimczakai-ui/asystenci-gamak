@@ -3039,3 +3039,15 @@ p {
     .navbar, .cookie-banner, .mobile-cta, .hero-scroll { display: none !important; }
     body { background: #fff; color: #000; }
 }
+
+/* Wersja fińska (08.12.2026): długie złożenia (np. „Yleisöluistelukentät”) nie mogą rozpychać nagłówków na telefonie */
+html[lang="fi"] h1, html[lang="fi"] h2, html[lang="fi"] h3, html[lang="fi"] h4,
+html[lang="fi"] .hero-title, html[lang="fi"] .page-hero h1 {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    overflow-wrap: break-word;
+}
+@media (max-width: 700px) {
+    html[lang="fi"] h1 { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
+    html[lang="fi"] h2 { font-size: clamp(1.5rem, 7vw, 2.1rem); }
+}

@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var root = document.documentElement;
     var isEnglish = (root.lang || '').toLowerCase().indexOf('en') === 0;
+    var isFinnish = (root.lang || '').toLowerCase().indexOf('fi') === 0;
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ============================================
@@ -115,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (cookieSettings) {
             cookieSettings.addEventListener('click', function () {
                 // Redirect to privacy policy (ścieżka bezwzględna — działa też z /blog/ i /en/)
-                window.location.href = isEnglish ? '/en/privacy-policy#cookies' : '/polityka-prywatnosci#cookies';
+                window.location.href = isFinnish ? '/fi/privacy-policy#cookies' : (isEnglish ? '/en/privacy-policy#cookies' : '/polityka-prywatnosci#cookies');
             });
         }
     }
@@ -201,9 +202,9 @@ document.addEventListener('DOMContentLoaded', function () {
         bar.innerHTML =
             '<a class="mobile-cta-call" href="tel:+48534550590">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>' +
-            (isEnglish ? 'Call us' : 'Zadzwoń') + '</a>' +
-            '<a class="mobile-cta-quote" href="' + (isEnglish ? '/en/contact' : '/kontakt') + '">' +
-            (isEnglish ? 'Request a quote' : 'Zapytaj o wycenę') + '</a>';
+            (isFinnish ? 'Soita' : (isEnglish ? 'Call us' : 'Zadzwoń')) + '</a>' +
+            '<a class="mobile-cta-quote" href="' + (isFinnish ? '/fi/contact' : (isEnglish ? '/en/contact' : '/kontakt')) + '">' +
+            (isFinnish ? 'Pyydä tarjous' : (isEnglish ? 'Request a quote' : 'Zapytaj o wycenę')) + '</a>';
         document.body.appendChild(bar);
 
         var toggleBar = function () {
@@ -222,7 +223,16 @@ document.addEventListener('DOMContentLoaded', function () {
     // ============================================
     var contactForm = document.getElementById('contactForm');
     var formLoadedAt = Date.now();
-    var T = isEnglish ? {
+    var T = isFinnish ? {
+        required: 'Täytä pakolliset kentät.',
+        email: 'Anna kelvollinen sähköpostiosoite.',
+        consent: 'Merkitse suostumus, jotta voimme vastata kyselyysi.',
+        sending: 'Lähetetään…',
+        sent: 'Kiitos! Kyselysi on lähetetty. Vastaamme 24 tunnin kuluessa.',
+        fallback: 'Automaattinen lähetys epäonnistui — sähköpostiohjelmasi avautuu valmiin viestin kanssa.',
+        none: 'ei annettu',
+        subject: 'Kysely sivustolta gamak.eu'
+    } : isEnglish ? {
         required: 'Please fill in the required fields.',
         email: 'Please enter a valid email address.',
         consent: 'Please tick the consent box so that we can reply to you.',
@@ -295,7 +305,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            formData.append('lang', contactForm.getAttribute('data-lang') || (isEnglish ? 'en' : 'pl'));
+            formData.append('lang', contactForm.getAttribute('data-lang') || (isFinnish ? 'fi' : (isEnglish ? 'en' : 'pl')));
             formData.append('elapsed', String(Date.now() - formLoadedAt));
             formData.append('page', window.location.href);
 

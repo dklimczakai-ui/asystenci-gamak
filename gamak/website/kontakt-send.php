@@ -71,7 +71,8 @@ if (line('website', 200) !== '' || ($elapsed >= 0 && $elapsed < 2000)) {
     respond(200, array('ok' => true));
 }
 
-$lang = line('lang', 5) === 'en' ? 'en' : 'pl';
+$lang = line('lang', 5);
+if ($lang !== 'en' && $lang !== 'fi') { $lang = 'pl'; }
 $name = line('name', 120);
 $email = line('email', 160);
 $phone = line('phone', 40);
@@ -107,7 +108,7 @@ if (count($hits) >= RATE_LIMIT) {
 $hits[] = $now;
 @file_put_contents($rateFile, implode("\n", $hits), LOCK_EX);
 
-$none = $lang === 'en' ? 'not provided' : 'nie podano';
+$none = $lang === 'pl' ? 'nie podano' : 'not provided';
 $rows = array(
     'Imię i nazwisko' => $name,
     'E-mail' => $email,
@@ -119,7 +120,7 @@ $rows = array(
     'Dofinansowanie' => $funding !== '' ? $funding : $none,
 );
 
-$body = "Nowe zapytanie z formularza na gamak.eu" . ($lang === 'en' ? ' (wersja angielska)' : '') . "\n";
+$body = "Nowe zapytanie z formularza na gamak.eu" . ($lang === 'en' ? ' (wersja angielska)' : ($lang === 'fi' ? ' (wersja fińska)' : '')) . "\n";
 $body .= str_repeat('-', 48) . "\n";
 foreach ($rows as $label => $value) {
     $body .= $label . ': ' . $value . "\n";
