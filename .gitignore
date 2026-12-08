@@ -323,3 +323,33 @@ launchers/
 #
 # Jeśli któreś NIE jest ignorowane → STOP, popraw .gitignore PRZED commitem.
 # =============================================================================
+
+# Trading dashboard - dane lokalne (audit S3 sync + zbudowane JSON/JS, ~60MB)
+trading/dashboard/data/
+
+# =============================================================================
+# BUDŻET DOMOWY — DANE PRYWATNE (RODO: PESEL, adres, numery umów, paragony)
+# Cały folder zostaje wyłącznie lokalnie. NIGDY do repo, nawet prywatnego.
+# =============================================================================
+Budżet domowy/
+Budzet domowy/
+
+# =============================================================================
+# 10) PORZĄDKI 06.09.2026 (@cto) — archiwum i drafty z danymi klientów
+# =============================================================================
+# Zamknięte projekty (beauty, stare backupy git, launchery mac) — kontekst biznesowy, poza repo
+archiwum/
+# Pusty katalog beauty/ (zablokowany przez proces w chwili porządków) — nie wraca do repo
+beauty/
+# Drafty maili z danymi klientów (R5) — lokalnie, NIGDY do repo
+**/DRAFTS/
+# Zdjęcia profilowe i media osobiste
+bizneszai/dane/media/
+
+# Baza wiedzy Chart Champions — materiał z przecieku, tylko lokalnie (07.11.2026)
+trading/dane/cc-wiedza/
+
+# WordPress / PHP config z hasłami do baz (07.12.2026, R1)
+wp-config.php
+**/wp-config.php
+cleanup.php
