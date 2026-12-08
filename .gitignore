@@ -353,3 +353,35 @@ trading/dane/cc-wiedza/
 wp-config.php
 **/wp-config.php
 cleanup.php
+
+# =============================================================================
+# 11) PRZEGLĄD 08.12.2026 (@cto) — dokumenty biznesowe i dane zostają lokalnie
+# Polityka: costsec/docs/GITHUB.md — w repo kod, strony i dokumentacja;
+# oferty, przetargi, umowy, serwis, katalogi, faktury i filmy NIE.
+# =============================================================================
+gamak/marki/*/*
+!gamak/marki/*/website/
+!gamak/marki/*/website-*/
+!gamak/marki/*/build/
+!gamak/marki/*/README.md
+!gamak/marki/stilmat/stilmat-website/
+# Kopie kontekstu (oferta/persona) w CloudCSO — to dane z dane/, nie kod
+gamak/projekty/autofirma/cloudcso/context/
+# Radar przetargów: baza, surowe ogłoszenia i wygenerowane raporty
+gamak/projekty/autofirma/przetargi/data/
+gamak/projekty/autofirma/przetargi/reports/
+# Laboratorium tradingu: dane rynkowe, przebiegi, stan (odtwarzalne)
+trading/laboratorium/data/
+trading/laboratorium/runs/
+trading/laboratorium/state/
+trading/laboratorium/latest*.json
+# Prywatne i stare
+Tecza_ksiazeczka.pdf
+**/Zrzut ekranu*.png
+bizneszai/website-stara-*/
+*.bak_[0-9]*
+*.md.bak*
+# Zdobywanie klientów: listy kandydatów, research firm i wiadomości (kontakty = dane osobowe, R5)
+gamak/projekty/zdobywanie-klientow/kandydaci.md
+gamak/projekty/zdobywanie-klientow/research/
+gamak/projekty/zdobywanie-klientow/wiadomosci/
